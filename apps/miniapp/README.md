@@ -32,14 +32,27 @@ pnpm build
 | Demo (default) | `NEXT_PUBLIC_DATA_SOURCE=demo` or unset | Local mock generation via localStorage; no backend calls |
 | API | `NEXT_PUBLIC_DATA_SOURCE=api` | Calls backend `POST /api/generate` |
 
+## Runtime Source Modes
+
+| Mode | Env | Behavior |
+|------|-----|----------|
+| Demo (default) | `NEXT_PUBLIC_RUNTIME_SOURCE=demo` or unset | Local/default tenant config; preview via `tenantPreview` still works |
+| API | `NEXT_PUBLIC_RUNTIME_SOURCE=api` | Loads published tenant config from `GET /api/public/tenants/{slug}/runtime` |
+
+Runtime and generation sources are independent. Example: backend runtime + demo generation, or both on API.
+
 Set in `.env.local` (see `.env.example`):
 
 ```bash
 NEXT_PUBLIC_DATA_SOURCE=demo
+NEXT_PUBLIC_RUNTIME_SOURCE=demo
+NEXT_PUBLIC_TENANT_SLUG=demo-astrologer
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
 
-To test API mode locally, start the backend (`pnpm dev:backend` from repo root) and set `NEXT_PUBLIC_DATA_SOURCE=api`.
+To test API runtime locally, publish the default tenant on the backend (see [docs/TENANT_BACKEND_API.md](../../docs/TENANT_BACKEND_API.md)), then set `NEXT_PUBLIC_RUNTIME_SOURCE=api`.
+
+To test API generation locally, start the backend (`pnpm dev:backend` from repo root) and set `NEXT_PUBLIC_DATA_SOURCE=api`.
 
 See [docs/MINIAPP_BACKEND_INTEGRATION.md](../../docs/MINIAPP_BACKEND_INTEGRATION.md) for mapping rules and limitations.
 
@@ -78,11 +91,25 @@ In demo mode, `createGeneratedReport()` builds reports from static product conte
 
 In API mode, the adapter in `src/features/api/` maps the form draft to `GenerateRequest`, calls the backend, and maps `GenerateResponse` into the existing `MiniAppReport` view model. Failed API calls show a controlled Russian error on the generation screen — they do not fall back to fake astrology.
 
+## Runtime API Mode Behavior
+
+In API runtime mode, `RuntimeProvider` loads published tenant config from the backend before rendering the app shell. Priority order:
+
+1. Valid `tenantPreview` query param or stored preview payload (Creator Panel preview)
+2. Public runtime API when `NEXT_PUBLIC_RUNTIME_SOURCE=api`
+3. Local default tenant config in demo mode
+
+If the backend runtime is unavailable or not published, the Mini App shows a controlled Russian unavailable screen. It does not silently substitute the default config as if the API load succeeded.
+
+Implementation lives in `src/features/miniapp/runtimeProvider.tsx`, `runtimeSource.ts`, and `src/features/api/publicRuntimeApi.ts`.
+
 ## Environment Variables
 
 See `.env.example`.
 
-- `NEXT_PUBLIC_DATA_SOURCE` — `demo` (default) or `api`
+- `NEXT_PUBLIC_DATA_SOURCE` — `demo` (default) or `api` (generation)
+- `NEXT_PUBLIC_RUNTIME_SOURCE` — `demo` (default) or `api` (tenant branding/products/design)
+- `NEXT_PUBLIC_TENANT_SLUG` — public runtime slug (default `demo-astrologer`)
 - `NEXT_PUBLIC_API_BASE_URL` — backend base URL (default `http://localhost:8000`)
 - `NEXT_PUBLIC_APP_URL` — safe for browser
 - `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME` — safe for browser

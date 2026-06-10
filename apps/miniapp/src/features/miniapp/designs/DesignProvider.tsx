@@ -4,7 +4,8 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { applyDesignTokens } from "./applyDesignTokens";
 import { defaultMiniAppDesignId, getMiniAppDesign } from "./registry";
 import type { MiniAppDesign } from "./types";
-import { getResolvedDesignId, hydrateTenantPreviewFromUrl, setDesignPreviewId } from "../runtime";
+import { useRuntimeReady } from "../runtimeProvider";
+import { getResolvedDesignId, setDesignPreviewId } from "../runtime";
 
 type DesignContextValue = {
   design: MiniAppDesign;
@@ -14,15 +15,19 @@ type DesignContextValue = {
 const DesignContext = createContext<DesignContextValue | null>(null);
 
 export function DesignProvider({ children }: { children: React.ReactNode }) {
+  const runtimeReady = useRuntimeReady();
   const [hydrated, setHydrated] = useState(false);
   const [designId, setDesignIdState] = useState(defaultMiniAppDesignId);
   const design = useMemo(() => getMiniAppDesign(designId), [designId]);
 
   useEffect(() => {
-    hydrateTenantPreviewFromUrl();
+    if (!runtimeReady) {
+      return;
+    }
+
     setDesignIdState(getResolvedDesignId());
     setHydrated(true);
-  }, []);
+  }, [runtimeReady]);
 
   useEffect(() => {
     const root = document.documentElement;

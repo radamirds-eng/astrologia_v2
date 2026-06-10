@@ -177,13 +177,38 @@ Nested config uses `TenantRuntimeConfig` from `tenantRuntime.ts`.
 
 - No auth — all creator routes use the default tenant
 - JSON file storage only (no Postgres)
-- No frontend adapter wiring — Creator Panel still uses localStorage; Mini App still uses bundled defaults / `tenantPreview`
+- Creator Panel still uses localStorage for draft config until FE-CREATOR-BE-01
+- Mini App API runtime requires published config; unpublished tenant returns controlled unavailable state in API mode
 - Design presets are validated by id only (presets remain frontend-bundled)
 - Single-tenant MVP until BE-AUTH-01
+
+## Mini App adapter (FE-MINIAPP-RUNTIME-01)
+
+Mini App loads published runtime via `GET /api/public/tenants/{tenantSlug}/runtime` when `NEXT_PUBLIC_RUNTIME_SOURCE=api`. Preview via `tenantPreview` still takes priority over API runtime.
+
+Env:
+
+```bash
+NEXT_PUBLIC_RUNTIME_SOURCE=api
+NEXT_PUBLIC_TENANT_SLUG=demo-astrologer
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+### Local smoke
+
+```bash
+cd backend && python3 -m pytest
+python3 -m uvicorn app.main:app --reload --port 8000
+
+curl http://localhost:8000/api/creator/tenant/draft
+curl -X POST http://localhost:8000/api/creator/tenant/publish
+curl http://localhost:8000/api/public/tenants/demo-astrologer/runtime
+```
+
+Then run Mini App with the env above. See [MINIAPP_BACKEND_INTEGRATION.md](./MINIAPP_BACKEND_INTEGRATION.md) for full combinations with generation source.
 
 ## Next packages
 
 1. **FE-CREATOR-BE-01** — Creator Panel settings/publish backend adapter
-2. **FE-MINIAPP-RUNTIME-01** — Mini App public runtime config adapter
 
 See [NEXT_STEPS.md](./NEXT_STEPS.md).

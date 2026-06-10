@@ -17,6 +17,25 @@ const tenantPreviewStorageKey = "astroguide-miniapp.tenant-preview";
 
 let cachedTenantRuntimeConfig: TenantRuntimeConfig = DEFAULT_TENANT_RUNTIME_CONFIG;
 
+export function hasActiveTenantPreview(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const queryPayload = params.get(TENANT_PREVIEW_QUERY_PARAM);
+  if (queryPayload && decodeTenantPreviewConfig(queryPayload)) {
+    return true;
+  }
+
+  const storedPayload = window.localStorage.getItem(tenantPreviewStorageKey);
+  return !!decodeTenantPreviewConfig(storedPayload);
+}
+
+export function setTenantRuntimeConfig(config: TenantRuntimeConfig) {
+  cachedTenantRuntimeConfig = config;
+}
+
 function readTenantPreviewFromBrowser(): TenantRuntimeConfig {
   if (typeof window === "undefined") {
     return DEFAULT_TENANT_RUNTIME_CONFIG;

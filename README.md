@@ -25,7 +25,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 
 | Component | Status |
 |-----------|--------|
-| Mini App | Runnable Next.js app with local demo data |
+| Mini App | Runnable Next.js app with demo/API generation and demo/API public runtime config adapters |
 | Creator Panel | Runnable Next.js dashboard; pilot-ready frontend polish (PANEL-FE-08) |
 | Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, BE-TENANT-01 tenant draft/publish/public runtime, and real/dev astro modes |
 | API Contracts | Shared DTOs including product generation contracts, tenant backend/runtime types, and Mini App adapter helpers |

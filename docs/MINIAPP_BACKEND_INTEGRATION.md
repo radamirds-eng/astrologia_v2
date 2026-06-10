@@ -11,8 +11,20 @@ This document defines the BE-04 integration contract between the Mini App fronte
 
 ```bash
 NEXT_PUBLIC_DATA_SOURCE=demo|api
+NEXT_PUBLIC_RUNTIME_SOURCE=demo|api
+NEXT_PUBLIC_TENANT_SLUG=demo-astrologer
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
+
+`NEXT_PUBLIC_DATA_SOURCE` controls report generation. `NEXT_PUBLIC_RUNTIME_SOURCE` controls tenant branding, products, design, and copy.
+
+### Env combinations
+
+| Use case | Runtime | Generation |
+|----------|---------|------------|
+| Local design/demo | `demo` | `demo` |
+| Backend runtime + demo generation | `api` | `demo` |
+| Backend runtime + backend generation | `api` | `api` |
 
 ## Current Backend Routes
 
@@ -20,6 +32,7 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 - `GET /api/generations/{generation_id}`
 - `POST /api/astro/calculate`
 - `GET /api/miniapp/readiness`
+- `GET /api/public/tenants/{tenantSlug}/runtime`
 
 ## Future Backend Namespaces
 
@@ -239,3 +252,42 @@ Complete a report flow from `/reports` through `/flow/generation`. Backend readi
 - Payments are not implemented — balance top-up is demo-only with an honest placeholder
 - Demo seed reports in localStorage are unchanged; API mode affects new generations only
 - Creator Panel is not integrated in this package
+
+## Public Runtime Adapter (FE-MINIAPP-RUNTIME-01)
+
+Implementation lives in:
+
+| File | Role |
+|------|------|
+| `apps/miniapp/src/features/miniapp/runtimeSource.ts` | `getRuntimeSource()`, `getTenantSlug()` |
+| `apps/miniapp/src/features/api/publicRuntimeApi.ts` | `fetchPublicTenantRuntime()` |
+| `apps/miniapp/src/features/miniapp/runtimeProvider.tsx` | Async bootstrap, preview priority, unavailable UX |
+| `apps/miniapp/src/features/miniapp/runtime.ts` | Sync getters, preview detection, cache updates |
+
+### Runtime priority
+
+1. `tenantPreview` query param or stored preview payload
+2. `GET /api/public/tenants/{tenantSlug}/runtime` when `NEXT_PUBLIC_RUNTIME_SOURCE=api`
+3. Local default tenant config
+
+### Local smoke (runtime API mode)
+
+```bash
+# Terminal 1 — backend
+cd backend
+python3 -m pytest
+python3 -m uvicorn app.main:app --reload --port 8000
+
+# Publish default tenant
+curl http://localhost:8000/api/creator/tenant/draft
+curl -X POST http://localhost:8000/api/creator/tenant/publish
+curl http://localhost:8000/api/public/tenants/demo-astrologer/runtime
+
+# Terminal 2 — Mini App (.env.local)
+NEXT_PUBLIC_RUNTIME_SOURCE=api
+NEXT_PUBLIC_TENANT_SLUG=demo-astrologer
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+pnpm dev:miniapp
+```
+
+Expected: Mini App loads published runtime config (design/products/copy). Generation still follows `NEXT_PUBLIC_DATA_SOURCE`.
