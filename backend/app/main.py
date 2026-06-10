@@ -1,11 +1,34 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.astro import router as astro_router
+from app.api.generation import router as generation_router
 from app.api.health import router as health_router
+from app.api.miniapp import router as miniapp_router
+from app.core.config import settings
+from app.core.errors import register_error_handlers
 
-app = FastAPI(
-    title="Astro Platform Backend",
-    version="0.0.0",
-    description="Platform backend scaffold for miniapp, creator panel, admin, and webhooks.",
-)
 
-app.include_router(health_router)
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title="Astro Platform Backend",
+        version=settings.api_version,
+        description="Platform backend scaffold for miniapp, creator panel, admin, and webhooks.",
+    )
+
+    register_error_handlers(app)
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_allowed_origins_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.include_router(health_router)
+    app.include_router(astro_router)
+    app.include_router(generation_router)
+    app.include_router(miniapp_router)
+    return app
+
+
+app = create_app()

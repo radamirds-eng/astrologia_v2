@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "error_code": "INVALID_PRODUCT_TYPE",
+  "message": "Invalid product_type"
+}
