@@ -1,9 +1,6 @@
-export type ReadingModeId =
-  | "free-start"
-  | "personality-code"
-  | "money-code"
-  | "relationships-code"
-  | "compatibility-lite";
+import type { ProductType } from "@/features/miniapp/types";
+
+export type ReadingModeId = ProductType;
 
 export type ReadingFocus = "personality" | "money" | "relationships" | "general";
 export type ReadingDepth = "free" | "extended";
@@ -26,13 +23,8 @@ export type FunnelEventName =
 export type BirthData = {
   name: string;
   birthDate: string;
-  birthTime?: string;
-  birthPlace?: string;
-};
-
-export type CompatibilityBirthData = {
-  firstPerson: BirthData;
-  secondPerson: BirthData;
+  birthTime: string;
+  birthPlace: string;
 };
 
 export type TelegramUserShell = {
@@ -57,7 +49,7 @@ export type UserProfile = {
   contact?: string;
   contactMethod: ContactMethod;
   birthData?: BirthData;
-  selectedThemeId: string;
+  selectedDesignId: string;
   notificationsEnabled: boolean;
   source: ReadingSource;
   telegram?: TelegramUserShell;
@@ -76,7 +68,6 @@ export type ReadingMode = {
   focus: ReadingFocus;
   requiredBirthFields: BirthField[];
   optionalBirthFields: BirthField[];
-  requiresSecondPerson: boolean;
   resultDepth: ReadingDepth;
   accessLevel: ReadingAccessLevel;
   futureBackendKey: string;
@@ -92,7 +83,6 @@ export type ReadingRequest = {
   source: ReadingSource;
   status: ReadingStatus;
   birthData: BirthData;
-  compatibilityData?: CompatibilityBirthData;
   contactMethod?: ContactMethod;
   telegram?: TelegramUserShell;
   createdAt: string;

@@ -1,20 +1,28 @@
 "use client";
 
-import { defaultThemeId } from "@/config/themes";
 import type { BirthData, ReadingRequest, ReadingResult } from "@/config/types";
+import { defaultMiniAppDesignId } from "@/features/miniapp/designs/registry";
 import { localProfileRepository } from "@/features/profile/localProfileRepository";
 import { localReadingRepository } from "@/features/reading/localReadingRepository";
 import { readJson, writeJson } from "./storage";
 
-const themeKey = "astro-reading.theme";
+const designKey = "astro-reading.miniapp-design";
+
+export function getSelectedDesignId() {
+  return readJson<string>(designKey, defaultMiniAppDesignId);
+}
+
+export function setSelectedDesignId(designId: string) {
+  writeJson(designKey, designId);
+  localProfileRepository.updateProfile({ selectedDesignId: designId });
+}
 
 export function getSelectedThemeId() {
-  return readJson<string>(themeKey, defaultThemeId);
+  return getSelectedDesignId();
 }
 
 export function setSelectedThemeId(themeId: string) {
-  writeJson(themeKey, themeId);
-  localProfileRepository.updateProfile({ selectedThemeId: themeId });
+  setSelectedDesignId(themeId);
 }
 
 export function getProfile() {
