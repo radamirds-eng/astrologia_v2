@@ -8,17 +8,21 @@ import {
 } from "@astro/api-contracts";
 import { SectionCard } from "@/components/SectionCard";
 import { StatusBadge } from "@/components/StatusBadge";
+import { EmptyState } from "@/components/EmptyState";
+import { previewPageBadges } from "@/config/demoPageLabels";
 import { previewScreenRoutes } from "../mockPanelData";
 import { buildMiniAppPreviewUrl, buildMiniAppPreviewUrlForPath } from "../previewLink";
 import { openPreviewWithDesign } from "./DesignCardPicker";
-import { loadTenantConfigDraft } from "../tenantStorage";
+import { loadTenantConfigDraft, hasTenantConfigDraft } from "../tenantStorage";
 
 export function PreviewCenterPanel() {
   const [config, setConfig] = useState<TenantRuntimeConfig>(DEFAULT_TENANT_RUNTIME_CONFIG);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
+  const [hasLocalDraft, setHasLocalDraft] = useState(true);
 
   useEffect(() => {
     setConfig(loadTenantConfigDraft());
+    setHasLocalDraft(hasTenantConfigDraft());
   }, []);
 
   async function handleCopyUrl(url: string) {
@@ -34,6 +38,13 @@ export function PreviewCenterPanel() {
 
   return (
     <div className="space-y-6">
+      {!hasLocalDraft ? (
+        <EmptyState
+          title="Локальный черновик не настроен"
+          description="Откройте конструктор, настройте бренд и продукты и нажмите «Сохранить локально». После этого preview-ссылки будут отражать ваш черновик."
+        />
+      ) : null}
+
       <SectionCard
         title="Как работает превью"
         description="Превью передаёт текущий локальный черновик в Mini App через query-параметр tenantPreview."
@@ -43,9 +54,9 @@ export function PreviewCenterPanel() {
           при открытии и применяет бренд, дизайн, тексты и продукты без сохранения на backend.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <StatusBadge label="Демо" tone="muted" />
-          <StatusBadge label="Локальный черновик" tone="warning" />
-          <StatusBadge label="Backend не подключён" tone="warning" />
+          {previewPageBadges.map((badge) => (
+            <StatusBadge key={badge.label} label={badge.label} tone={badge.tone} />
+          ))}
         </div>
       </SectionCard>
 
@@ -91,7 +102,7 @@ export function PreviewCenterPanel() {
               >
                 <div className="min-w-0">
                   <p className="text-sm font-medium text-ink">{screen.label}</p>
-                  <p className="mt-1 truncate text-xs text-slate-500">{url}</p>
+                  <p className="mt-1 break-all text-xs text-slate-500 sm:truncate">{url}</p>
                 </div>
                 <div className="flex shrink-0 gap-2">
                   <button

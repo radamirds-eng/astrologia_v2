@@ -14,7 +14,7 @@ export function DateRangeSelector({ value }: DateRangeSelectorProps) {
 
   return (
     <label className="inline-flex w-fit items-center gap-2 rounded-md border border-line bg-panel px-3 py-2 text-sm text-slate-600">
-      <span className="whitespace-nowrap">Range</span>
+      <span className="whitespace-nowrap">Период</span>
       <select
         className="bg-transparent font-medium text-ink outline-none"
         value={value}
@@ -26,7 +26,7 @@ export function DateRangeSelector({ value }: DateRangeSelectorProps) {
       >
         {dateRanges.map((range) => (
           <option key={range.key} value={range.key}>
-            {range.labelShort}
+            {range.labelRu}
           </option>
         ))}
       </select>

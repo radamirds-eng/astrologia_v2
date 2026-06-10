@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Astro Creator Panel",
-  description: "Frontend dashboard foundation for astrology Mini App creators"
+  title: "Панель креатора Astro",
+  description: "Frontend-панель для настройки Mini App и пилотного управления"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <body>{children}</body>
     </html>
   );

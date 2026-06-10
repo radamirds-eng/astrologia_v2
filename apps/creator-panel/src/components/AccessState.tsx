@@ -18,12 +18,12 @@ export function AccessState(props: AccessStateProps) {
   if (props.type === "login") {
     return (
       <StateMessage
-        title="Sign in required"
-        description="This dashboard area requires a creator session. Use the login placeholder until backend auth is connected."
+        title="Требуется вход"
+        description="Для доступа к этому разделу нужна сессия креатора. Используйте страницу входа до подключения backend auth."
         tone="warning"
       >
         <Link className="text-sm font-medium underline" href="/login">
-          Go to login
+          Перейти ко входу
         </Link>
       </StateMessage>
     );
@@ -32,12 +32,12 @@ export function AccessState(props: AccessStateProps) {
   if (props.type === "backend-auth") {
     return (
       <StateMessage
-        title="Backend auth not connected"
-        description="Set NEXT_PUBLIC_AUTH_MODE=backend and NEXT_PUBLIC_API_BASE_URL to connect the C# backend session flow."
+        title="Backend auth не подключён"
+        description="Укажите NEXT_PUBLIC_AUTH_MODE=backend и NEXT_PUBLIC_API_BASE_URL для подключения сессии backend."
         tone="warning"
       >
         <Link className="text-sm font-medium underline" href="/integration">
-          View integration status
+          Статус интеграции
         </Link>
       </StateMessage>
     );
@@ -45,12 +45,12 @@ export function AccessState(props: AccessStateProps) {
 
   return (
     <StateMessage
-      title="No access"
-      description={`Your role does not include the ${props.permission} permission.`}
+      title="Нет доступа"
+      description={`У вашей роли нет права ${props.permission}.`}
       tone="warning"
     >
       <Link className="text-sm font-medium underline" href="/">
-        Back to overview
+        Вернуться к обзору
       </Link>
     </StateMessage>
   );

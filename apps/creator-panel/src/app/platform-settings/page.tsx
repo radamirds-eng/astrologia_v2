@@ -1,8 +1,10 @@
 import { ComingSoonPanel } from "@/components/ComingSoonPanel";
 import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
 import { CreatorPanelShell } from "@/components/CreatorPanelShell";
+import { DemoBackendBanner } from "@/components/DemoBackendBanner";
 import { SectionCard } from "@/components/SectionCard";
 import { StatusBadge } from "@/components/StatusBadge";
+import { mockPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 
 export const dynamic = "force-dynamic";
@@ -20,12 +22,14 @@ export default function PlatformSettingsPage({ searchParams }: PageProps) {
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Настройки платформы"
-          description="Аккаунт, уведомления и интеграции — placeholder до backend."
-          badges={[
-            { label: "Frontend demo", tone: "muted" },
-            { label: "Backend не подключён", tone: "warning" }
-          ]}
+          description="Аккаунт, уведомления, интеграции, Telegram, платежи и статус backend — будут подключены позже."
+          badges={[...mockPageBadges]}
         />
+
+        <DemoBackendBanner>
+          Это демо-настройки платформы. Реальный аккаунт, уведомления и интеграции будут доступны после подключения
+          backend.
+        </DemoBackendBanner>
 
         <SectionCard title="Статус подключения">
           <div className="flex flex-wrap gap-2">
@@ -40,16 +44,24 @@ export default function PlatformSettingsPage({ searchParams }: PageProps) {
             description="Профиль креатора, email и безопасность будут настроены после подключения auth backend."
           />
           <ComingSoonPanel
-            title="Язык интерфейса"
-            description="Выбор языка Creator Panel — в планах PANEL-FE-07."
-          />
-          <ComingSoonPanel
             title="Уведомления"
             description="Email и Telegram-уведомления о заказах и выплатах — после backend."
           />
           <ComingSoonPanel
             title="Интеграции"
-            description="Telegram bot, webhook и платёжный провайдер — через backend."
+            description="Webhook, API-ключи и внешние сервисы — через backend."
+          />
+          <ComingSoonPanel
+            title="Telegram"
+            description="Telegram bot, Mini App и webhook для заказов — через backend."
+          />
+          <ComingSoonPanel
+            title="Платежи"
+            description="Платёжный провайдер, статусы оплат и payout — через backend."
+          />
+          <ComingSoonPanel
+            title="Backend"
+            description="Auth, persistence, orders/finance API и audit log — после завершения frontend contracts."
           />
         </div>
       </div>

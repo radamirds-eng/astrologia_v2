@@ -16,11 +16,11 @@ export function TopBar({ creatorName, dateRange, session }: TopBarProps) {
     <header className="flex flex-col gap-3 border-b border-line bg-white px-4 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-8">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
         <div>
-          <p className="text-xs uppercase tracking-normal text-slate-500">Creator Panel</p>
+          <p className="text-xs uppercase tracking-normal text-slate-500">Панель креатора</p>
           <h1 className="text-lg font-semibold text-ink">{creatorName}</h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge label={`Role: ${session.role}`} tone="muted" />
+          <StatusBadge label={`Роль: ${session.role}`} tone="muted" />
           <AuthStatusBadge session={session} />
           <DataSourceBadge />
         </div>
@@ -28,7 +28,7 @@ export function TopBar({ creatorName, dateRange, session }: TopBarProps) {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
         <DateRangeSelector value={dateRange} />
         <Link className="text-sm text-slate-600 underline" href="/logout">
-          Logout
+          Выйти
         </Link>
       </div>
     </header>

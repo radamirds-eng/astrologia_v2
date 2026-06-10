@@ -1,5 +1,7 @@
 import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
 import { CreatorPanelShell } from "@/components/CreatorPanelShell";
+import { DemoBackendBanner } from "@/components/DemoBackendBanner";
+import { mockPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 import { OverviewDashboard } from "@/features/tenant/components/OverviewDashboard";
 
@@ -19,12 +21,11 @@ export default function HomePage({ searchParams }: PageProps) {
         <CreatorPanelHeader
           title="Обзор"
           description="Пилотный центр управления: готовность приложения, прогресс настройки, быстрые переходы в конструктор и демо-метрики."
-          badges={[
-            { label: "Frontend demo", tone: "muted" },
-            { label: "Backend не подключён", tone: "warning" },
-            { label: "Данные демонстрационные", tone: "muted" }
-          ]}
+          badges={[...mockPageBadges]}
         />
+        <DemoBackendBanner>
+          Это демо-обзор. Метрики и воронка — демонстрационные данные; реальная аналитика будет подключена позже.
+        </DemoBackendBanner>
         <OverviewDashboard />
       </div>
     </CreatorPanelShell>

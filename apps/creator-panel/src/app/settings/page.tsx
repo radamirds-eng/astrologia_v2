@@ -1,6 +1,7 @@
 import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
 import { CreatorPanelShell } from "@/components/CreatorPanelShell";
 import { ErrorBlock } from "@/components/ErrorBlock";
+import { builderPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 import { creatorRepository } from "@/features/dataSource";
 import { authRepository } from "@/features/auth/sessionResolver";
@@ -24,11 +25,7 @@ export default async function SettingsPage({ searchParams }: PageProps) {
         <CreatorPanelHeader
           title="Конструктор приложения"
           description="Настройте бренд, дизайн, тексты, продукты, цены и превью вашего Mini App."
-          badges={[
-            { label: "Локальный черновик", tone: "warning" },
-            { label: "Backend не подключён", tone: "warning" },
-            { label: "Preview доступно", tone: "good" }
-          ]}
+          badges={[...builderPageBadges]}
         />
         <p className="text-sm text-slate-600">
           Все изменения сейчас сохраняются локально в браузере. Backend-сохранение будет подключено позже.

@@ -8,10 +8,10 @@ export type DateRangeOption = {
 };
 
 export const dateRanges: DateRangeOption[] = [
-  { key: "today", labelRu: "Сегодня", labelShort: "Today", descriptionRu: "Метрики за текущий день" },
-  { key: "7d", labelRu: "7 дней", labelShort: "7D", descriptionRu: "Метрики за последние семь дней" },
-  { key: "30d", labelRu: "30 дней", labelShort: "30D", descriptionRu: "Метрики за последние тридцать дней" },
-  { key: "90d", labelRu: "90 дней", labelShort: "90D", descriptionRu: "Метрики за последние девяносто дней" }
+  { key: "today", labelRu: "Сегодня", labelShort: "Сегодня", descriptionRu: "Метрики за текущий день" },
+  { key: "7d", labelRu: "7 дней", labelShort: "7 дн.", descriptionRu: "Метрики за последние семь дней" },
+  { key: "30d", labelRu: "30 дней", labelShort: "30 дн.", descriptionRu: "Метрики за последние тридцать дней" },
+  { key: "90d", labelRu: "90 дней", labelShort: "90 дн.", descriptionRu: "Метрики за последние девяносто дней" }
 ];
 
 export const defaultDateRangeKey: DateRangeKey = "7d";
