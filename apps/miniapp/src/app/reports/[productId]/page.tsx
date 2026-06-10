@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { FooterActionBar, PageBlock, ProductBadge, ScreenHeader } from "@/components/miniapp/Wireframe";
+import { trackEvent } from "@/features/analytics/analyticsClient";
 import { getMiniAppLayout, getProductById } from "@/features/miniapp/runtime";
 import { setSelectedProduct } from "@/features/miniapp/state";
 import type { ProductType } from "@/features/miniapp/types";
@@ -9,6 +11,16 @@ import type { ProductType } from "@/features/miniapp/types";
 export default function ProductDetailPage({ params }: { params: { productId: ProductType } }) {
   const product = getProductById(params.productId);
   const layout = getMiniAppLayout();
+  const productViewTrackedRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (productViewTrackedRef.current === params.productId) {
+      return;
+    }
+
+    productViewTrackedRef.current = params.productId;
+    trackEvent({ eventName: "product_view", productType: params.productId });
+  }, [params.productId]);
 
   const handleSelect = () => {
     setSelectedProduct(product.id);

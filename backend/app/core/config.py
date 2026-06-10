@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     default_tenant_id: str = "demo-tenant"
     default_tenant_slug: str = "demo-astrologer"
     tenants_storage: str = "backend/data/tenants.json"
+    analytics_storage: str = "backend/data/analytics_events.json"
     astro_engine_mode: str = "dev"
     cors_allowed_origins: str = "http://localhost:3000,http://localhost:3001"
 
@@ -51,6 +52,10 @@ class Settings(BaseSettings):
     @property
     def tenants_storage_path(self) -> Path:
         return self.resolve_path(self.tenants_storage)
+
+    @property
+    def analytics_storage_path(self) -> Path:
+        return self.resolve_path(self.analytics_storage)
 
 
 settings = Settings()

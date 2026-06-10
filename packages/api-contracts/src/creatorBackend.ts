@@ -59,3 +59,51 @@ export type AnalyticsEventPayload = {
 export type AnalyticsEventsIngestRequest = {
   events: AnalyticsEventPayload[];
 };
+
+export type AnalyticsEventsIngestResponse = {
+  accepted: number;
+};
+
+export type CreatorAnalyticsPeriod = "today" | "7d" | "30d" | "90d";
+
+export type CreatorAnalyticsSummaryResponse = {
+  tenantId: string;
+  period: CreatorAnalyticsPeriod;
+  miniAppOpens: number;
+  productViews: number;
+  formStarts: number;
+  formSubmits: number;
+  reportsGenerated: number;
+  paymentStarts: number;
+  paymentCompleted: number;
+  conversionRate: number;
+};
+
+export type CreatorAnalyticsTimeseriesPoint = {
+  date: string;
+  appOpen: number;
+  productView: number;
+  formSubmit: number;
+  reportGenerated: number;
+};
+
+export type CreatorAnalyticsTimeseriesResponse = {
+  tenantId: string;
+  period: CreatorAnalyticsPeriod;
+  points: CreatorAnalyticsTimeseriesPoint[];
+};
+
+export type CreatorAnalyticsProductMetric = {
+  productType: string;
+  productViews: number;
+  formStarts: number;
+  formSubmits: number;
+  reportsGenerated: number;
+  conversionRate: number;
+};
+
+export type CreatorAnalyticsProductsResponse = {
+  tenantId: string;
+  period: CreatorAnalyticsPeriod;
+  products: CreatorAnalyticsProductMetric[];
+};

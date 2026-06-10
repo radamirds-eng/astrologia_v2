@@ -22,6 +22,10 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `PUT /api/creator/tenant/draft` — save tenant draft config
 - `POST /api/creator/tenant/publish` — validate and publish draft config
 - `GET /api/public/tenants/{tenant_slug}/runtime` — public published runtime config
+- `GET /api/creator/analytics/summary` — aggregated analytics counts (default tenant, period query)
+- `GET /api/creator/analytics/timeseries` — daily analytics counts
+- `GET /api/creator/analytics/products` — product-level analytics metrics
+- `POST /api/analytics/events` — ingest analytics events (Mini App and other sources)
 
 ## Local Development
 
@@ -57,6 +61,7 @@ Relevant backend env vars:
 - `DEFAULT_TENANT_ID=demo-tenant`
 - `DEFAULT_TENANT_SLUG=demo-astrologer`
 - `TENANTS_STORAGE=backend/data/tenants.json`
+- `ANALYTICS_STORAGE=backend/data/analytics_events.json`
 - `ASTRO_ENGINE_MODE=dev|real`
 - `CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001`
 
@@ -76,6 +81,7 @@ Current frontend-facing backend routes:
 - `GET /api/generations/{generation_id}`
 - `POST /api/astro/calculate`
 - `GET /api/miniapp/readiness`
+- `POST /api/analytics/events`
 
 See [docs/MINIAPP_BACKEND_INTEGRATION.md](../docs/MINIAPP_BACKEND_INTEGRATION.md) for request/response examples, frontend env guidance, and API mode usage rules.
 
@@ -95,7 +101,7 @@ python -m pytest
 - `/api/webhooks/*` — Telegram and payment webhooks
 - `/api/public/*` — public tenant runtime config (no auth)
 
-Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). Tenant config endpoints are documented in [docs/TENANT_BACKEND_API.md](../docs/TENANT_BACKEND_API.md). Analytics, finance, and orders endpoints are not implemented yet.
+Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). Tenant config endpoints are documented in [docs/TENANT_BACKEND_API.md](../docs/TENANT_BACKEND_API.md). Analytics endpoints are documented in [docs/ANALYTICS_BACKEND_API.md](../docs/ANALYTICS_BACKEND_API.md). Finance and orders endpoints are not implemented yet.
 
 ## Current Limitations
 

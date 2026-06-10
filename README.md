@@ -25,10 +25,10 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 
 | Component | Status |
 |-----------|--------|
-| Mini App | Runnable Next.js app with demo/API generation and demo/API public runtime config adapters |
-| Creator Panel | Runnable Next.js dashboard; tenant settings/publish + creator session/permissions MVP (AUTH-CREATOR-01) |
-| Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, BE-TENANT-01 tenant draft/publish/public runtime, and real/dev astro modes |
-| API Contracts | Shared DTOs including product generation contracts, tenant backend/runtime types, and Mini App adapter helpers |
+| Mini App | Runnable Next.js app with demo/API generation, runtime, and analytics event adapters |
+| Creator Panel | Runnable Next.js dashboard; tenant settings/publish, session/permissions, and analytics API adapter |
+| Backend | Health, generation, tenant draft/publish/runtime, analytics ingestion/aggregation, creator session MVP |
+| API Contracts | Shared DTOs including generation, tenant, creator session, and analytics contracts |
 
 ## Local Development
 
@@ -92,6 +92,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 - [Architecture](docs/ARCHITECTURE.md)
 - [Backend Requirements From Frontend](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md)
 - [Tenant Backend API](docs/TENANT_BACKEND_API.md)
+- [Analytics Backend API](docs/ANALYTICS_BACKEND_API.md)
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)

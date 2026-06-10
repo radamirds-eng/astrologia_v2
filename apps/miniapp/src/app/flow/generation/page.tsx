@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScreenHeader } from "@/components/miniapp/Wireframe";
+import { trackEvent } from "@/features/analytics/analyticsClient";
 import { getDataSource } from "@/features/api/config";
 import { isMiniAppApiError } from "@/features/api/errors";
 import { getDraft } from "@/features/miniapp/state";
@@ -18,10 +19,16 @@ export default function GenerationPage() {
   const loadingSteps = getLoadingSteps();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isRetrying, setIsRetrying] = useState(false);
+  const formSubmitTrackedRef = useRef(false);
 
   const runGeneration = useCallback(() => {
     setErrorMessage(null);
     setIsRetrying(true);
+
+    if (!formSubmitTrackedRef.current) {
+      formSubmitTrackedRef.current = true;
+      trackEvent({ eventName: "form_submit", productType: draft.product_type });
+    }
 
     void generateReport()
       .then((report) => {
@@ -42,7 +49,7 @@ export default function GenerationPage() {
       .finally(() => {
         setIsRetrying(false);
       });
-  }, [router]);
+  }, [draft.product_type, router]);
 
   useEffect(() => {
     let cancelled = false;

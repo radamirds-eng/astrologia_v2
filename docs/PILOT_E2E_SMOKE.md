@@ -257,4 +257,4 @@ cd backend && python3 -m pytest
 
 ## Next package
 
-**ANALYTICS-01** — Analytics ingestion + Mini App events + Creator analytics adapter
+**ORDERS-REPORTS-01** — Orders/Reports backend + Creator orders adapter

@@ -551,10 +551,10 @@ sequenceDiagram
 
 | Step | Action |
 |------|--------|
-| B1 | Implement `POST /api/analytics/events` |
-| B2 | Emit events from Mini App funnel (replace `astro-reading.funnel-events` local-only storage) |
-| B3 | Implement analytics summary/timeseries/products GET APIs |
-| B4 | Switch `/analytics` from mock snapshot to API repository |
+| B1 | Implement `POST /api/analytics/events` | **Done (ANALYTICS-01)** |
+| B2 | Emit events from Mini App funnel | **Done (ANALYTICS-01)** |
+| B3 | Implement analytics summary/timeseries/products GET APIs | **Done (ANALYTICS-01)** |
+| B4 | Switch `/analytics` from mock snapshot to API repository | **Done (ANALYTICS-01)** |
 
 ### Phase C — Orders & finance P1
 

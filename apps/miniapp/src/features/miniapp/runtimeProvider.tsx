@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { trackEvent } from "@/features/analytics/analyticsClient";
 import { fetchPublicTenantRuntime } from "@/features/api/publicRuntimeApi";
 import { isMiniAppApiError } from "@/features/api/errors";
 import {
@@ -51,6 +52,7 @@ async function bootstrapRuntimeConfig(): Promise<{ status: RuntimeStatus; messag
 export function RuntimeProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<RuntimeStatus>("loading");
   const [unavailableMessage, setUnavailableMessage] = useState<string | null>(null);
+  const appOpenTrackedRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -68,6 +70,15 @@ export function RuntimeProvider({ children }: { children: React.ReactNode }) {
       cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (status !== "ready" || appOpenTrackedRef.current) {
+      return;
+    }
+
+    appOpenTrackedRef.current = true;
+    trackEvent({ eventName: "app_open" });
+  }, [status]);
 
   if (status === "loading") {
     return (

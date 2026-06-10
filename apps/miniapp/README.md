@@ -41,11 +41,23 @@ pnpm build
 
 Runtime and generation sources are independent. Example: backend runtime + demo generation, or both on API.
 
+## Analytics Source Modes
+
+| Mode | Env | Behavior |
+|------|-----|----------|
+| Demo (default) | `NEXT_PUBLIC_ANALYTICS_SOURCE=demo` or unset | No analytics backend calls |
+| API | `NEXT_PUBLIC_ANALYTICS_SOURCE=api` | Sends P0 events to `POST /api/analytics/events` (fire-and-forget) |
+
+P0 events: `app_open`, `product_view`, `form_start`, `form_submit`, `report_generated`. Analytics failures never block user flows.
+
+See [docs/ANALYTICS_BACKEND_API.md](../../docs/ANALYTICS_BACKEND_API.md).
+
 Set in `.env.local` (see `.env.example`):
 
 ```bash
 NEXT_PUBLIC_DATA_SOURCE=demo
 NEXT_PUBLIC_RUNTIME_SOURCE=demo
+NEXT_PUBLIC_ANALYTICS_SOURCE=demo
 NEXT_PUBLIC_TENANT_SLUG=demo-astrologer
 NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```

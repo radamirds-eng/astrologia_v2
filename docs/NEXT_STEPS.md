@@ -34,26 +34,29 @@ Recommended development packages after monorepo foundation migration and creator
 
 **Status: implemented.** Backend MVP session endpoints (`GET /api/creator/session`, `GET /api/creator/permissions`) and Creator Panel permission alignment with target keys including dedicated `view_orders` for `/orders`. Demo auth mode preserved; API session via `NEXT_PUBLIC_AUTH_MODE=backend`.
 
-## 9. Backend Implementation Sequence
+## 9. ANALYTICS-01 — Analytics Ingestion + Mini App Events + Creator Adapter
 
-Recommended order after creator auth MVP:
+**Status: implemented.** Backend event ingestion (`POST /api/analytics/events`), creator analytics GET endpoints, Mini App P0 event emission (`NEXT_PUBLIC_ANALYTICS_SOURCE=api`), and Creator Panel `/analytics` API mode via `NEXT_PUBLIC_DATA_SOURCE=api`. Demo modes preserved on both clients. See [ANALYTICS_BACKEND_API.md](./ANALYTICS_BACKEND_API.md).
 
-1. **ANALYTICS-01** — Analytics Ingestion + Mini App Events + Creator Analytics Adapter
-2. **BE-ORDERS-01** — Orders/Reports Backend
-3. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
+## 10. Backend Implementation Sequence
 
-## 10. Creator Panel Presentation Mode (RU)
+Recommended order after analytics MVP:
+
+1. **ORDERS-REPORTS-01** — Orders/Reports Backend + Creator Orders Adapter
+2. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
+
+## 11. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 11. Astro Precision and Ephemeris Data
+## 12. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 12. Backend API Contract Finalization
+## 13. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **ANALYTICS-01** (analytics ingestion + Mini App events + Creator analytics adapter) as the next integration package.
+Continue with **ORDERS-REPORTS-01** (orders/reports backend + Creator orders adapter) as the next integration package.

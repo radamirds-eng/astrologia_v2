@@ -1,14 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FooterActionBar, ScreenHeader } from "@/components/miniapp/Wireframe";
+import { trackEvent } from "@/features/analytics/analyticsClient";
 import { getDraft, updateDraft } from "@/features/miniapp/state";
 import { getBrandName, getDefaultDraft } from "@/features/miniapp/runtime";
 
 export default function BirthStepOnePage() {
   const router = useRouter();
   const [form, setForm] = useState(() => getDraft() ?? getDefaultDraft());
+  const formStartTrackedRef = useRef(false);
+
+  useEffect(() => {
+    if (formStartTrackedRef.current) {
+      return;
+    }
+
+    formStartTrackedRef.current = true;
+    trackEvent({ eventName: "form_start", productType: form.product_type });
+  }, [form.product_type]);
 
   return (
     <div className="wireframe-page">

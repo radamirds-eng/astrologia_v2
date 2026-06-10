@@ -75,6 +75,19 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 
 Preview from `/settings` still passes in-memory config through `tenantPreview` (unsaved edits work). Preview center in API mode loads the backend draft on mount.
 
+### Analytics Data Source
+
+The `/analytics` dashboard uses `NEXT_PUBLIC_DATA_SOURCE`:
+
+| Mode | Behavior |
+|------|----------|
+| `demo` (default) | Local mock snapshot via `getAnalyticsMockSnapshot()` |
+| `api` | Fetches `/api/creator/analytics/summary`, `/timeseries`, `/products` and maps to existing UI types |
+
+On API failure, the dashboard shows an error banner and falls back to demo data with a note.
+
+See [docs/ANALYTICS_BACKEND_API.md](../../docs/ANALYTICS_BACKEND_API.md) for event ingestion and aggregation details.
+
 See [docs/TENANT_BACKEND_API.md](../../docs/TENANT_BACKEND_API.md) for endpoint details and local smoke steps.
 
 ### Runtime Data Behavior

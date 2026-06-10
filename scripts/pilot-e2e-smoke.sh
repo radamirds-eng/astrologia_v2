@@ -86,5 +86,19 @@ else
   echo "SKIP: ${GENERATE_PAYLOAD} not found; generation checks skipped"
 fi
 
+# 7. Analytics ingest + summary
+analytics_payload='{"events":[{"eventName":"app_open","tenantId":"demo-tenant","anonymousSessionId":"anon_smoke","occurredAt":"'"$(date -u +"%Y-%m-%dT%H:%M:%SZ")"'","source":"miniapp"}]}'
+analytics_ingest="$(curl_json POST /api/analytics/events "$analytics_payload")"
+if [[ "$analytics_ingest" != *"\"accepted\""* ]]; then
+  fail "/api/analytics/events missing accepted count"
+fi
+pass "/api/analytics/events"
+
+analytics_summary="$(curl_json GET "/api/creator/analytics/summary?period=7d")"
+if [[ "$analytics_summary" != *"\"miniAppOpens\""* && "$analytics_summary" != *"\"mini_app_opens\""* ]]; then
+  fail "/api/creator/analytics/summary missing miniAppOpens"
+fi
+pass "/api/creator/analytics/summary?period=7d"
+
 echo
 echo "All backend smoke checks passed."

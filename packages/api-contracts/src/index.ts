@@ -3,6 +3,17 @@ export * from "./miniapp";
 export * from "./creator";
 export * from "./creatorBackend";
 export type {
+  AnalyticsEventName,
+  AnalyticsEventPayload,
+  AnalyticsEventSource,
+  AnalyticsEventsIngestRequest,
+  AnalyticsEventsIngestResponse,
+  CreatorAnalyticsPeriod,
+  CreatorAnalyticsProductMetric,
+  CreatorAnalyticsProductsResponse,
+  CreatorAnalyticsSummaryResponse,
+  CreatorAnalyticsTimeseriesPoint,
+  CreatorAnalyticsTimeseriesResponse,
   CreatorPermission,
   CreatorPermissionsResponse,
   CreatorRole,
