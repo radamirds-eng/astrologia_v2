@@ -1,3 +1,3 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const wireframeCopy: Partial<MiniAppCopy> = {};
+export const wireframeCopy: DeepPartial<MiniAppCopy> = {};

@@ -1,6 +1,6 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const cosmicEditorialCopy: Partial<MiniAppCopy> = {
+export const cosmicEditorialCopy: DeepPartial<MiniAppCopy> = {
   home: {
     recommendationTitle: "Звёздный компас",
     recommendationSubtitle: "Мягко, глубоко и без лишней мистификации — ваш персональный астрологический разбор.",

@@ -1,6 +1,6 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const lunarAlchemyCopy: Partial<MiniAppCopy> = {
+export const lunarAlchemyCopy: DeepPartial<MiniAppCopy> = {
   home: {
     recommendationTitle: "Лунная карта",
     recommendationSubtitle: "Космическая геометрия вашей натальной карты — где спрятан ресурс и точка роста.",

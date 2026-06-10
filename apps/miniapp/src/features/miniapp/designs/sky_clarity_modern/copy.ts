@@ -1,6 +1,6 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const skyClarityModernCopy: Partial<MiniAppCopy> = {
+export const skyClarityModernCopy: DeepPartial<MiniAppCopy> = {
   home: {
     recommendationTitle: "Астрология в кармане",
     recommendationSubtitle: "Понятный персональный разбор без лишней воды — быстро, ясно, по делу.",
