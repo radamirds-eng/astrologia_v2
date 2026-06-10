@@ -182,7 +182,7 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
         </div>
       </SectionCard>
 
-      <SectionCard title="Дизайн" description="Выберите визуальный стиль Mini App. Скоро появятся дополнительные пресеты.">
+      <SectionCard title="Дизайн" description="Выберите визуальный стиль Mini App из 6 доступных пресетов. Превью откроется с выбранным дизайном.">
         <DesignCardPicker
           config={config}
           onSelectDesign={(designId) => updateDesign("activeDesignId", designId)}

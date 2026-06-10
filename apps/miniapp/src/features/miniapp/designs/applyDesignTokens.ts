@@ -29,7 +29,10 @@ export function applyDesignTokens(root: HTMLElement, tokens: MiniAppDesignTokens
   root.style.setProperty("--miniapp-muted-on-primary", tokens.mutedOnPrimary);
 
   root.style.setProperty("--app-bg", tokens.background);
-  root.style.setProperty("--app-bg-image", "none");
+  root.style.setProperty(
+    "--app-bg-image",
+    tokens.background.includes("gradient") ? tokens.background : "none"
+  );
   root.style.setProperty("--app-surface", tokens.surface);
   root.style.setProperty("--app-surface-soft", tokens.surfaceSoft);
   root.style.setProperty("--app-text", tokens.text);
