@@ -65,6 +65,17 @@ payment webhooks     →  backend/
 
 Webhook endpoints belong on the backend only. Frontend apps must never receive provider webhooks directly.
 
+## Generation Foundation API
+
+BE-03 keeps the backend-only product generation foundation, upgrades astrology calculation, and stabilizes generation persistence:
+
+- `POST /api/astro/calculate` performs contract-shaped astro calculation through either the dev engine or the local real engine
+- `POST /api/generate` validates product requests, builds prompts, calls the configured AI provider, persists lifecycle states, and returns frontend PDF inputs
+- `GET /api/generations` returns lightweight generation records for operational/debugging views
+- `GET /api/generations/{id}` retrieves the full saved generation record from JSON storage
+
+The generation backend is responsible for prompt selection, questionnaire formatting, astro block injection, lifecycle persistence, and failed-record storage. The frontend is responsible for PDF rendering.
+
 ## Contract Package
 
 `packages/api-contracts` provides preliminary TypeScript types:
@@ -72,12 +83,17 @@ Webhook endpoints belong on the backend only. Frontend apps must never receive p
 - `shared.ts` — envelopes, IDs, reading modes
 - `miniapp.ts` — tenant config, readings, payment status
 - `creator.ts` — profile, dashboard, finance, integration
+- `generation.ts` — product generation DTOs aligned with the FastAPI backend foundation
 
-These are placeholders until OpenAPI schemas are finalized alongside backend implementation.
+These DTOs now include structured astro arrays, formatted astro blocks, object-based questionnaire answers, explicit generation statuses, error persistence, and list/detail record shapes.
 
 ## Current Limitations
 
-- No real API endpoints exist beyond health checks
+- Product generation uses JSON storage and supports `ASTRO_ENGINE_MODE=dev|real`
+- Real mode uses a bundled city dictionary and local Swiss Ephemeris calculations
+- Chiron is currently omitted in real mode unless additional ephemeris files are bundled locally
+- `GET /api/generations/{id}` currently exposes `final_prompt` for backend/dev workflows only and will need role-based restriction later
 - Mini app uses localStorage demo adapters
 - Creator panel uses demo adapters; API client mode is prepared but not connected to real endpoints
 - Platform backend direction is Python FastAPI in `backend/`
+- Frontend PDF generation remains outside the backend

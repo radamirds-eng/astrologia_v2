@@ -5,7 +5,9 @@ export type ApiEnvelope<T> = {
 };
 
 export type ApiError = {
-  code: string;
+  status?: "error";
+  code?: string;
+  error_code?: string;
   message: string;
 };
 
