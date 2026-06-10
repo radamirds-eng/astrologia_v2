@@ -186,18 +186,33 @@ export const defaultDraft: ReportFormDraft = {
   }
 };
 
+function applySectionOverrides<T extends Record<string, string>>(base: T, overrides?: Partial<T>): T {
+  if (!overrides) {
+    return base;
+  }
+
+  const next = { ...base };
+  for (const [key, value] of Object.entries(overrides)) {
+    if (typeof value === "string" && value.trim()) {
+      (next as Record<string, string>)[key] = value.trim();
+    }
+  }
+
+  return next;
+}
+
 function mergeCopyOverrides(base: MiniAppCopy, overrides?: TenantCopyOverrides | Partial<MiniAppCopy>) {
   if (!overrides) {
     return base;
   }
 
   return {
-    home: { ...base.home, ...overrides.home },
-    reports: { ...base.reports, ...overrides.reports },
-    flow: { ...base.flow, ...overrides.flow },
-    result: { ...base.result, ...overrides.result },
-    profile: { ...base.profile, ...overrides.profile },
-    balance: { ...base.balance, ...overrides.balance }
+    home: applySectionOverrides(base.home, overrides.home),
+    reports: applySectionOverrides(base.reports, overrides.reports),
+    flow: applySectionOverrides(base.flow, overrides.flow),
+    result: applySectionOverrides(base.result, overrides.result),
+    profile: applySectionOverrides(base.profile, overrides.profile),
+    balance: applySectionOverrides(base.balance, overrides.balance)
   };
 }
 

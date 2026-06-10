@@ -2,14 +2,15 @@
 
 import Link from "next/link";
 import { BrandHeader, PageBlock, ProductBadge } from "@/components/miniapp/Wireframe";
-import { getMiniAppCopy, getProducts } from "@/features/miniapp/runtime";
+import { getMiniAppCopy, getMiniAppLayout, getProducts } from "@/features/miniapp/runtime";
 
 export default function ReportsCatalogPage() {
   const products = getProducts();
   const copy = getMiniAppCopy();
+  const layout = getMiniAppLayout();
 
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-catalog-${layout.catalogVariant}`}>
       <BrandHeader />
       <div className="wireframe-content">
         <section className="wireframe-section-intro">

@@ -3,6 +3,7 @@ export * from "./miniapp";
 export * from "./creator";
 export * from "./tenantRuntime";
 export * from "./tenantPreview";
+export * from "./miniAppDesigns";
 export type {
   AdditionalPoint,
   Aspect,

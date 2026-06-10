@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { BrandHeader, PageBlock } from "@/components/miniapp/Wireframe";
 import { getDraft, getBalanceAmount } from "@/features/miniapp/state";
-import { getMiniAppCopy, getProfilePreset, getSupportLinks } from "@/features/miniapp/runtime";
+import { getMiniAppCopy, getMiniAppLayout, getProfilePreset, getSupportLinks } from "@/features/miniapp/runtime";
 
 export default function ProfilePage() {
   const draft = getDraft();
   const balance = getBalanceAmount();
   const profilePreset = getProfilePreset();
   const copy = getMiniAppCopy();
+  const layout = getMiniAppLayout();
   const support = getSupportLinks();
 
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-profile-${layout.profileVariant}`}>
       <BrandHeader />
       <div className="wireframe-content">
         <PageBlock>

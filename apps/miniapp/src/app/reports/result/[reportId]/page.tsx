@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { BrandHeader, PageBlock, ProductBadge } from "@/components/miniapp/Wireframe";
 import { getReports } from "@/features/miniapp/state";
-import { getMiniAppCopy, getProductById } from "@/features/miniapp/runtime";
+import { getMiniAppCopy, getMiniAppLayout, getProductById } from "@/features/miniapp/runtime";
 
 export default function ReportResultPage({ params }: { params: { reportId: string } }) {
   const report = getReports().find((item) => item.id === params.reportId) ?? getReports()[0];
   const product = getProductById(report.productType);
   const copy = getMiniAppCopy();
+  const layout = getMiniAppLayout();
 
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-result-${layout.resultVariant}`}>
       <BrandHeader />
       <div className="wireframe-content">
         <section className="wireframe-result-head">

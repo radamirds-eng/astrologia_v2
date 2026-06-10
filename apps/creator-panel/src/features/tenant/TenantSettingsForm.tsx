@@ -4,78 +4,27 @@ import { useEffect, useState } from "react";
 import {
   DEFAULT_TENANT_RUNTIME_CONFIG,
   type ProductType,
+  type TenantCopyOverrides,
   type TenantCurrency,
+  type TenantProductConfig,
   type TenantRuntimeConfig
 } from "@astro/api-contracts";
 import { SectionCard } from "@/components/SectionCard";
-import { StatusBadge } from "@/components/StatusBadge";
-import { buildMiniAppPreviewUrl, REGISTERED_DESIGN_IDS } from "./previewLink";
+import { AdvancedSection } from "./components/AdvancedSection";
+import { AppBuilderSummary } from "./components/AppBuilderSummary";
+import { CopyOverridesSection } from "./components/CopyOverridesSection";
+import { DesignCardPicker, openPreviewWithDesign } from "./components/DesignCardPicker";
+import { Field, TextAreaField, fieldClassName, labelClassName } from "./components/formFields";
+import { ProductEditorCard } from "./components/ProductEditorCard";
+import { buildMiniAppPreviewUrl } from "./previewLink";
 import { clearTenantConfigDraft, loadTenantConfigDraft, saveTenantConfigDraft } from "./tenantStorage";
 
 const currencies: TenantCurrency[] = ["RUB", "EUR", "USD"];
 const providerStatuses = ["not_configured", "pending", "active"] as const;
 
-const fieldClassName = "w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink";
-const labelClassName = "mb-1 block text-sm text-slate-500";
-
 type TenantSettingsFormProps = {
   creatorDisplayName: string;
 };
-
-function Field({
-  label,
-  value,
-  onChange,
-  type = "text"
-}: {
-  label: string;
-  value: string | number | boolean;
-  onChange: (value: string) => void;
-  type?: "text" | "number" | "checkbox" | "url";
-}) {
-  if (type === "checkbox") {
-    return (
-      <label className="flex items-center gap-2 text-sm text-ink">
-        <input
-          type="checkbox"
-          checked={Boolean(value)}
-          onChange={(event) => onChange(event.target.checked ? "true" : "false")}
-          className="rounded border-line"
-        />
-        {label}
-      </label>
-    );
-  }
-
-  return (
-    <label className="block">
-      <span className={labelClassName}>{label}</span>
-      <input
-        type={type === "number" ? "number" : "text"}
-        value={String(value)}
-        onChange={(event) => onChange(event.target.value)}
-        className={fieldClassName}
-      />
-    </label>
-  );
-}
-
-function TextAreaField({
-  label,
-  value,
-  onChange
-}: {
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-}) {
-  return (
-    <label className="block">
-      <span className={labelClassName}>{label}</span>
-      <textarea value={value} onChange={(event) => onChange(event.target.value)} rows={3} className={fieldClassName} />
-    </label>
-  );
-}
 
 export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormProps) {
   const [config, setConfig] = useState<TenantRuntimeConfig>(DEFAULT_TENANT_RUNTIME_CONFIG);
@@ -125,13 +74,43 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
     }));
   }
 
-  function updateProduct(productType: ProductType, field: string, value: string | number | boolean) {
+  function updateProduct(
+    productType: ProductType,
+    field: keyof TenantProductConfig,
+    value: string | number | boolean | string[]
+  ) {
     updateConfig((current) => ({
       ...current,
       products: current.products.map((product) =>
         product.productType === productType ? { ...product, [field]: value } : product
       )
     }));
+  }
+
+  function updateCopyOverride(group: keyof TenantCopyOverrides, field: string, value: string) {
+    updateConfig((current) => {
+      const existingOverrides = { ...current.copyOverrides };
+      const existingGroup = { ...(existingOverrides[group] ?? {}) } as Record<string, string>;
+
+      if (value.trim()) {
+        existingGroup[field] = value;
+        existingOverrides[group] = existingGroup as TenantCopyOverrides[typeof group];
+      } else {
+        delete existingGroup[field];
+        if (Object.keys(existingGroup).length === 0) {
+          delete existingOverrides[group];
+        } else {
+          existingOverrides[group] = existingGroup as TenantCopyOverrides[typeof group];
+        }
+      }
+
+      const nextOverrides = Object.keys(existingOverrides).length > 0 ? existingOverrides : undefined;
+
+      return {
+        ...current,
+        copyOverrides: nextOverrides
+      };
+    });
   }
 
   function handleSaveLocally() {
@@ -169,33 +148,28 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
     setStatusMessage("Открыта Mini App preview-ссылка с текущей конфигурацией.");
   }
 
+  function handlePreviewDesign(designId: string) {
+    if (config.design.activeDesignId !== designId) {
+      updateDesign("activeDesignId", designId);
+    }
+    openPreviewWithDesign(config, designId);
+    setStatusMessage(`Открыто превью с дизайном «${designId}».`);
+  }
+
   const sortedProducts = [...config.products].sort((left, right) => left.sortOrder - right.sortOrder);
 
   return (
     <div className="space-y-6">
-      <SectionCard title="Mock / Local Only">
-        <p className="text-sm text-slate-600">
-          Это локальная демо-конфигурация tenant runtime. Сохранение в backend пока не подключено. Для cross-app preview
-          используется query param <code className="rounded bg-panel px-1 py-0.5">tenantPreview</code>.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <button type="button" onClick={handleSaveLocally} className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-white">
-            Save locally
-          </button>
-          <button type="button" onClick={handleReset} className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
-            Reset to default
-          </button>
-          <button type="button" onClick={handleCopyJson} className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
-            Copy JSON
-          </button>
-          <button type="button" onClick={handleOpenPreview} className="rounded-md border border-line bg-panel px-4 py-2 text-sm font-medium text-ink">
-            Open Mini App Preview
-          </button>
-        </div>
-        {statusMessage ? <p className="mt-3 text-sm text-slate-600">{statusMessage}</p> : null}
-      </SectionCard>
+      <AppBuilderSummary
+        config={config}
+        statusMessage={statusMessage}
+        onSaveLocally={handleSaveLocally}
+        onReset={handleReset}
+        onCopyJson={handleCopyJson}
+        onOpenPreview={handleOpenPreview}
+      />
 
-      <SectionCard title="Brand">
+      <SectionCard title="Бренд" description="Название, приветствие и основные тексты приложения.">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Creator display name" value={config.brand.creatorDisplayName} onChange={(value) => updateBrand("creatorDisplayName", value)} />
           <Field label="Brand name" value={config.brand.brandName} onChange={(value) => updateBrand("brandName", value)} />
@@ -208,71 +182,13 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
         </div>
       </SectionCard>
 
-      <SectionCard title="Products & Prices" description="Все 5 canonical product types. Disabled products скрываются в Mini App.">
-        <div className="space-y-6">
-          {sortedProducts.map((product) => (
-            <div key={product.productType} className="rounded-lg border border-line bg-panel p-4">
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <StatusBadge label={product.productType} tone="good" />
-                <StatusBadge label={product.enabled ? "enabled" : "disabled"} tone={product.enabled ? "good" : "warning"} />
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                <Field label="Enabled" value={product.enabled} type="checkbox" onChange={(value) => updateProduct(product.productType, "enabled", value === "true")} />
-                <Field label="Sort order" value={product.sortOrder} type="number" onChange={(value) => updateProduct(product.productType, "sortOrder", Number(value) || 0)} />
-                <Field label="Display title" value={product.displayTitle} onChange={(value) => updateProduct(product.productType, "displayTitle", value)} />
-                <Field label="Short title" value={product.shortTitle ?? ""} onChange={(value) => updateProduct(product.productType, "shortTitle", value)} />
-                <Field label="Price amount" value={product.priceAmount} type="number" onChange={(value) => updateProduct(product.productType, "priceAmount", Number(value) || 0)} />
-                <Field label="Price label" value={product.priceLabel} onChange={(value) => updateProduct(product.productType, "priceLabel", value)} />
-                <label className="block">
-                  <span className={labelClassName}>Currency</span>
-                  <select
-                    value={product.currency}
-                    onChange={(event) => updateProduct(product.productType, "currency", event.target.value)}
-                    className={fieldClassName}
-                  >
-                    {currencies.map((currency) => (
-                      <option key={currency} value={currency}>
-                        {currency}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Field label="Badge" value={product.badge ?? ""} onChange={(value) => updateProduct(product.productType, "badge", value)} />
-                <Field label="Card CTA" value={product.cardCtaLabel} onChange={(value) => updateProduct(product.productType, "cardCtaLabel", value)} />
-                <Field label="Detail CTA" value={product.detailCtaLabel} onChange={(value) => updateProduct(product.productType, "detailCtaLabel", value)} />
-                <Field
-                  label="Confirmation CTA"
-                  value={product.confirmationCtaLabel ?? ""}
-                  onChange={(value) => updateProduct(product.productType, "confirmationCtaLabel", value)}
-                />
-                <div className="md:col-span-2">
-                  <TextAreaField label="Short description" value={product.shortDescription} onChange={(value) => updateProduct(product.productType, "shortDescription", value)} />
-                </div>
-                <div className="md:col-span-2">
-                  <TextAreaField label="Full description" value={product.fullDescription} onChange={(value) => updateProduct(product.productType, "fullDescription", value)} />
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </SectionCard>
-
-      <SectionCard title="Design">
-        <div className="grid gap-4 md:grid-cols-2">
-          <label className="block">
-            <span className={labelClassName}>Active design id</span>
-            <select
-              value={config.design.activeDesignId}
-              onChange={(event) => updateDesign("activeDesignId", event.target.value)}
-              className={fieldClassName}
-            >
-              {REGISTERED_DESIGN_IDS.map((designId) => (
-                <option key={designId} value={designId}>
-                  {designId}
-                </option>
-              ))}
-            </select>
-          </label>
+      <SectionCard title="Дизайн" description="Выберите визуальный стиль Mini App. Скоро появятся дополнительные пресеты.">
+        <DesignCardPicker
+          config={config}
+          onSelectDesign={(designId) => updateDesign("activeDesignId", designId)}
+          onPreviewDesign={handlePreviewDesign}
+        />
+        <div className="mt-4">
           <Field
             label="Preview override allowed"
             value={config.design.allowPreviewOverride}
@@ -282,7 +198,19 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
         </div>
       </SectionCard>
 
-      <SectionCard title="Support & Legal">
+      <SectionCard title="Тексты" description="Глобальные тексты экранов Mini App. Пустое поле использует текст дизайна или базовый набор.">
+        <CopyOverridesSection config={config} onUpdateCopyOverride={updateCopyOverride} />
+      </SectionCard>
+
+      <SectionCard title="Продукты и цены" description="Все 5 canonical product types. Отключённые продукты скрываются в Mini App.">
+        <div className="space-y-4">
+          {sortedProducts.map((product) => (
+            <ProductEditorCard key={product.productType} product={product} onUpdateProduct={updateProduct} />
+          ))}
+        </div>
+      </SectionCard>
+
+      <SectionCard title="Поддержка и юридические ссылки">
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Support contact" value={config.support.supportContact} onChange={(value) => updateSupport("supportContact", value)} />
           <Field label="Telegram bot username" value={config.support.telegramBotUsername ?? ""} onChange={(value) => updateSupport("telegramBotUsername", value)} />
@@ -292,7 +220,7 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
         </div>
       </SectionCard>
 
-      <SectionCard title="Payments Placeholder">
+      <SectionCard title="Платежи (заглушка)">
         <div className="grid gap-4 md:grid-cols-2">
           <label className="block">
             <span className={labelClassName}>Currency</span>
@@ -381,11 +309,13 @@ export function TenantSettingsForm({ creatorDisplayName }: TenantSettingsFormPro
         </div>
       </SectionCard>
 
-      <SectionCard title="Preview Link">
-        <p className="text-sm text-slate-600">Текущая ссылка для открытия Mini App с этой конфигурацией:</p>
-        <code className="mt-3 block overflow-x-auto rounded-lg border border-line bg-panel p-3 text-xs text-ink">
-          {buildMiniAppPreviewUrl(config)}
-        </code>
+      <SectionCard title="Расширенные настройки">
+        <AdvancedSection
+          config={config}
+          onUpdateDesignId={(designId) => updateDesign("activeDesignId", designId)}
+          onCopyJson={handleCopyJson}
+          onReset={handleReset}
+        />
       </SectionCard>
     </div>
   );

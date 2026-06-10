@@ -21,9 +21,10 @@ export default async function SettingsPage({ searchParams }: PageProps) {
     <DashboardShell dateRange={period} requiredPermission="manage_settings">
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-ink">Mini App Settings</h1>
+          <h1 className="text-2xl font-semibold text-ink">Настройка приложения</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Локальная демо-конфигурация для бренда, продуктовой матрицы и дизайна. Сохранение в backend пока не подключено.
+            Mini App Builder для бренда, текстов, продуктов и дизайна. Сохранение локально влияет только на Creator Panel;
+            превью отправляет текущую конфигурацию в Mini App.
           </p>
         </div>
         {profileResult.ok ? (

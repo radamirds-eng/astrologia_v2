@@ -7,6 +7,7 @@ import {
   type TenantRuntimeConfig
 } from "@astro/api-contracts";
 import { defaultMiniAppDesignId, getMiniAppDesign } from "./designs/registry";
+import type { MiniAppDesignLayout } from "./designs/types";
 import { canonicalCopy, canonicalProductContent, profilePreset, resolveCopy, buildSeedReport, loadingSteps, defaultDraft, transactionSeed } from "./content";
 import type { MiniAppProduct, MiniAppReport, MiniAppSupportLinks } from "./types";
 
@@ -103,6 +104,21 @@ export function getMiniAppCopy() {
   const design = getMiniAppDesign(getResolvedDesignId());
   return resolveCopy(canonicalCopy, design.copy, tenantRuntimeConfig.copyOverrides);
 }
+
+const DEFAULT_MINI_APP_LAYOUT: MiniAppDesignLayout = {
+  homeVariant: "classic",
+  catalogVariant: "cards",
+  productDetailVariant: "classic",
+  resultVariant: "cards",
+  profileVariant: "classic"
+};
+
+export function getMiniAppLayout(): MiniAppDesignLayout {
+  const design = getMiniAppDesign(getResolvedDesignId());
+  return { ...DEFAULT_MINI_APP_LAYOUT, ...design.layout };
+}
+
+export type { MiniAppDesignLayout };
 
 export function getSupportLinks(): MiniAppSupportLinks {
   const support = getResolvedTenantRuntimeConfig().support;

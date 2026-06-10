@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { BrandHeader, PageBlock } from "@/components/miniapp/Wireframe";
 import { getBalanceAmount, getReports, setSelectedProduct } from "@/features/miniapp/state";
-import { getBrandContent, getMiniAppCopy, getProducts } from "@/features/miniapp/runtime";
+import { getBrandContent, getMiniAppCopy, getMiniAppLayout, getProducts } from "@/features/miniapp/runtime";
 
 export default function HomePage() {
   const reports = getReports();
@@ -11,11 +11,12 @@ export default function HomePage() {
   const balance = getBalanceAmount();
   const brand = getBrandContent();
   const copy = getMiniAppCopy();
+  const layout = getMiniAppLayout();
   const products = getProducts();
   const heroProduct = products.find((product) => product.id === "free") ?? products[0] ?? null;
 
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-home-${layout.homeVariant}`}>
       <BrandHeader />
       <div className="wireframe-content">
         <section className="wireframe-section-intro">
