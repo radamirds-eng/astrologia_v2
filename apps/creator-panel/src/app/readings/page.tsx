@@ -21,7 +21,7 @@ export default async function ReadingsPage({ searchParams }: PageProps) {
   const weakestMode = rankedModes[rankedModes.length - 1];
 
   return (
-    <DashboardShell dateRange={period} requiredPermission="view_readings">
+    <DashboardShell dateRange={period} requiredPermission="view_dashboard">
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-semibold text-ink">Readings</h1>

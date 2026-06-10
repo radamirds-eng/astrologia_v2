@@ -34,7 +34,7 @@ import type {
 } from "./contracts";
 import { ALL_CREATOR_PERMISSIONS } from "@/features/auth/permissions";
 
-const creatorRoles: CreatorRole[] = ["owner", "manager", "analyst", "support"];
+const creatorRoles: CreatorRole[] = ["owner", "admin", "editor", "viewer"];
 const creatorPermissions: CreatorPermission[] = ALL_CREATOR_PERMISSIONS;
 const sessionStatuses: CreatorSessionStatus[] = ["demo", "authenticated", "unauthenticated", "expired", "backend_not_connected"];
 const authProviders: AuthProvider[] = ["demo", "backend"];
@@ -185,7 +185,7 @@ export function mapCreatorSessionDto(dto: CreatorSessionDto): CreatorSession {
     creatorId: dto.creatorId,
     displayName: dto.displayName,
     email: dto.email,
-    role: enumOr(dto.role, creatorRoles, "support"),
+    role: enumOr(dto.role, creatorRoles, "viewer"),
     permissions: Array.isArray(dto.permissions)
       ? dto.permissions.filter((permission): permission is CreatorPermission => creatorPermissions.includes(permission))
       : [],

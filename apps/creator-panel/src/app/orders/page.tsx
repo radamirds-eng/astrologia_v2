@@ -16,8 +16,7 @@ export default function OrdersPage({ searchParams }: PageProps) {
   const period = parseDateRange(searchParams?.period);
 
   return (
-    // TODO(BACKEND-FE-CONTRACTS-01): replace view_finance with view_orders when backend adds it.
-    <CreatorPanelShell dateRange={period} requiredPermission="view_finance">
+    <CreatorPanelShell dateRange={period} requiredPermission="view_orders">
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Заказы"

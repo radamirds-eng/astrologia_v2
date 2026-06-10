@@ -19,7 +19,7 @@ export async function CreatorPanelShell({ children, dateRange, requiredPermissio
     ? sessionResult.data
     : ({
         status: "backend_not_connected",
-        role: "support",
+        role: "viewer",
         permissions: [],
         source: "backend"
       } satisfies CreatorSession);

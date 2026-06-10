@@ -15,6 +15,8 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `POST /api/generate` — validated generation flow with lifecycle persistence and nested astro data
 - `GET /api/generations` — lightweight generation list for debugging/ops use
 - `GET /api/generations/{generation_id}` — full generation record retrieval
+- `GET /api/creator/session` — demo creator session + permissions (no real login MVP)
+- `GET /api/creator/permissions` — permission list for current demo creator
 - `GET /api/creator/tenant` — default tenant metadata (no auth MVP)
 - `GET /api/creator/tenant/draft` — load or seed tenant draft config
 - `PUT /api/creator/tenant/draft` — save tenant draft config

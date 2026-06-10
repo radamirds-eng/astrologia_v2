@@ -2,6 +2,13 @@ export * from "./shared";
 export * from "./miniapp";
 export * from "./creator";
 export * from "./creatorBackend";
+export type {
+  CreatorPermission,
+  CreatorPermissionsResponse,
+  CreatorRole,
+  CreatorSessionResponse,
+  CreatorSessionUser,
+} from "./creatorBackend";
 export * from "./tenantRuntime";
 export * from "./tenantBackend";
 export * from "./tenantPreview";

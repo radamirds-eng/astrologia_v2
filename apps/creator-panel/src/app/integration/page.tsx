@@ -33,7 +33,7 @@ export default async function IntegrationPage({ searchParams }: PageProps) {
   ];
 
   return (
-    <DashboardShell dateRange={period} requiredPermission="manage_integration">
+    <DashboardShell dateRange={period} requiredPermission="edit_settings">
       <div className="space-y-6">
         <div>
           <h1 className="text-2xl font-semibold text-ink">Integration</h1>

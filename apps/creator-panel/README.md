@@ -110,21 +110,16 @@ Demo auth mode is the default:
 NEXT_PUBLIC_AUTH_MODE=demo
 ```
 
-To prepare for future platform backend auth:
+To fetch session and permissions from the platform backend:
 
 ```bash
 NEXT_PUBLIC_AUTH_MODE=backend
-NEXT_PUBLIC_API_BASE_URL=https://api.example.com
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 ```
 
-The auth shell includes:
+Backend endpoints: `GET /api/creator/session`, `GET /api/creator/permissions`. Returns a fixed demo creator user until a real auth provider ships.
 
-- session and role/permission types in `src/config/types.ts`
-- demo and API auth repositories in `src/features/auth`
-- protected dashboard shell with session/status badges
-- `/login` and `/logout` placeholder routes
-
-In demo auth mode, the panel uses a local demo owner session with all permissions. In backend auth mode without `NEXT_PUBLIC_API_BASE_URL`, dashboard pages show a backend-auth-not-connected state instead of crashing.
+In demo auth mode, the panel uses a local demo owner session with all target permissions (`view_dashboard`, `edit_settings`, `publish_tenant`, `view_orders`, etc.). In backend auth mode without `NEXT_PUBLIC_API_BASE_URL`, dashboard pages show a backend-auth-not-connected state instead of crashing.
 
 ## Branch Model
 

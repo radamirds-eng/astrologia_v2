@@ -21,7 +21,7 @@ export default async function SettingsPage({ searchParams }: PageProps) {
   const session = sessionResult.ok ? sessionResult.data : null;
 
   return (
-    <CreatorPanelShell dateRange={period} requiredPermission="manage_settings">
+    <CreatorPanelShell dateRange={period} requiredPermission="edit_settings">
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Конструктор приложения"
@@ -37,6 +37,7 @@ export default async function SettingsPage({ searchParams }: PageProps) {
           <TenantSettingsForm
             creatorDisplayName={profileResult.data.displayName}
             sessionPermissions={session?.permissions}
+            canPublish={session?.permissions.includes("publish_tenant") ?? true}
           />
         ) : (
           <ErrorBlock error={profileResult.error} />

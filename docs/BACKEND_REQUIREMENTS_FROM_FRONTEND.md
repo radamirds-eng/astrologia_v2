@@ -362,23 +362,23 @@ Creator Panel API adapters today expect `/v1/creator/*` paths (see `apps/creator
 
 **Do not reuse `view_finance` for `/orders`.** Orders require dedicated `view_orders`.
 
-### 7.2 Frontend permission mapping (temporary — do not change in this package)
+### 7.2 Frontend permission mapping (aligned — AUTH-CREATOR-01)
 
-| Backend target | Frontend today | Notes |
-|----------------|----------------|-------|
-| `view_dashboard` | `view_overview` | Map in FE-CREATOR-BE-01 adapter |
-| `edit_settings` | `manage_settings` | Same route guard |
-| `publish_tenant` | *(not enforced)* | Add when publish API ships |
-| `view_analytics` | `view_analytics` | Match |
-| `view_finance` | `view_finance` | Match |
-| `view_orders` | **`view_finance`** | Temporary reuse; TODO in `orders/page.tsx` |
-| `manage_payouts` | *(not defined)* | Finance page shows mock payout UI only |
-| `manage_platform_settings` | `manage_settings` | Platform settings reuses settings permission |
-| `view_audit_log` | *(not defined)* | Placeholder only |
+| Backend permission | Creator Panel route / action |
+|--------------------|------------------------------|
+| `view_dashboard` | `/` (overview), legacy `/audience`, `/readings` |
+| `edit_settings` | `/settings`, `/preview`, `/integration` |
+| `publish_tenant` | Publish action on `/settings` |
+| `view_analytics` | `/analytics` |
+| `view_finance` | `/finance` |
+| `view_orders` | `/orders` |
+| `manage_platform_settings` | `/platform-settings` |
+| `manage_payouts` | Payout UI on `/finance` (display-only) |
+| `view_audit_log` | Audit section (future) |
 
-**Frontend permission list today** (`apps/creator-panel/src/features/auth/permissions.ts`): `view_overview`, `view_analytics`, `view_audience`, `view_readings`, `view_finance`, `manage_settings`, `manage_integration`. Demo auth grants all seven.
+**`/orders` uses dedicated `view_orders`** — no longer gated by `view_finance`.
 
-Shared contract type: `CreatorPermission` in `packages/api-contracts/src/creatorBackend.ts`.
+Shared contract types: `CreatorPermission`, `CreatorSessionResponse` in `packages/api-contracts/src/creatorBackend.ts`.
 
 ---
 

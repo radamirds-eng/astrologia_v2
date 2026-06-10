@@ -43,6 +43,7 @@ const providerStatusLabels: Record<(typeof providerStatuses)[number], string> = 
 type TenantSettingsFormProps = {
   creatorDisplayName: string;
   sessionPermissions?: string[];
+  canPublish?: boolean;
 };
 
 function serializeConfig(config: TenantRuntimeConfig) {
@@ -59,7 +60,7 @@ function withCreatorName(config: TenantRuntimeConfig, creatorDisplayName: string
   };
 }
 
-export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: TenantSettingsFormProps) {
+export function TenantSettingsForm({ creatorDisplayName, sessionPermissions, canPublish = true }: TenantSettingsFormProps) {
   const usesApiMode = usesCreatorApiTenantSource();
   const [config, setConfig] = useState<TenantRuntimeConfig>(DEFAULT_TENANT_RUNTIME_CONFIG);
   const [savedSnapshot, setSavedSnapshot] = useState<string | null>(null);
@@ -316,6 +317,7 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
         draftStatus={draftStatus}
         usesApiMode={usesApiMode}
         publishedAt={publishedAt}
+        canPublish={canPublish}
         isSaving={isSaving}
         isPublishing={isPublishing}
         onSaveDraft={handleSaveDraft}

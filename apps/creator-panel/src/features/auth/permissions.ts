@@ -1,13 +1,15 @@
-import type { CreatorPermission } from "@/config/types";
+import type { CreatorPermission } from "@astro/api-contracts";
 
 export const ALL_CREATOR_PERMISSIONS: CreatorPermission[] = [
-  "view_overview",
+  "view_dashboard",
+  "edit_settings",
+  "publish_tenant",
   "view_analytics",
-  "view_audience",
-  "view_readings",
   "view_finance",
-  "manage_settings",
-  "manage_integration"
+  "view_orders",
+  "manage_payouts",
+  "manage_platform_settings",
+  "view_audit_log"
 ];
 
 export function hasPermission(permissions: CreatorPermission[], required: CreatorPermission) {

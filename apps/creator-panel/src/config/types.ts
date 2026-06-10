@@ -123,16 +123,9 @@ export type ActivityEvent = {
   createdAt: string;
 };
 
-export type CreatorRole = "owner" | "manager" | "analyst" | "support";
+import type { CreatorPermission, CreatorRole } from "@astro/api-contracts";
 
-export type CreatorPermission =
-  | "view_overview"
-  | "view_analytics"
-  | "view_audience"
-  | "view_readings"
-  | "view_finance"
-  | "manage_settings"
-  | "manage_integration";
+export type { CreatorPermission, CreatorRole };
 
 export type CreatorSessionStatus = "demo" | "authenticated" | "unauthenticated" | "expired" | "backend_not_connected";
 

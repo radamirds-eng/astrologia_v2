@@ -8,6 +8,7 @@ type BuilderActionBarProps = {
   draftStatus: DraftStatus;
   usesApiMode: boolean;
   publishedAt: string | null;
+  canPublish: boolean;
   isSaving: boolean;
   isPublishing: boolean;
   onSaveDraft: () => void;
@@ -60,6 +61,7 @@ export function BuilderActionBar({
   draftStatus,
   usesApiMode,
   publishedAt,
+  canPublish,
   isSaving,
   isPublishing,
   onSaveDraft,
@@ -90,9 +92,15 @@ export function BuilderActionBar({
           <button
             type="button"
             onClick={onPublish}
-            disabled={!usesApiMode || isSaving || isPublishing || draftStatus === "dirty"}
+            disabled={!usesApiMode || !canPublish || isSaving || isPublishing || draftStatus === "dirty"}
             className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink disabled:opacity-60"
-            title={usesApiMode ? undefined : "Публикация доступна в API-режиме"}
+            title={
+              !usesApiMode
+                ? "Публикация доступна в API-режиме"
+                : !canPublish
+                  ? "Нет права publish_tenant"
+                  : undefined
+            }
           >
             {isPublishing ? "Публикация…" : "Опубликовать"}
           </button>

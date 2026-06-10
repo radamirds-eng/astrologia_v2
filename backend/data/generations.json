@@ -1,1 +1,251 @@
-[]
+[
+  {
+    "id": "d1f62738-91cb-4962-bb29-e3610c757133",
+    "status": "completed",
+    "product_type": "low_ticket_personal_growth",
+    "user_data": {
+      "name": "Анна",
+      "birth_date": "1998-07-23",
+      "birth_time": "00:00",
+      "birth_city": "Москва",
+      "gender": "female",
+      "language": "ru"
+    },
+    "astro_data": {
+      "structured": {
+        "status": "completed",
+        "birth_data": {
+          "birth_date": "1998-07-23",
+          "birth_time": "00:00",
+          "birth_city": "Москва",
+          "country": "Development",
+          "latitude": 55.7558,
+          "longitude": 37.6173,
+          "timezone": "Europe/Moscow",
+          "utc_datetime": "1998-07-22T20:00:00Z",
+          "julian_day": 2451017.333333
+        },
+        "planet_positions": [
+          {
+            "planet": "Sun",
+            "sign": "Cancer",
+            "degree": 29,
+            "minute": 48,
+            "longitude": 119.8,
+            "house": 5,
+            "is_retrograde": false,
+            "formatted": "Sun in Cancer 29°48’, in 5th House"
+          },
+          {
+            "planet": "Moon",
+            "sign": "Cancer",
+            "degree": 20,
+            "minute": 38,
+            "longitude": 110.64,
+            "house": 4,
+            "is_retrograde": false,
+            "formatted": "Moon in Cancer 20°38’, in 4th House"
+          }
+        ],
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aries",
+            "degree": 12,
+            "minute": 0,
+            "longitude": 12.0,
+            "formatted": "1st House in Aries 12°00’"
+          },
+          {
+            "house": 2,
+            "sign": "Taurus",
+            "degree": 8,
+            "minute": 0,
+            "longitude": 38.0,
+            "formatted": "2nd House in Taurus 8°00’"
+          }
+        ],
+        "aspects": [
+          {
+            "planet_1": "Sun",
+            "planet_2": "Moon",
+            "aspect": "conjunction",
+            "exact_angle": 0,
+            "orb_degree": 2,
+            "orb_minute": 10,
+            "formatted": "Sun conjunction Moon, orb 2°10’"
+          }
+        ],
+        "additional_points": [
+          {
+            "name": "Ascendant",
+            "sign": "Aries",
+            "degree": 12,
+            "minute": 0,
+            "longitude": 12.0,
+            "is_retrograde": false,
+            "formatted": "Ascendant in Aries 12°00’"
+          },
+          {
+            "name": "Midheaven",
+            "sign": "Capricorn",
+            "degree": 4,
+            "minute": 20,
+            "longitude": 274.333333,
+            "is_retrograde": false,
+            "formatted": "Midheaven in Capricorn 4°20’"
+          }
+        ],
+        "formatted": {
+          "planet_positions": "Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House",
+          "houses": "1st House in Aries 12°00’\n2nd House in Taurus 8°00’",
+          "aspects": "Sun conjunction Moon, orb 2°10’",
+          "additional_points": "Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’"
+        }
+      },
+      "formatted": {
+        "planet_positions": "Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House",
+        "houses": "1st House in Aries 12°00’\n2nd House in Taurus 8°00’",
+        "aspects": "Sun conjunction Moon, orb 2°10’",
+        "additional_points": "Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’"
+      }
+    },
+    "prompt_file": "prompts/low_ticket_personal_growth.txt",
+    "example_files": [
+      "examples/low_ticket_personal_growth_example.txt"
+    ],
+    "final_prompt": "Product type: low_ticket_personal_growth\nLanguage: ru\nName: Анна\nGender: female\nBirth date: 1998-07-23\nBirth time: 00:00\nBirth city: Москва\nPlanet positions: Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House\nHouses: 1st House in Aries 12°00’\n2nd House in Taurus 8°00’\nAspects: Sun conjunction Moon, orb 2°10’\nAdditional points: Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’\nPersonal request: \nQuestionnaire answers: \nExample text:\nPersonal growth example focused on strengths, timing, and gentle guidance.\n",
+    "generated_text": "[MOCK_AI] Product 'low_ticket_personal_growth' reading for Анна.\nPrompt length: 536.\nThis is deterministic development output.",
+    "pdf_template_key": "low_ticket_default",
+    "error": null,
+    "created_at": "2026-06-10T23:33:05.022718Z",
+    "updated_at": "2026-06-10T23:33:05.025763Z",
+    "completed_at": "2026-06-10T23:33:05.025750Z",
+    "failed_at": null
+  },
+  {
+    "id": "43a94c64-0e0a-45c8-8e81-f5596a52dc7b",
+    "status": "completed",
+    "product_type": "free",
+    "user_data": {
+      "name": "Тест",
+      "birth_date": "1990-01-15",
+      "birth_time": "12:00",
+      "birth_city": "Москва",
+      "gender": "female",
+      "language": "ru"
+    },
+    "astro_data": {
+      "structured": {
+        "status": "completed",
+        "birth_data": {
+          "birth_date": "1990-01-15",
+          "birth_time": "12:00",
+          "birth_city": "Москва",
+          "country": "Development",
+          "latitude": 55.7558,
+          "longitude": 37.6173,
+          "timezone": "Europe/Moscow",
+          "utc_datetime": "1998-07-22T20:00:00Z",
+          "julian_day": 2451017.333333
+        },
+        "planet_positions": [
+          {
+            "planet": "Sun",
+            "sign": "Cancer",
+            "degree": 29,
+            "minute": 48,
+            "longitude": 119.8,
+            "house": 5,
+            "is_retrograde": false,
+            "formatted": "Sun in Cancer 29°48’, in 5th House"
+          },
+          {
+            "planet": "Moon",
+            "sign": "Cancer",
+            "degree": 20,
+            "minute": 38,
+            "longitude": 110.64,
+            "house": 4,
+            "is_retrograde": false,
+            "formatted": "Moon in Cancer 20°38’, in 4th House"
+          }
+        ],
+        "houses": [
+          {
+            "house": 1,
+            "sign": "Aries",
+            "degree": 12,
+            "minute": 0,
+            "longitude": 12.0,
+            "formatted": "1st House in Aries 12°00’"
+          },
+          {
+            "house": 2,
+            "sign": "Taurus",
+            "degree": 8,
+            "minute": 0,
+            "longitude": 38.0,
+            "formatted": "2nd House in Taurus 8°00’"
+          }
+        ],
+        "aspects": [
+          {
+            "planet_1": "Sun",
+            "planet_2": "Moon",
+            "aspect": "conjunction",
+            "exact_angle": 0,
+            "orb_degree": 2,
+            "orb_minute": 10,
+            "formatted": "Sun conjunction Moon, orb 2°10’"
+          }
+        ],
+        "additional_points": [
+          {
+            "name": "Ascendant",
+            "sign": "Aries",
+            "degree": 12,
+            "minute": 0,
+            "longitude": 12.0,
+            "is_retrograde": false,
+            "formatted": "Ascendant in Aries 12°00’"
+          },
+          {
+            "name": "Midheaven",
+            "sign": "Capricorn",
+            "degree": 4,
+            "minute": 20,
+            "longitude": 274.333333,
+            "is_retrograde": false,
+            "formatted": "Midheaven in Capricorn 4°20’"
+          }
+        ],
+        "formatted": {
+          "planet_positions": "Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House",
+          "houses": "1st House in Aries 12°00’\n2nd House in Taurus 8°00’",
+          "aspects": "Sun conjunction Moon, orb 2°10’",
+          "additional_points": "Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’"
+        }
+      },
+      "formatted": {
+        "planet_positions": "Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House",
+        "houses": "1st House in Aries 12°00’\n2nd House in Taurus 8°00’",
+        "aspects": "Sun conjunction Moon, orb 2°10’",
+        "additional_points": "Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’"
+      }
+    },
+    "prompt_file": "prompts/free.txt",
+    "example_files": [
+      "examples/free_example_1.txt",
+      "examples/free_example_2.txt"
+    ],
+    "final_prompt": "Product type: free\nLanguage: ru\nName: Тест\nGender: female\nBirth date: 1990-01-15\nBirth time: 12:00\nBirth city: Москва\nPlanet positions: Sun in Cancer 29°48’, in 5th House\nMoon in Cancer 20°38’, in 4th House\nHouses: 1st House in Aries 12°00’\n2nd House in Taurus 8°00’\nAspects: Sun conjunction Moon, orb 2°10’\nAdditional points: Ascendant in Aries 12°00’\nMidheaven in Capricorn 4°20’\nPersonal request: \nQuestionnaire answers: \nExample text:\nFree example one for a short welcome reading.\n\nFree example two for a short welcome reading.\n",
+    "generated_text": "[MOCK_AI] Product 'free' reading for Тест.\nPrompt length: 532.\nThis is deterministic development output.",
+    "pdf_template_key": "free_default",
+    "error": null,
+    "created_at": "2026-06-10T23:33:07.085217Z",
+    "updated_at": "2026-06-10T23:33:07.088601Z",
+    "completed_at": "2026-06-10T23:33:07.088573Z",
+    "failed_at": null
+  }
+]

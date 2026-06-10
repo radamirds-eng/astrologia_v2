@@ -18,7 +18,7 @@ export default function PlatformSettingsPage({ searchParams }: PageProps) {
   const period = parseDateRange(searchParams?.period);
 
   return (
-    <CreatorPanelShell dateRange={period} requiredPermission="manage_settings">
+    <CreatorPanelShell dateRange={period} requiredPermission="manage_platform_settings">
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Настройки платформы"

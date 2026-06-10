@@ -30,27 +30,30 @@ Recommended development packages after monorepo foundation migration and creator
 
 **Status: implemented.** End-to-end runbook and backend curl smoke script for Creator Panel publish → Mini App runtime → generation. See [PILOT_E2E_SMOKE.md](./PILOT_E2E_SMOKE.md).
 
-## 8. Backend Implementation Sequence
+## 8. AUTH-CREATOR-01 — Creator Session + Permissions Alignment
 
-Recommended order after pilot E2E smoke:
+**Status: implemented.** Backend MVP session endpoints (`GET /api/creator/session`, `GET /api/creator/permissions`) and Creator Panel permission alignment with target keys including dedicated `view_orders` for `/orders`. Demo auth mode preserved; API session via `NEXT_PUBLIC_AUTH_MODE=backend`.
 
-1. **AUTH-CREATOR-01** — Creator Session + Permissions + Frontend Permission Alignment
-2. **BE-ANALYTICS-01** — Analytics Event Ingestion + Summary API
-3. **BE-ORDERS-01** — Orders/Reports Backend
-4. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
+## 9. Backend Implementation Sequence
 
-## 9. Creator Panel Presentation Mode (RU)
+Recommended order after creator auth MVP:
+
+1. **ANALYTICS-01** — Analytics Ingestion + Mini App Events + Creator Analytics Adapter
+2. **BE-ORDERS-01** — Orders/Reports Backend
+3. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
+
+## 10. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 10. Astro Precision and Ephemeris Data
+## 11. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 11. Backend API Contract Finalization
+## 12. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **AUTH-CREATOR-01** (creator session + permissions + frontend permission alignment) as the next integration package.
+Continue with **ANALYTICS-01** (analytics ingestion + Mini App events + Creator analytics adapter) as the next integration package.

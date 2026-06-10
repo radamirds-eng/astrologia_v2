@@ -26,7 +26,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 | Component | Status |
 |-----------|--------|
 | Mini App | Runnable Next.js app with demo/API generation and demo/API public runtime config adapters |
-| Creator Panel | Runnable Next.js dashboard; tenant settings/publish backend adapter (FE-CREATOR-BE-01) |
+| Creator Panel | Runnable Next.js dashboard; tenant settings/publish + creator session/permissions MVP (AUTH-CREATOR-01) |
 | Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, BE-TENANT-01 tenant draft/publish/public runtime, and real/dev astro modes |
 | API Contracts | Shared DTOs including product generation contracts, tenant backend/runtime types, and Mini App adapter helpers |
 
@@ -67,7 +67,7 @@ The real astro engine depends on `pyswisseph`, a bundled local city dictionary, 
 Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
 Mini App API-mode integration guidance lives in [docs/MINIAPP_BACKEND_INTEGRATION.md](docs/MINIAPP_BACKEND_INTEGRATION.md).
 Backend requirements derived from the finished frontend are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md).
-Tenant draft/publish/public runtime API details are in [docs/TENANT_BACKEND_API.md](docs/TENANT_BACKEND_API.md).
+Tenant draft/publish/public runtime API details are in [docs/TENANT_BACKEND_API.md](docs/TENANT_BACKEND_API.md). Creator session/permissions MVP is documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md).
 
 ## Checks
 

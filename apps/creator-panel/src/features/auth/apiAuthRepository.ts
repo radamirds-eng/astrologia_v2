@@ -1,14 +1,14 @@
 import { appEnv } from "@/config/env";
 import type { CreatorSession } from "@/config/types";
-import type { CreatorSessionDto } from "@/features/api/contracts";
-import { mapCreatorSessionDto } from "@/features/api/mappers";
+import type { CreatorSessionResponse } from "@astro/api-contracts";
 import { fail, fromApiError, ok, type DataResult } from "@/features/result";
 import { apiGet } from "@/lib/apiClient";
 import type { AuthRepository } from "./authRepository";
+import { mapCreatorSessionResponse } from "./mapCreatorSession";
 
 const backendNotConnectedSession = (): CreatorSession => ({
   status: "backend_not_connected",
-  role: "support",
+  role: "viewer",
   permissions: [],
   source: "backend"
 });
@@ -19,9 +19,9 @@ export const apiAuthRepository: AuthRepository = {
       return ok(backendNotConnectedSession());
     }
 
-    const result = await apiGet<CreatorSessionDto>({
+    const result = await apiGet<CreatorSessionResponse>({
       baseUrl: appEnv.apiBaseUrl,
-      path: "/v1/creator/session"
+      path: "/api/creator/session"
     });
 
     if (!result.ok) {
@@ -32,7 +32,7 @@ export const apiAuthRepository: AuthRepository = {
       if (result.error.status === 401) {
         return ok({
           status: "unauthenticated",
-          role: "support",
+          role: "viewer",
           permissions: [],
           source: "backend"
         });
@@ -41,7 +41,7 @@ export const apiAuthRepository: AuthRepository = {
       if (result.error.status === 403) {
         return ok({
           status: "expired",
-          role: "support",
+          role: "viewer",
           permissions: [],
           source: "backend"
         });
@@ -50,7 +50,7 @@ export const apiAuthRepository: AuthRepository = {
       return fromApiError(result.error);
     }
 
-    return ok(mapCreatorSessionDto(result.data));
+    return ok(mapCreatorSessionResponse(result.data));
   },
   async getRequiredSession() {
     const sessionResult = await this.getCurrentSession();

@@ -16,6 +16,25 @@ export type CreatorPermission =
   | "manage_platform_settings"
   | "view_audit_log";
 
+export type CreatorRole = "owner" | "admin" | "editor" | "viewer";
+
+export type CreatorSessionUser = {
+  id: string;
+  displayName: string;
+  email: string;
+  role: CreatorRole;
+  tenantId: string;
+};
+
+export type CreatorSessionResponse = {
+  user: CreatorSessionUser;
+  permissions: CreatorPermission[];
+};
+
+export type CreatorPermissionsResponse = {
+  permissions: CreatorPermission[];
+};
+
 export type AnalyticsEventName =
   | "app_open"
   | "product_view"

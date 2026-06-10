@@ -16,7 +16,7 @@ export default function HomePage({ searchParams }: PageProps) {
   const period = parseDateRange(searchParams?.period);
 
   return (
-    <CreatorPanelShell dateRange={period} requiredPermission="view_overview">
+    <CreatorPanelShell dateRange={period} requiredPermission="view_dashboard">
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Обзор"

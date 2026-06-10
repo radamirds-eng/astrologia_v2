@@ -15,7 +15,7 @@ export default function PreviewPage({ searchParams }: PageProps) {
   const period = parseDateRange(searchParams?.period);
 
   return (
-    <CreatorPanelShell dateRange={period} requiredPermission="manage_settings">
+    <CreatorPanelShell dateRange={period} requiredPermission="edit_settings">
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Центр превью"

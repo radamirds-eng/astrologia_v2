@@ -231,9 +231,10 @@ Restart Next.js dev servers after changing `.env.local` files.
 
 ### 15. Known limitations
 
-- No auth — all creator routes use the default tenant (`demo-tenant`)
+- No real login provider — creator session returns a fixed demo user until auth provider ships
+- All creator routes use the default tenant (`demo-tenant`) without session validation
 - JSON file storage only (`tenants.json`, `generations.json`)
-- `NEXT_PUBLIC_DATA_SOURCE`, `NEXT_PUBLIC_RUNTIME_SOURCE`, and `NEXT_PUBLIC_CREATOR_DATA_SOURCE` are independent toggles
+- `NEXT_PUBLIC_DATA_SOURCE`, `NEXT_PUBLIC_RUNTIME_SOURCE`, `NEXT_PUBLIC_CREATOR_DATA_SOURCE`, and `NEXT_PUBLIC_AUTH_MODE` are independent toggles
 - `POST /api/generate` is not tenant-scoped yet (BE-ORDERS-01 future)
 - Manual browser steps required for full UI verification
 - Preview via `tenantPreview` still bypasses published runtime (by design)
@@ -256,4 +257,4 @@ cd backend && python3 -m pytest
 
 ## Next package
 
-**AUTH-CREATOR-01** — Creator session + permissions + frontend permission alignment
+**ANALYTICS-01** — Analytics ingestion + Mini App events + Creator analytics adapter
