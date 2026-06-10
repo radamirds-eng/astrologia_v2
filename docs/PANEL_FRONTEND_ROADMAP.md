@@ -9,21 +9,15 @@ Backend integration is intentionally postponed until the main frontend flows are
 | CONFIG-02 | App builder settings, design readiness |
 | DESIGN-01 | Mini App design presets |
 | PANEL-FE-01 | Information architecture, navigation shell, overview, preview center, mock dashboards |
+| PANEL-FE-02 | App builder UX: section nav, Russian labels, dirty state, sticky actions, setup validation, preview section |
 
 ## Upcoming packages
-
-### PANEL-FE-02 — App Builder UX Hardening
-
-- Split builder into sub-routes or anchored sections
-- Russian button copy in `AppBuilderSummary`
-- Improved mobile form layout
-- Clearer save/preview/reset affordances
 
 ### PANEL-FE-03 — Dashboard Overview Mock Enhancements
 
 - Richer overview cards tied to draft state
 - Progress visualization for setup checklist
-- Links to specific builder sections
+- Deep links to builder section anchors (`/settings#products`, etc.)
 
 ### PANEL-FE-04 — Analytics Dashboard Mock
 
@@ -45,7 +39,7 @@ Backend integration is intentionally postponed until the main frontend flows are
 
 ### PANEL-FE-07 — Pilot Creator Experience Polish
 
-- Russian copy pass across panel
+- Russian copy pass across remaining panel pages
 - Mobile nav improvements
 - Onboarding hints for first-time creators
 

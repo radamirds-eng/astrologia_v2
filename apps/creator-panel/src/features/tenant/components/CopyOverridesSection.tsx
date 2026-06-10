@@ -39,7 +39,7 @@ export function CopyOverridesSection({ config, onUpdateCopyOverride }: CopyOverr
   return (
     <div className="space-y-6">
       <p className="text-sm text-slate-600">
-        Измените тексты приложения без JSON. Пустое поле вернёт текст из дизайна или базового набора.
+        Пустое поле использует текст выбранного дизайна или базовый текст приложения.
       </p>
       {COPY_OVERRIDE_FIELD_GROUPS.map((group) => (
         <div key={group.title} className="rounded-lg border border-line bg-panel p-4">

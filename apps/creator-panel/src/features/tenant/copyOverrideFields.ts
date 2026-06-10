@@ -29,7 +29,7 @@ export const COPY_OVERRIDE_FIELD_GROUPS: {
     ]
   },
   {
-    title: "Сценарий",
+    title: "Форма",
     fields: [
       { group: "flow", field: "birthHint", label: "Подсказка по дате рождения" },
       { group: "flow", field: "questionnaireTitle", label: "Заголовок анкеты" },
@@ -47,10 +47,15 @@ export const COPY_OVERRIDE_FIELD_GROUPS: {
     ]
   },
   {
-    title: "Профиль и баланс",
+    title: "Профиль",
     fields: [
       { group: "profile", field: "birthDataTitle", label: "Заголовок данных рождения" },
-      { group: "profile", field: "balanceTitle", label: "Заголовок баланса" },
+      { group: "profile", field: "balanceTitle", label: "Заголовок баланса" }
+    ]
+  },
+  {
+    title: "Баланс",
+    fields: [
       { group: "balance", field: "pageTitle", label: "Заголовок страницы баланса" },
       { group: "balance", field: "topUpTitle", label: "Заголовок пополнения" },
       { group: "balance", field: "paymentTitle", label: "Заголовок оплаты" },

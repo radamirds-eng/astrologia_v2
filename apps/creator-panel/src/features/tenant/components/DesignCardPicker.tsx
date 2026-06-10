@@ -1,4 +1,4 @@
-import { MINI_APP_DESIGN_CATALOG, type TenantRuntimeConfig } from "@astro/api-contracts";
+import { MINI_APP_DESIGN_CATALOG, type MiniAppDesignMetadata, type TenantRuntimeConfig } from "@astro/api-contracts";
 import { buildMiniAppPreviewUrl } from "../previewLink";
 
 type DesignCardPickerProps = {
@@ -6,6 +6,14 @@ type DesignCardPickerProps = {
   onSelectDesign: (designId: string) => void;
   onPreviewDesign: (designId: string) => void;
 };
+
+function getDesignDisplayName(design: MiniAppDesignMetadata) {
+  if (design.id === "wireframe") {
+    return "Wireframe — технический режим для проверки структуры";
+  }
+
+  return design.name;
+}
 
 export function DesignCardPicker({ config, onSelectDesign, onPreviewDesign }: DesignCardPickerProps) {
   return (
@@ -22,7 +30,7 @@ export function DesignCardPicker({ config, onSelectDesign, onPreviewDesign }: De
           >
             <div className="flex items-start justify-between gap-2">
               <div>
-                <h3 className="text-base font-semibold text-ink">{design.name}</h3>
+                <h3 className="text-base font-semibold text-ink">{getDesignDisplayName(design)}</h3>
                 <p className="mt-1 text-xs text-slate-400">{design.id}</p>
               </div>
               {isSelected ? (
@@ -53,7 +61,7 @@ export function DesignCardPicker({ config, onSelectDesign, onPreviewDesign }: De
                 onClick={() => onPreviewDesign(design.id)}
                 className="rounded-md border border-line bg-white px-3 py-1.5 text-sm font-medium text-ink"
               >
-                {design.previewLabel ?? "Preview with this design"}
+                {design.previewLabel ?? "Открыть превью"}
               </button>
             </div>
           </article>

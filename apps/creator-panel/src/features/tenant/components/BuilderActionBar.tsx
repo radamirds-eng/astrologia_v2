@@ -1,8 +1,11 @@
 import { MINI_APP_DESIGN_CATALOG, type TenantRuntimeConfig } from "@astro/api-contracts";
+import { StatusBadge } from "@/components/StatusBadge";
 
-type AppBuilderSummaryProps = {
+export type DraftStatus = "dirty" | "saved" | "reset";
+
+type BuilderActionBarProps = {
   config: TenantRuntimeConfig;
-  statusMessage: string | null;
+  draftStatus: DraftStatus;
   onSaveLocally: () => void;
   onReset: () => void;
   onCopyJson: () => void;
@@ -24,76 +27,74 @@ function formatUpdatedAt(value: string) {
   });
 }
 
-export function AppBuilderSummary({
+function getStatusLine(draftStatus: DraftStatus) {
+  if (draftStatus === "dirty") {
+    return { label: "Есть несохранённые изменения", tone: "warning" as const };
+  }
+
+  if (draftStatus === "saved") {
+    return { label: "Черновик сохранён локально", tone: "good" as const };
+  }
+
+  return { label: "Сброшено к демо-настройкам", tone: "muted" as const };
+}
+
+export function BuilderActionBar({
   config,
-  statusMessage,
+  draftStatus,
   onSaveLocally,
   onReset,
   onCopyJson,
   onOpenPreview
-}: AppBuilderSummaryProps) {
+}: BuilderActionBarProps) {
   const activeDesign =
     MINI_APP_DESIGN_CATALOG.find((design) => design.id === config.design.activeDesignId) ??
     MINI_APP_DESIGN_CATALOG[0];
   const enabledProductsCount = config.products.filter((product) => product.enabled).length;
+  const statusLine = getStatusLine(draftStatus);
 
   return (
-    <div className="rounded-lg border border-line bg-white p-5 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h2 className="text-lg font-semibold text-ink">Обзор приложения</h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Сохранение локально влияет только на Creator Panel. «Открыть превью» отправляет текущую конфигурацию в Mini
-            App. Backend save пока не подключён.
-          </p>
-        </div>
+    <div className="sticky top-[52px] z-10 rounded-lg border border-line bg-white/95 p-4 shadow-sm backdrop-blur">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <StatusBadge label={statusLine.label} tone={statusLine.tone} />
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={onSaveLocally} className="rounded-md bg-ink px-4 py-2 text-sm font-medium text-white">
-            Save locally
+            Сохранить локально
           </button>
           <button
             type="button"
             onClick={onOpenPreview}
             className="rounded-md border border-line bg-panel px-4 py-2 text-sm font-medium text-ink"
           >
-            Open Mini App Preview
-          </button>
-          <button type="button" onClick={onReset} className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
-            Reset to default
+            Открыть превью
           </button>
           <button type="button" onClick={onCopyJson} className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
-            Copy JSON
+            Копировать JSON
+          </button>
+          <button type="button" onClick={onReset} className="rounded-md border border-line bg-white px-4 py-2 text-sm font-medium text-ink">
+            Сбросить
           </button>
         </div>
       </div>
 
-      <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <dl className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-md bg-panel px-3 py-2">
-          <dt className="text-xs text-slate-500">Название приложения</dt>
-          <dd className="mt-1 text-sm font-medium text-ink">{config.brand.appName}</dd>
+          <dt className="text-xs text-slate-500">Приложение</dt>
+          <dd className="mt-1 truncate text-sm font-medium text-ink">{config.brand.appName}</dd>
         </div>
         <div className="rounded-md bg-panel px-3 py-2">
-          <dt className="text-xs text-slate-500">Активный дизайн</dt>
-          <dd className="mt-1 text-sm font-medium text-ink">
-            {activeDesign?.name ?? config.design.activeDesignId}
-            <span className="ml-1 text-xs text-slate-400">({config.design.activeDesignId})</span>
-          </dd>
+          <dt className="text-xs text-slate-500">Дизайн</dt>
+          <dd className="mt-1 truncate text-sm font-medium text-ink">{activeDesign?.name ?? config.design.activeDesignId}</dd>
         </div>
         <div className="rounded-md bg-panel px-3 py-2">
-          <dt className="text-xs text-slate-500">Включённые продукты</dt>
+          <dt className="text-xs text-slate-500">Активные продукты</dt>
           <dd className="mt-1 text-sm font-medium text-ink">{enabledProductsCount}</dd>
-        </div>
-        <div className="rounded-md bg-panel px-3 py-2">
-          <dt className="text-xs text-slate-500">Валюта</dt>
-          <dd className="mt-1 text-sm font-medium text-ink">{config.payments.currency}</dd>
         </div>
         <div className="rounded-md bg-panel px-3 py-2">
           <dt className="text-xs text-slate-500">Последнее сохранение</dt>
           <dd className="mt-1 text-sm font-medium text-ink">{formatUpdatedAt(config.updatedAt)}</dd>
         </div>
       </dl>
-
-      {statusMessage ? <p className="mt-4 text-sm text-slate-600">{statusMessage}</p> : null}
     </div>
   );
 }

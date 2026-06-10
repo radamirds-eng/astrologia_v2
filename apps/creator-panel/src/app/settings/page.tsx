@@ -24,25 +24,20 @@ export default async function SettingsPage({ searchParams }: PageProps) {
         <CreatorPanelHeader
           title="Конструктор приложения"
           description="Настройте бренд, дизайн, тексты, продукты, цены и превью вашего Mini App."
-          badgeLabel="Локальный черновик"
-          badgeTone="warning"
+          badges={[
+            { label: "Локальный черновик", tone: "warning" },
+            { label: "Backend не подключён", tone: "warning" },
+            { label: "Preview доступно", tone: "good" }
+          ]}
         />
+        <p className="text-sm text-slate-600">
+          Все изменения сейчас сохраняются локально в браузере. Backend-сохранение будет подключено позже.
+        </p>
         {profileResult.ok ? (
-          <>
-            <TenantSettingsForm creatorDisplayName={profileResult.data.displayName} />
-            {session ? (
-              <div className="rounded-lg border border-line bg-white p-5 shadow-sm">
-                <h2 className="text-base font-semibold text-ink">Session Permissions</h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {session.permissions.map((permission) => (
-                    <span key={permission} className="rounded-full bg-panel px-3 py-1 text-xs font-medium text-ink">
-                      {permission}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </>
+          <TenantSettingsForm
+            creatorDisplayName={profileResult.data.displayName}
+            sessionPermissions={session?.permissions}
+          />
         ) : (
           <ErrorBlock error={profileResult.error} />
         )}
