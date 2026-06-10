@@ -9,9 +9,7 @@ const focusNames = {
 };
 
 function formatTitle(template: string, request: ReadingRequest) {
-  const name = request.compatibilityData
-    ? `${request.compatibilityData.firstPerson.name} и ${request.compatibilityData.secondPerson.name}`
-    : request.birthData.name;
+  const name = request.birthData.name;
   return template.replace("{name}", name);
 }
 
@@ -98,56 +96,9 @@ function singlePersonBlocks(request: ReadingRequest, mode: ReadingMode): Reading
   ];
 }
 
-function compatibilityBlocks(request: ReadingRequest): ReadingBlock[] {
-  const pair = request.compatibilityData;
-  const firstName = pair?.firstPerson.name ?? request.birthData.name;
-  const secondName = pair?.secondPerson.name ?? "второй человек";
-
-  return [
-    block(
-      "main-insight",
-      "Главный вывод",
-      `${firstName} и ${secondName}, ваш общий ритм держится на внимании к словам и настроению друг друга. В этой связи важно не угадывать, а мягко прояснять.` ,
-      1
-    ),
-    block(
-      "pair-rhythm",
-      "Общий ритм пары",
-      "Между вами лучше всего работает спокойное сближение: когда есть время услышать себя и другого без спешки.",
-      2
-    ),
-    block(
-      "connection-strength",
-      "Сильная сторона связи",
-      "Сильная сторона пары в том, что даже разные реакции могут дополнять друг друга, если не превращать различия в спор.",
-      3
-    ),
-    block(
-      "gentle-place",
-      "Где важно быть бережнее",
-      "Бережнее стоит быть в моментах, где один хочет быстрого ответа, а другому нужно время. Здесь помогает простая договоренность без давления.",
-      4
-    ),
-    block(
-      "next-step-pair",
-      "Ближайший шаг для двоих",
-      "Выберите один короткий разговор без задачи все решить. Пусть это будет место, где каждый говорит о себе, а не оценивает другого.",
-      5
-    ),
-    block(
-      "full-reading-hint",
-      "Что откроется глубже",
-      "Позже можно будет подробнее увидеть эмоциональные ритмы, точки силы пары и темы, где особенно важна забота.",
-      6,
-      "locked",
-      true
-    )
-  ];
-}
-
 export function generateReading(request: ReadingRequest, mode: ReadingMode): ReadingResult {
   const timestamp = new Date().toISOString();
-  const blocks = mode.requiresSecondPerson ? compatibilityBlocks(request) : singlePersonBlocks(request, mode);
+  const blocks = singlePersonBlocks(request, mode);
   const titleRu = formatTitle(mode.resultTitleTemplateRu, request);
 
   return {
