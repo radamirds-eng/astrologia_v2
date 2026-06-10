@@ -1,6 +1,6 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const softPinkFeminineCopy: Partial<MiniAppCopy> = {
+export const softPinkFeminineCopy: DeepPartial<MiniAppCopy> = {
   home: {
     recommendationTitle: "Ваши чувства и опоры",
     recommendationSubtitle: "Разбор, который бережно объясняет вас — сценарии, чувства и внутренние опоры.",

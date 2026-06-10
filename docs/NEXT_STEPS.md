@@ -4,7 +4,7 @@ Recommended development packages after monorepo foundation migration and creator
 
 ## 1. Mini App Presentation Cleanup
 
-Polish visual design, themes, cards, buttons, and animations in `apps/miniapp`. Keep structure and flows intact.
+**Status: implemented (MINIAPP-PRESENTATION-01).** User-facing copy, empty states, result readability, and honest PDF/payment placeholders polished without redesign.
 
 ## 2. Creator Panel Presentation Mode (RU)
 
@@ -40,4 +40,4 @@ Funnel event ingestion, storage, and creator dashboard queries.
 
 ## Priority Recommendation
 
-Continue with **#1 Mini App Presentation Cleanup** or **#7 Creator Panel Backend Adapter**, depending on product priority. FE-MINIAPP-API-01 adapter is complete.
+Continue with **#2 Creator Panel Presentation Mode (RU)** or **#7 Creator Panel Backend Adapter**, depending on product priority.

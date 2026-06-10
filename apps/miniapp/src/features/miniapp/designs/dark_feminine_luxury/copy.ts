@@ -1,6 +1,6 @@
-import type { MiniAppCopy } from "../../types";
+import type { DeepPartial, MiniAppCopy } from "../../types";
 
-export const darkFeminineLuxuryCopy: Partial<MiniAppCopy> = {
+export const darkFeminineLuxuryCopy: DeepPartial<MiniAppCopy> = {
   home: {
     recommendationTitle: "Энергия вашей карты",
     recommendationSubtitle: "Премиальный астрологический анализ без лишнего шума — в формате персонального разбора.",

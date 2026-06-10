@@ -222,11 +222,20 @@ Complete a report flow from `/reports` through `/flow/generation`. Backend readi
 - When generation fails in API mode, `/flow/generation` shows a Russian error message and a **«Вернуться и проверить данные»** link back to `/flow/confirmation`. No report is saved on failure.
 - If the backend returns `completed` with empty `generated_text`, the result screen shows: *«Текст разбора пока недоступен. Попробуйте позже.»* instead of a blank report.
 
+### Presentation Cleanup (MINIAPP-PRESENTATION-01)
+
+- User-facing Russian copy replaces internal/dev wording in catalog, generation, and confirmation screens.
+- Result screen avoids duplicate headings for API reports and groups chart data under «Данные вашей карты».
+- PDF actions show «PDF будет доступен позже» instead of dead download links.
+- Payment CTAs use «Получить разбор» while `paymentsEnabled` is false.
+- Generation errors use formal «вы» form and offer retry plus back-to-confirmation actions.
+
 ### Known Limitations
 
 - Birth date must be valid `DD.MM.YYYY` or `YYYY-MM-DD` for API mode
 - Unknown birth time uses temporary `12:00` fallback (no dedicated UI toggle)
 - `main_product` requires non-empty `personal_request` in API mode
-- PDF download buttons remain placeholders
+- PDF generation is not implemented — UI shows «PDF будет доступен позже»
+- Payments are not implemented — balance top-up is demo-only with an honest placeholder
 - Demo seed reports in localStorage are unchanged; API mode affects new generations only
 - Creator Panel is not integrated in this package

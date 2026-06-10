@@ -7,10 +7,10 @@ export type MiniAppApiErrorCode =
   | "GENERATION_FAILED";
 
 const USER_MESSAGES: Record<MiniAppApiErrorCode, string> = {
-  API_UNAVAILABLE: "Сервис временно недоступен. Попробуй позже.",
-  API_ERROR: "Не удалось получить разбор. Проверь подключение и попробуй ещё раз.",
-  INVALID_RESPONSE: "Не удалось получить разбор. Проверь подключение и попробуй ещё раз.",
-  GENERATION_FAILED: "Не удалось получить разбор. Проверь подключение и попробуй ещё раз."
+  API_UNAVAILABLE: "Сервис временно недоступен. Попробуйте позже.",
+  API_ERROR: "Не удалось подготовить разбор. Проверьте подключение и попробуйте снова.",
+  INVALID_RESPONSE: "Не удалось подготовить разбор. Проверьте подключение и попробуйте снова.",
+  GENERATION_FAILED: "Не удалось подготовить разбор. Проверьте подключение и попробуйте снова."
 };
 
 export class MiniAppApiError extends Error {

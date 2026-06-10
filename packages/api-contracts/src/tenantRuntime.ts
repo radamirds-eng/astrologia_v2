@@ -161,7 +161,7 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
       currency: "RUB",
       cardCtaLabel: "Выбрать",
       detailCtaLabel: "Купить разбор",
-      confirmationCtaLabel: "Оплатить и сгенерировать",
+      confirmationCtaLabel: "Получить разбор",
       includes: [
         "Ключевые особенности характера",
         "Сильные стороны и зоны роста",
@@ -182,7 +182,7 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
       currency: "RUB",
       cardCtaLabel: "Выбрать",
       detailCtaLabel: "Купить разбор",
-      confirmationCtaLabel: "Оплатить и сгенерировать",
+      confirmationCtaLabel: "Получить разбор",
       includes: [
         "Анализ 10 дома гороскопа",
         "Финансовые блокировки и пути их преодоления",
@@ -203,7 +203,7 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
       currency: "RUB",
       cardCtaLabel: "Выбрать",
       detailCtaLabel: "Купить разбор",
-      confirmationCtaLabel: "Оплатить и сгенерировать",
+      confirmationCtaLabel: "Получить разбор",
       includes: [
         "Эмоциональные паттерны в близости",
         "Ожидания от партнёра",
@@ -225,7 +225,7 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
       badge: "Хит",
       cardCtaLabel: "Оформить",
       detailCtaLabel: "Купить разбор",
-      confirmationCtaLabel: "Оплатить и сгенерировать",
+      confirmationCtaLabel: "Получить разбор",
       includes: [
         "Натальная карта и базовые астрологические данные",
         "Личность и потенциал",
@@ -250,7 +250,7 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
     currency: "RUB",
     paymentsEnabled: false,
     providerStatus: "not_configured",
-    providerNote: "Платёжные провайдеры будут подключены позже.",
+    providerNote: "Пополнение баланса скоро будет доступно.",
     topUpPresetAmounts: [500, 1000, 2000, 5000, 10000],
     methods: [
       { id: "bank_card", title: "Банковская карта", description: "Без комиссии" },
@@ -266,17 +266,18 @@ export const DEFAULT_TENANT_RUNTIME_CONFIG: TenantRuntimeConfig = {
     reports: {
       catalogTitle: "Разборы",
       catalogSubtitle: "Выберите формат детального анализа",
-      catalogFootnoteTitle: "Структура каталога",
-      catalogFootnoteBody: "Все 5 продуктов совпадают с утвержденной матрицей и используют единые типы для дальнейшей интеграции."
+      catalogFootnoteTitle: "Как выбрать разбор",
+      catalogFootnoteBody:
+        "Начните с бесплатного разбора — так проще познакомиться с форматом. Остальные разборы углубляют отдельные темы."
     },
     flow: {
       birthHint: "Если не знаете точное время, укажите примерное.",
       questionnaireTitle: "Дополнительная информация",
       questionnaireSubtitle: "Короткий опросник для более глубокого анализа вашей карты.",
-      generationSubtitle: "Мы собираем ваш разбор по утверждённой структуре."
+      generationSubtitle: "Считаем карту и готовим ваш персональный разбор."
     },
     result: {
-      pdfActionsTitle: "PDF и действия",
+      pdfActionsTitle: "Сохранить и поделиться",
       upsellTitle: "Рекомендуем дальше",
       upsellBody: "Если хотите получить полную картину по всем сферам жизни, откройте полный персональный разбор.",
       upsellCtaLabel: "Перейти к полному разбору"

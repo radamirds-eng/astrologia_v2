@@ -6,10 +6,53 @@ import { getReports } from "@/features/miniapp/state";
 import { getMiniAppCopy, getMiniAppLayout, getProductById } from "@/features/miniapp/runtime";
 
 export default function ReportResultPage({ params }: { params: { reportId: string } }) {
-  const report = getReports().find((item) => item.id === params.reportId) ?? getReports()[0];
-  const product = getProductById(report.productType);
   const copy = getMiniAppCopy();
   const layout = getMiniAppLayout();
+  const report = getReports().find((item) => item.id === params.reportId);
+
+  if (!report) {
+    return (
+      <div className={`wireframe-page miniapp-layout-result-${layout.resultVariant}`}>
+        <BrandHeader />
+        <div className="wireframe-content">
+          <PageBlock title={copy.result.notFoundTitle} subtitle={copy.result.notFoundBody}>
+            <Link href="/reports" className="wireframe-button wireframe-button-primary">
+              {copy.result.notFoundCta}
+            </Link>
+          </PageBlock>
+        </div>
+      </div>
+    );
+  }
+
+  const product = getProductById(report.productType);
+  const firstSection = report.sections[0];
+  const showKeyInsight =
+    report.status !== "Ошибка" &&
+    Boolean(report.keyInsight) &&
+    firstSection?.title !== "Ваш разбор";
+  const contentSections = report.sections.filter((section) => section.title !== "Главные выводы");
+
+  if (report.status === "Ошибка") {
+    return (
+      <div className={`wireframe-page miniapp-layout-result-${layout.resultVariant}`}>
+        <BrandHeader />
+        <div className="wireframe-content">
+          <section className="wireframe-result-head">
+            <div>
+              <h1 className="wireframe-page-title">{report.title}</h1>
+            </div>
+            <ProductBadge label={report.status} strong />
+          </section>
+          <PageBlock title={copy.result.errorTitle} subtitle={copy.result.errorBody}>
+            <Link href="/reports" className="wireframe-button wireframe-button-primary">
+              {copy.result.notFoundCta}
+            </Link>
+          </PageBlock>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`wireframe-page miniapp-layout-result-${layout.resultVariant}`}>
@@ -18,7 +61,6 @@ export default function ReportResultPage({ params }: { params: { reportId: strin
         <section className="wireframe-result-head">
           <div>
             <h1 className="wireframe-page-title">{report.title}</h1>
-            <p className="wireframe-page-subtitle">{report.birthSummary.name}</p>
           </div>
           <ProductBadge label={report.status} strong />
         </section>
@@ -32,23 +74,18 @@ export default function ReportResultPage({ params }: { params: { reportId: strin
           </div>
         </PageBlock>
 
-        <PageBlock title="Главные выводы" subtitle={report.keyInsight} />
+        {showKeyInsight ? <PageBlock title="Главные выводы" subtitle={report.keyInsight} /> : null}
 
-        {report.sections
-          .filter((section) => section.title !== "Главные выводы")
-          .map((section) => (
-            <PageBlock key={section.title} title={section.title} subtitle={section.body} />
-          ))}
+        {contentSections.map((section) => (
+          <PageBlock key={section.title} title={section.title} subtitle={section.body} />
+        ))}
 
         <PageBlock title={copy.result.pdfActionsTitle}>
-          <div className="wireframe-inline-actions">
-            <Link href="#" className="wireframe-button wireframe-button-primary">Скачать PDF</Link>
-            <Link href="#" className="wireframe-square-button">↗</Link>
-          </div>
+          <p className="wireframe-card-subtitle">{copy.result.pdfSoonLabel}</p>
         </PageBlock>
 
         {product.id !== "main_product" ? (
-          <PageBlock title={copy.result.upsellTitle} subtitle={copy.result.upsellBody} >
+          <PageBlock title={copy.result.upsellTitle} subtitle={copy.result.upsellBody}>
             <Link href="/reports/main_product" className="wireframe-button wireframe-button-secondary">
               {copy.result.upsellCtaLabel}
             </Link>

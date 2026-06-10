@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScreenHeader } from "@/components/miniapp/Wireframe";
 import { getDataSource } from "@/features/api/config";
@@ -17,42 +17,47 @@ export default function GenerationPage() {
   const copy = getMiniAppCopy();
   const loadingSteps = getLoadingSteps();
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isRetrying, setIsRetrying] = useState(false);
+
+  const runGeneration = useCallback(() => {
+    setErrorMessage(null);
+    setIsRetrying(true);
+
+    void generateReport()
+      .then((report) => {
+        router.replace(`/reports/result/${report.id}`);
+      })
+      .catch((error: unknown) => {
+        if (isMiniAppApiError(error)) {
+          if (error.apiError?.error_code) {
+            console.error("[miniapp-generation]", error.apiError.error_code, error.apiError.message);
+          }
+          setErrorMessage(error.userMessage);
+          return;
+        }
+
+        console.error("[miniapp-generation]", error);
+        setErrorMessage("Не удалось подготовить разбор. Проверьте подключение и попробуйте снова.");
+      })
+      .finally(() => {
+        setIsRetrying(false);
+      });
+  }, [router]);
 
   useEffect(() => {
     let cancelled = false;
     let timer: number | undefined;
 
-    const finish = (reportId: string) => {
+    const start = () => {
       if (!cancelled) {
-        router.replace(`/reports/result/${reportId}`);
+        runGeneration();
       }
-    };
-
-    const handleError = (error: unknown) => {
-      if (cancelled) {
-        return;
-      }
-
-      if (isMiniAppApiError(error)) {
-        if (error.apiError?.error_code) {
-          console.error("[miniapp-generation]", error.apiError.error_code, error.apiError.message);
-        }
-        setErrorMessage(error.userMessage);
-        return;
-      }
-
-      console.error("[miniapp-generation]", error);
-      setErrorMessage("Не удалось получить разбор. Проверь подключение и попробуй ещё раз.");
-    };
-
-    const runGeneration = () => {
-      void generateReport().then((report) => finish(report.id)).catch(handleError);
     };
 
     if (getDataSource() === "demo") {
-      timer = window.setTimeout(runGeneration, 800);
+      timer = window.setTimeout(start, 800);
     } else {
-      runGeneration();
+      start();
     }
 
     return () => {
@@ -61,7 +66,7 @@ export default function GenerationPage() {
         window.clearTimeout(timer);
       }
     };
-  }, [router]);
+  }, [runGeneration]);
 
   return (
     <div className="wireframe-page">
@@ -70,7 +75,8 @@ export default function GenerationPage() {
         {!errorMessage ? (
           <section className="wireframe-loading">
             <div className="wireframe-loading-orb" />
-            <h1 className="wireframe-page-title">{product.title}</h1>
+            <h1 className="wireframe-page-title">{copy.flow.generationLoadingTitle}</h1>
+            <p className="wireframe-page-subtitle">{product.title}</p>
             <p className="wireframe-page-subtitle">{copy.flow.generationSubtitle}</p>
           </section>
         ) : (
@@ -82,9 +88,19 @@ export default function GenerationPage() {
 
         <div className="wireframe-card">
           {errorMessage ? (
-            <Link href="/flow/confirmation" className="wireframe-button wireframe-button-secondary">
-              Вернуться и проверить данные
-            </Link>
+            <div className="wireframe-stack">
+              <button
+                type="button"
+                className="wireframe-button wireframe-button-primary"
+                disabled={isRetrying}
+                onClick={runGeneration}
+              >
+                {copy.flow.retryCta}
+              </button>
+              <Link href="/flow/confirmation" className="wireframe-button wireframe-button-secondary">
+                {copy.flow.backToConfirmationCta}
+              </Link>
+            </div>
           ) : (
             <ul className="wireframe-loading-steps">
               {loadingSteps.map((step, index) => (

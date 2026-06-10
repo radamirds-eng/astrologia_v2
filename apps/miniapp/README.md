@@ -91,9 +91,13 @@ See `.env.example`.
 
 ## Intentionally Not Implemented
 
-- Payment or checkout
+- Payment or checkout (balance top-up shows an honest placeholder)
 - Auth providers
 - Telegram webhook handling
 - Telegram `initData` validation
-- Frontend PDF generation
+- Frontend PDF generation (UI shows «PDF будет доступен позже»)
 - Creator Panel integration
+
+## Presentation Notes (MINIAPP-PRESENTATION-01)
+
+User-facing copy, empty states, result readability, and honest PDF/payment placeholders were polished without changing the wireframe visual design. Demo and API modes behave as before.

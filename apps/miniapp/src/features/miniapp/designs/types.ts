@@ -1,4 +1,6 @@
-import type { MiniAppCopy } from "../types";
+import type { DeepPartial, MiniAppCopy } from "../types";
+
+export type { DeepPartial } from "../types";
 
 export type MiniAppDesignTokens = {
   background: string;
@@ -42,6 +44,6 @@ export type MiniAppDesign = {
   name: string;
   description: string;
   tokens: MiniAppDesignTokens;
-  copy?: Partial<MiniAppCopy>;
+  copy?: DeepPartial<MiniAppCopy>;
   layout?: Partial<MiniAppDesignLayout>;
 };

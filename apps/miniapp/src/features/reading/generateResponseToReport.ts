@@ -6,6 +6,8 @@ import type { MiniAppReport, ReportFormDraft } from "@/features/miniapp/types";
 export const EMPTY_GENERATED_TEXT_FALLBACK =
   "Текст разбора пока недоступен. Попробуйте позже.";
 
+const CHART_DATA_SECTION_TITLE = "Данные вашей карты";
+
 function resolveGeneratedText(response: GenerateResponse): string {
   const text = getGenerationResultText(response).trim();
   return text || EMPTY_GENERATED_TEXT_FALLBACK;
@@ -22,21 +24,24 @@ function extractKeyInsight(text: string): string {
   return paragraph;
 }
 
+function buildChartDataBody(response: GenerateResponse): string {
+  const formatted = response.astro_data.formatted;
+  const parts = [
+    formatted.planet_positions.trim(),
+    formatted.houses.trim(),
+    formatted.aspects.trim(),
+    formatted.additional_points.trim()
+  ].filter(Boolean);
+
+  return parts.join("\n\n");
+}
+
 function buildSections(response: GenerateResponse, text: string): MiniAppReport["sections"] {
   const sections: MiniAppReport["sections"] = [{ title: "Ваш разбор", body: text }];
 
-  const formatted = response.astro_data.formatted;
-  if (formatted.planet_positions.trim()) {
-    sections.push({ title: "Планеты", body: formatted.planet_positions });
-  }
-  if (formatted.houses.trim()) {
-    sections.push({ title: "Дома", body: formatted.houses });
-  }
-  if (formatted.aspects.trim()) {
-    sections.push({ title: "Аспекты", body: formatted.aspects });
-  }
-  if (formatted.additional_points.trim()) {
-    sections.push({ title: "Дополнительные точки", body: formatted.additional_points });
+  const chartDataBody = buildChartDataBody(response);
+  if (chartDataBody) {
+    sections.push({ title: CHART_DATA_SECTION_TITLE, body: chartDataBody });
   }
 
   return sections;

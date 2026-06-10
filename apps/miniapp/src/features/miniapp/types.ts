@@ -92,6 +92,10 @@ export type MiniAppSupportLinks = {
   refundPolicyUrl?: string;
 };
 
+export type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
+};
+
 export type MiniAppCopy = {
   home: {
     recommendationTitle: string;
@@ -110,12 +114,30 @@ export type MiniAppCopy = {
     questionnaireTitle: string;
     questionnaireSubtitle: string;
     generationSubtitle: string;
+    confirmationSubtitle: string;
+    generationLoadingTitle: string;
+    retryCta: string;
+    backToConfirmationCta: string;
   };
   result: {
     pdfActionsTitle: string;
+    pdfSoonLabel: string;
     upsellTitle: string;
     upsellBody: string;
     upsellCtaLabel: string;
+    notFoundTitle: string;
+    notFoundBody: string;
+    notFoundCta: string;
+    errorTitle: string;
+    errorBody: string;
+  };
+  myReports: {
+    pageTitle: string;
+    openCta: string;
+    pdfSoonLabel: string;
+    emptyTitle: string;
+    emptyBody: string;
+    emptyCta: string;
   };
   profile: {
     birthDataTitle: string;
@@ -126,5 +148,7 @@ export type MiniAppCopy = {
     topUpTitle: string;
     paymentTitle: string;
     historyTitle: string;
+    topUpDisabledLabel: string;
+    demoHistoryNote: string;
   };
 };
