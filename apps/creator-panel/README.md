@@ -59,6 +59,24 @@ NEXT_PUBLIC_API_BASE_URL=https://api.example.com
 
 If `NEXT_PUBLIC_DATA_SOURCE=api` is set without `NEXT_PUBLIC_API_BASE_URL`, API repositories return a typed configuration error and pages show a backend-not-connected state instead of crashing.
 
+### Tenant Settings Data Source
+
+Tenant settings, publish, and preview-center draft loading use a separate toggle from dashboard analytics/finance data:
+
+```bash
+NEXT_PUBLIC_CREATOR_DATA_SOURCE=demo
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+| Mode | Behavior |
+|------|----------|
+| `demo` (default) | Draft saved to browser localStorage; publish disabled |
+| `api` | Draft loaded/saved via `/api/creator/tenant/draft`; publish via `/api/creator/tenant/publish` |
+
+Preview from `/settings` still passes in-memory config through `tenantPreview` (unsaved edits work). Preview center in API mode loads the backend draft on mount.
+
+See [docs/TENANT_BACKEND_API.md](../../docs/TENANT_BACKEND_API.md) for endpoint details and local smoke steps.
+
 ### Runtime Data Behavior
 
 Dashboard routes (`/overview`, `/analytics`, `/audience`, `/readings`, `/finance`, `/settings`, `/integration`) export `dynamic = "force-dynamic"` and `revalidate = 0`. This means:
@@ -75,6 +93,7 @@ Every dashboard page shows a consistent data-source badge in the top bar (`Demo 
 Public frontend env keys:
 
 - `NEXT_PUBLIC_DATA_SOURCE`
+- `NEXT_PUBLIC_CREATOR_DATA_SOURCE`
 - `NEXT_PUBLIC_AUTH_MODE`
 - `NEXT_PUBLIC_API_BASE_URL`
 - `NEXT_PUBLIC_CREATOR_PANEL_URL`

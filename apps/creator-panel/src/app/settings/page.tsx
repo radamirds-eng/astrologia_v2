@@ -5,6 +5,7 @@ import { builderPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 import { creatorRepository } from "@/features/dataSource";
 import { authRepository } from "@/features/auth/sessionResolver";
+import { isCreatorApiDataSource } from "@/config/env";
 import { TenantSettingsForm } from "@/features/tenant/TenantSettingsForm";
 
 export const dynamic = "force-dynamic";
@@ -28,7 +29,9 @@ export default async function SettingsPage({ searchParams }: PageProps) {
           badges={[...builderPageBadges]}
         />
         <p className="text-sm text-slate-600">
-          Все изменения сейчас сохраняются локально в браузере. Backend-сохранение будет подключено позже.
+          {isCreatorApiDataSource()
+            ? "Черновик настроек сохраняется на backend. Публикация делает конфигурацию доступной для Mini App runtime."
+            : "Все изменения сохраняются локально в браузере. Для backend-сохранения и публикации включите API-режим."}
         </p>
         {profileResult.ok ? (
           <TenantSettingsForm

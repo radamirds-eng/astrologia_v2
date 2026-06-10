@@ -5,21 +5,31 @@ import { fieldClassName, labelClassName } from "./formFields";
 
 type AdvancedSectionProps = {
   config: TenantRuntimeConfig;
+  usesApiMode: boolean;
   onUpdateDesignId: (designId: string) => void;
   onCopyJson: () => void;
   onReset: () => void;
   sessionPermissions?: string[];
 };
 
-export function AdvancedSection({ config, onUpdateDesignId, onCopyJson, onReset, sessionPermissions }: AdvancedSectionProps) {
+export function AdvancedSection({
+  config,
+  usesApiMode,
+  onUpdateDesignId,
+  onCopyJson,
+  onReset,
+  sessionPermissions
+}: AdvancedSectionProps) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-slate-600">
         Расширенные действия для отладки и экспорта. Основная настройка выполняется в секциях выше.
       </p>
       <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-        Изменение JSON напрямую может сломать конфигурацию. Используйте только для отладки. Все данные остаются локальными —
-        backend не подключён.
+        Изменение JSON напрямую может сломать конфигурацию. Используйте только для отладки.{" "}
+        {usesApiMode
+          ? "Черновик сохраняется на backend через «Сохранить черновик»; публикация — через «Опубликовать»."
+          : "Все данные остаются локальными — backend не подключён."}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         <label className="block">

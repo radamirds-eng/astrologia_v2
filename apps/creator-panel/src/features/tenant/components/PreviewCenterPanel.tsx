@@ -10,20 +10,64 @@ import { SectionCard } from "@/components/SectionCard";
 import { StatusBadge } from "@/components/StatusBadge";
 import { EmptyState } from "@/components/EmptyState";
 import { previewPageBadges } from "@/config/demoPageLabels";
+import { isCreatorTenantApiError } from "@/features/api/errors";
 import { previewScreenRoutes } from "../mockPanelData";
 import { buildMiniAppPreviewUrl, buildMiniAppPreviewUrlForPath } from "../previewLink";
+import { loadTenantDraftForPreview, usesCreatorApiTenantSource } from "../tenantDraftService";
+import { hasTenantConfigDraft, loadTenantConfigDraft } from "../tenantStorage";
 import { openPreviewWithDesign } from "./DesignCardPicker";
-import { loadTenantConfigDraft, hasTenantConfigDraft } from "../tenantStorage";
 
 export function PreviewCenterPanel() {
+  const usesApiMode = usesCreatorApiTenantSource();
   const [config, setConfig] = useState<TenantRuntimeConfig>(DEFAULT_TENANT_RUNTIME_CONFIG);
   const [copyStatus, setCopyStatus] = useState<string | null>(null);
-  const [hasLocalDraft, setHasLocalDraft] = useState(true);
+  const [hasDraft, setHasDraft] = useState(!usesApiMode);
+  const [isLoading, setIsLoading] = useState(usesApiMode);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
-    setConfig(loadTenantConfigDraft());
-    setHasLocalDraft(hasTenantConfigDraft());
-  }, []);
+    if (!usesApiMode) {
+      setConfig(loadTenantConfigDraft());
+      setHasDraft(hasTenantConfigDraft());
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadDraftFromBackend() {
+      setIsLoading(true);
+      setLoadError(null);
+
+      try {
+        const draft = await loadTenantDraftForPreview();
+        if (cancelled) {
+          return;
+        }
+
+        setConfig(draft);
+        setHasDraft(true);
+      } catch (error) {
+        if (cancelled) {
+          return;
+        }
+
+        setLoadError(
+          isCreatorTenantApiError(error) ? error.userMessage : "Не удалось загрузить черновик для превью."
+        );
+        setHasDraft(false);
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void loadDraftFromBackend();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [usesApiMode]);
 
   async function handleCopyUrl(url: string) {
     try {
@@ -36,9 +80,21 @@ export function PreviewCenterPanel() {
 
   const basePreviewUrl = buildMiniAppPreviewUrl(config);
 
+  if (isLoading) {
+    return (
+      <div className="rounded-lg border border-line bg-panel px-5 py-8 text-sm text-slate-600">
+        Загрузка черновика для превью…
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      {!hasLocalDraft ? (
+      {loadError ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{loadError}</div>
+      ) : null}
+
+      {!hasDraft && !usesApiMode ? (
         <EmptyState
           title="Локальный черновик не настроен"
           description="Откройте конструктор, настройте бренд и продукты и нажмите «Сохранить локально». После этого preview-ссылки будут отражать ваш черновик."
@@ -47,11 +103,16 @@ export function PreviewCenterPanel() {
 
       <SectionCard
         title="Как работает превью"
-        description="Превью передаёт текущий локальный черновик в Mini App через query-параметр tenantPreview."
+        description={
+          usesApiMode
+            ? "Превью передаёт черновик с backend в Mini App через query-параметр tenantPreview."
+            : "Превью передаёт текущий локальный черновик в Mini App через query-параметр tenantPreview."
+        }
       >
         <p className="text-sm text-slate-600">
           Creator Panel кодирует конфигурацию в base64url JSON и добавляет её в URL Mini App. Mini App читает параметр
-          при открытии и применяет бренд, дизайн, тексты и продукты без сохранения на backend.
+          при открытии и применяет бренд, дизайн, тексты и продукты
+          {usesApiMode ? " из backend-черновика." : " без сохранения на backend."}
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           {previewPageBadges.map((badge) => (

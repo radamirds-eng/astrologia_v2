@@ -1,7 +1,7 @@
 # Tenant Backend API
 
 **Package:** BE-TENANT-01  
-**Status:** Backend endpoints implemented — no frontend adapter wiring in this package.
+**Status:** Backend endpoints implemented; Creator Panel tenant adapter wired in FE-CREATOR-BE-01.
 
 This document describes tenant draft persistence, publish flow, and public runtime config for the Astro Platform backend MVP.
 
@@ -177,7 +177,7 @@ Nested config uses `TenantRuntimeConfig` from `tenantRuntime.ts`.
 
 - No auth — all creator routes use the default tenant
 - JSON file storage only (no Postgres)
-- Creator Panel still uses localStorage for draft config until FE-CREATOR-BE-01
+- Creator Panel supports `NEXT_PUBLIC_CREATOR_DATA_SOURCE=demo|api` for tenant settings/publish (FE-CREATOR-BE-01)
 - Mini App API runtime requires published config; unpublished tenant returns controlled unavailable state in API mode
 - Design presets are validated by id only (presets remain frontend-bundled)
 - Single-tenant MVP until BE-AUTH-01
@@ -207,8 +207,48 @@ curl http://localhost:8000/api/public/tenants/demo-astrologer/runtime
 
 Then run Mini App with the env above. See [MINIAPP_BACKEND_INTEGRATION.md](./MINIAPP_BACKEND_INTEGRATION.md) for full combinations with generation source.
 
+## Creator Panel adapter (FE-CREATOR-BE-01)
+
+Creator Panel `/settings` and `/preview` use tenant backend endpoints when `NEXT_PUBLIC_CREATOR_DATA_SOURCE=api`. Analytics, finance, and other dashboard pages still use `NEXT_PUBLIC_DATA_SOURCE` separately.
+
+| Mode | Env | Load | Save | Publish |
+|------|-----|------|------|---------|
+| demo | unset / `demo` | localStorage | localStorage | disabled (informational) |
+| api | `api` | `GET /api/creator/tenant/draft` | `PUT /api/creator/tenant/draft` | `POST /api/creator/tenant/publish` |
+
+Env:
+
+```bash
+NEXT_PUBLIC_CREATOR_DATA_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+Implementation:
+
+- `apps/creator-panel/src/features/api/tenantApi.ts` — tenant backend client
+- `apps/creator-panel/src/features/tenant/tenantDraftService.ts` — demo vs API orchestration
+
+Preview behavior:
+
+- Settings preview uses in-memory config (unsaved edits OK) via `tenantPreview`
+- Preview center in API mode loads backend draft on mount
+
+### Local smoke (Creator Panel)
+
+```bash
+# Terminal 1
+cd backend && uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 — apps/creator-panel/.env.local
+NEXT_PUBLIC_CREATOR_DATA_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+pnpm dev:creator-panel
+```
+
+Flow: `/settings` loads draft → save → publish → `/preview` opens Mini App with `tenantPreview`.
+
 ## Next packages
 
-1. **FE-CREATOR-BE-01** — Creator Panel settings/publish backend adapter
+1. **PILOT-SMOKE-01** — End-to-end tenant publish + Mini App runtime smoke test
 
 See [NEXT_STEPS.md](./NEXT_STEPS.md).

@@ -21,8 +21,15 @@ import { ProductValidationHints } from "./components/ProductValidationHints";
 import { SettingsPreviewSection } from "./components/SettingsPreviewSection";
 import { SetupValidationPanel } from "./components/SetupValidationPanel";
 import { buildProductsGlobalValidation } from "./productValidation";
+import { getPublishErrorMessage, isCreatorTenantApiError } from "@/features/api/errors";
 import { buildMiniAppPreviewUrl } from "./previewLink";
-import { clearTenantConfigDraft, loadTenantConfigDraft, saveTenantConfigDraft } from "./tenantStorage";
+import {
+  loadTenantDraftForEditor,
+  publishTenantDraft,
+  saveTenantDraftForEditor,
+  usesCreatorApiTenantSource
+} from "./tenantDraftService";
+import { clearTenantConfigDraft, loadTenantConfigDraft } from "./tenantStorage";
 
 const currencies: TenantCurrency[] = ["RUB", "EUR", "USD"];
 const providerStatuses = ["not_configured", "pending", "active"] as const;
@@ -53,22 +60,73 @@ function withCreatorName(config: TenantRuntimeConfig, creatorDisplayName: string
 }
 
 export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: TenantSettingsFormProps) {
+  const usesApiMode = usesCreatorApiTenantSource();
   const [config, setConfig] = useState<TenantRuntimeConfig>(DEFAULT_TENANT_RUNTIME_CONFIG);
   const [savedSnapshot, setSavedSnapshot] = useState<string | null>(null);
-  const [lastAction, setLastAction] = useState<"saved" | "reset" | null>(null);
+  const [lastAction, setLastAction] = useState<"saved" | "reset" | "published" | null>(null);
+  const [publishedAt, setPublishedAt] = useState<string | null>(null);
   const [isHydrated, setIsHydrated] = useState(false);
+  const [isLoading, setIsLoading] = useState(usesApiMode);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [publishError, setPublishError] = useState<string | null>(null);
 
   useEffect(() => {
-    const draft = withCreatorName(loadTenantConfigDraft(), creatorDisplayName);
-    setConfig(draft);
-    setSavedSnapshot(serializeConfig(draft));
-    setIsHydrated(true);
-  }, [creatorDisplayName]);
+    if (!usesApiMode) {
+      const draft = withCreatorName(loadTenantConfigDraft(), creatorDisplayName);
+      setConfig(draft);
+      setSavedSnapshot(serializeConfig(draft));
+      setIsHydrated(true);
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadDraftFromBackend() {
+      setIsLoading(true);
+      setLoadError(null);
+
+      try {
+        const result = await loadTenantDraftForEditor();
+        if (cancelled) {
+          return;
+        }
+
+        const draft = withCreatorName(result.config, creatorDisplayName);
+        setConfig(draft);
+        setSavedSnapshot(serializeConfig(draft));
+        setPublishedAt(result.publishedAt);
+        setIsHydrated(true);
+      } catch (error) {
+        if (cancelled) {
+          return;
+        }
+
+        setLoadError(
+          isCreatorTenantApiError(error) ? error.userMessage : "Не удалось загрузить настройки приложения."
+        );
+        setIsHydrated(true);
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void loadDraftFromBackend();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [creatorDisplayName, usesApiMode]);
 
   const isDirty = isHydrated && savedSnapshot !== null && serializeConfig(config) !== savedSnapshot;
 
   const draftStatus: DraftStatus = useMemo(() => {
     if (isDirty) return "dirty";
+    if (lastAction === "published") return "published";
     if (lastAction === "saved") return "saved";
     if (lastAction === "reset") return "reset";
     return "saved";
@@ -162,16 +220,45 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
     });
   }
 
-  function handleSaveLocally() {
+  async function handleSaveDraft() {
+    setSaveError(null);
+    setIsSaving(true);
+
     const nextConfig = {
       ...config,
       brand: { ...config.brand, creatorDisplayName: config.brand.creatorDisplayName || creatorDisplayName },
       updatedAt: new Date().toISOString()
     };
-    saveTenantConfigDraft(nextConfig);
-    setConfig(nextConfig);
-    setSavedSnapshot(serializeConfig(nextConfig));
-    setLastAction("saved");
+
+    try {
+      const saved = await saveTenantDraftForEditor(nextConfig);
+      const normalized = withCreatorName(saved, creatorDisplayName);
+      setConfig(normalized);
+      setSavedSnapshot(serializeConfig(normalized));
+      setLastAction("saved");
+    } catch (error) {
+      setSaveError(isCreatorTenantApiError(error) ? error.userMessage : "Не удалось сохранить черновик.");
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function handlePublish() {
+    setPublishError(null);
+    setIsPublishing(true);
+
+    try {
+      const result = await publishTenantDraft();
+      const normalized = withCreatorName(result.config, creatorDisplayName);
+      setConfig(normalized);
+      setSavedSnapshot(serializeConfig(normalized));
+      setPublishedAt(result.publishedAt);
+      setLastAction("published");
+    } catch (error) {
+      setPublishError(getPublishErrorMessage(error));
+    } finally {
+      setIsPublishing(false);
+    }
   }
 
   function handleReset() {
@@ -204,13 +291,35 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
 
   const sortedProducts = [...config.products].sort((left, right) => left.sortOrder - right.sortOrder);
 
+  if (isLoading) {
+    return (
+      <div className="rounded-lg border border-line bg-panel px-5 py-8 text-sm text-slate-600">
+        Загрузка настроек приложения…
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6 pb-8">
+      {loadError ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{loadError}</div>
+      ) : null}
+      {saveError ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{saveError}</div>
+      ) : null}
+      {publishError ? (
+        <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{publishError}</div>
+      ) : null}
       <BuilderSectionNav />
       <BuilderActionBar
         config={config}
         draftStatus={draftStatus}
-        onSaveLocally={handleSaveLocally}
+        usesApiMode={usesApiMode}
+        publishedAt={publishedAt}
+        isSaving={isSaving}
+        isPublishing={isPublishing}
+        onSaveDraft={handleSaveDraft}
+        onPublish={handlePublish}
         onReset={handleReset}
         onCopyJson={handleCopyJson}
         onOpenPreview={handleOpenPreview}
@@ -406,6 +515,7 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
           <div className="border-t border-line px-5 py-5">
             <AdvancedSection
               config={config}
+              usesApiMode={usesApiMode}
               onUpdateDesignId={(designId) => updateDesign("activeDesignId", designId)}
               onCopyJson={handleCopyJson}
               onReset={handleReset}
