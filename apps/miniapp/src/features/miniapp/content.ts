@@ -1,27 +1,13 @@
-import type { BalanceTransaction, MiniAppProduct, MiniAppProfile, MiniAppReport, ProductType, ReportFormDraft } from "./types";
+import type { ProductType, TenantCopyOverrides } from "@astro/api-contracts";
+import type { BalanceTransaction, MiniAppCopy, MiniAppProduct, MiniAppProfile, MiniAppReport, ReportFormDraft } from "./types";
 
-export const brandName = "Ваш астролог";
+type CanonicalProductContent = Pick<MiniAppProduct, "durationLabel" | "pagesLabel" | "recommendation" | "resultSections">;
 
-export const products: MiniAppProduct[] = [
-  {
-    id: "free",
-    title: "Бесплатный разбор",
-    priceLabel: "бесплатно",
-    amountRub: 0,
-    isFree: true,
-    summary: "Базовый анализ вашей натальной карты для знакомства с сервисом.",
-    detailDescription: "Краткий анализ вашей натальной карты.",
+export const canonicalProductContent: Record<ProductType, CanonicalProductContent> = {
+  free: {
     durationLabel: "~3 мин",
     pagesLabel: "PDF отчёт",
-    includes: [
-      "Общая картина натальной карты",
-      "Сильные стороны и базовые особенности",
-      "Короткие рекомендации для старта",
-      "PDF-версия разбора"
-    ],
     recommendation: "Заполните данные о рождении, мы рассчитываем карту и собираем короткий текстовый разбор.",
-    cardCtaLabel: "Получить бесплатно",
-    detailCtaLabel: "Получить бесплатный разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -37,25 +23,10 @@ export const products: MiniAppProduct[] = [
       }
     ]
   },
-  {
-    id: "low_ticket_personal_growth",
-    title: "Личность и потенциал",
-    priceLabel: "990 ₽",
-    amountRub: 990,
-    isFree: false,
-    summary: "Анализ личности, сильных сторон, потенциала и направлений роста.",
-    detailDescription: "Анализ личности, сильных сторон, потенциала и направлений роста.",
+  low_ticket_personal_growth: {
     durationLabel: "~15 мин",
     pagesLabel: "15-20 страниц",
-    includes: [
-      "Ключевые особенности характера",
-      "Сильные стороны и зоны роста",
-      "Внутренние опоры и таланты",
-      "Рекомендации по самореализации"
-    ],
     recommendation: "Сначала собираем точные данные рождения, затем рассчитываем карту и готовим персональный разбор по личности.",
-    cardCtaLabel: "Выбрать",
-    detailCtaLabel: "Купить разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -71,25 +42,10 @@ export const products: MiniAppProduct[] = [
       }
     ]
   },
-  {
-    id: "low_ticket_money",
-    title: "Деньги и карьера",
-    priceLabel: "1490 ₽",
-    amountRub: 1490,
-    isFree: false,
-    summary: "Анализ финансового потенциала и карьерных возможностей.",
-    detailDescription: "Узнайте свои сильные стороны и найдите путь к профессиональной реализации, заложенный в вашей натальной карте.",
+  low_ticket_money: {
     durationLabel: "~20 мин",
     pagesLabel: "20-25 страниц",
-    includes: [
-      "Анализ 10 дома гороскопа (карьера и статус)",
-      "Финансовые блокировки и пути их преодоления",
-      "Скрытые таланты, приносящие доход",
-      "Рекомендации по выбору ниши"
-    ],
     recommendation: "Заполните данные о рождении, мы рассчитываем натальную карту и готовим персональный разбор по деньгам и карьере.",
-    cardCtaLabel: "Выбрать",
-    detailCtaLabel: "Купить разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -105,25 +61,10 @@ export const products: MiniAppProduct[] = [
       }
     ]
   },
-  {
-    id: "low_ticket_relationships",
-    title: "Отношения",
-    priceLabel: "1290 ₽",
-    amountRub: 1290,
-    isFree: false,
-    summary: "Персональные сценарии отношений и эмоциональные паттерны.",
-    detailDescription: "Личные сценарии в отношениях, эмоциональные паттерны, ожидания от партнёра и рекомендации.",
+  low_ticket_relationships: {
     durationLabel: "~20 мин",
     pagesLabel: "18-25 страниц",
-    includes: [
-      "Эмоциональные паттерны в близости",
-      "Ожидания от партнёра",
-      "Личные сценарии в отношениях",
-      "Рекомендации для гармоничных связей"
-    ],
     recommendation: "Мы используем данные рождения одного человека, чтобы показать ваши личные сценарии отношений и эмоциональные потребности.",
-    cardCtaLabel: "Выбрать",
-    detailCtaLabel: "Купить разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -139,26 +80,10 @@ export const products: MiniAppProduct[] = [
       }
     ]
   },
-  {
-    id: "main_product",
-    title: "Полный персональный разбор",
-    priceLabel: "3490 ₽",
-    amountRub: 3490,
-    isFree: false,
-    summary: "Максимально подробная расшифровка всех сфер жизни в одном документе.",
-    detailDescription: "Натальная карта, личность, деньги, отношения, рекомендации",
+  main_product: {
     durationLabel: "~45 мин",
     pagesLabel: "50+ страниц",
-    includes: [
-      "Натальная карта и базовые астрологические данные",
-      "Личность и потенциал",
-      "Деньги и карьера",
-      "Отношения и рекомендации"
-    ],
     recommendation: "Для полного разбора мы собираем данные рождения, ваш личный запрос и короткий опросник, чтобы углубить интерпретацию.",
-    badge: "Хит",
-    cardCtaLabel: "Оформить",
-    detailCtaLabel: "Купить разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -186,7 +111,44 @@ export const products: MiniAppProduct[] = [
       }
     ]
   }
-];
+};
+
+export const canonicalCopy: MiniAppCopy = {
+  home: {
+    recommendationTitle: "Ваш путь к звездам",
+    recommendationSubtitle: "Узнайте свои сильные стороны, потенциал и важные жизненные сценарии.",
+    popularProductsTitle: "Популярные разборы",
+    recentReportLabel: "Последний отчёт"
+  },
+  reports: {
+    catalogTitle: "Разборы",
+    catalogSubtitle: "Выберите формат детального анализа",
+    catalogFootnoteTitle: "Структура каталога",
+    catalogFootnoteBody: "Все 5 продуктов совпадают с утвержденной матрицей и используют единые типы для дальнейшей интеграции."
+  },
+  flow: {
+    birthHint: "Если не знаете точное время, укажите примерное.",
+    questionnaireTitle: "Дополнительная информация",
+    questionnaireSubtitle: "Короткий опросник для более глубокого анализа вашей карты.",
+    generationSubtitle: "Мы собираем ваш разбор по утверждённой структуре."
+  },
+  result: {
+    pdfActionsTitle: "PDF и действия",
+    upsellTitle: "Рекомендуем дальше",
+    upsellBody: "Если хотите получить полную картину по всем сферам жизни, откройте полный персональный разбор.",
+    upsellCtaLabel: "Перейти к полному разбору"
+  },
+  profile: {
+    birthDataTitle: "Мои данные рождения",
+    balanceTitle: "Текущий баланс"
+  },
+  balance: {
+    pageTitle: "Баланс",
+    topUpTitle: "Сумма пополнения",
+    paymentTitle: "Способ оплаты",
+    historyTitle: "История транзакций"
+  }
+};
 
 export const loadingSteps = [
   "Проверяем данные рождения",
@@ -203,64 +165,9 @@ export const profilePreset: MiniAppProfile = {
   language: "Русский"
 };
 
-export const balancePresets = [500, 1000, 2000, 5000, 10000];
-
 export const transactionSeed: BalanceTransaction[] = [
   { id: "tx-1", title: "Пополнение (Карта)", subtitle: "12 Окт, 14:30", amountLabel: "+ ₽ 1000" },
   { id: "tx-2", title: "Разбор отношений", subtitle: "10 Окт, 09:15", amountLabel: "- ₽ 250" }
-];
-
-function reportFromSeed(
-  id: string,
-  productType: ProductType,
-  createdAtLabel: string,
-  birthSummary: MiniAppReport["birthSummary"]
-): MiniAppReport {
-  const product = getProductById(productType);
-  return {
-    id,
-    productType,
-    title: product.title,
-    createdAtLabel,
-    status: "Готово",
-    birthSummary,
-    keyInsight: product.resultSections[0]?.body ?? "",
-    sections: product.resultSections,
-    pdfReady: true
-  };
-}
-
-export const reportSeed: MiniAppReport[] = [
-  reportFromSeed("report-1", "low_ticket_personal_growth", "03 Окт 2023", {
-    name: "Алексей",
-    birthDate: "15.08.1990",
-    birthTime: "14:30",
-    birthCity: "Москва, Россия"
-  }),
-  reportFromSeed("report-2", "free", "02 Окт 2023", {
-    name: "Алексей",
-    birthDate: "15.08.1990",
-    birthTime: "14:30",
-    birthCity: "Москва, Россия"
-  }),
-  reportFromSeed("report-3", "low_ticket_money", "01 Окт 2023", {
-    name: "Алексей",
-    birthDate: "15.08.1990",
-    birthTime: "14:30",
-    birthCity: "Москва, Россия"
-  }),
-  reportFromSeed("report-4", "low_ticket_relationships", "28 Сен 2023", {
-    name: "Алексей",
-    birthDate: "15.08.1990",
-    birthTime: "14:30",
-    birthCity: "Москва, Россия"
-  }),
-  reportFromSeed("report-5", "main_product", "25 Сен 2023", {
-    name: "Алексей",
-    birthDate: "15.08.1990",
-    birthTime: "14:30",
-    birthCity: "Москва, Россия"
-  })
 ];
 
 export const defaultDraft: ReportFormDraft = {
@@ -279,6 +186,50 @@ export const defaultDraft: ReportFormDraft = {
   }
 };
 
-export function getProductById(productId: ProductType) {
-  return products.find((product) => product.id === productId) ?? products[0];
+function applySectionOverrides<T extends Record<string, string>>(base: T, overrides?: Partial<T>): T {
+  if (!overrides) {
+    return base;
+  }
+
+  const next = { ...base };
+  for (const [key, value] of Object.entries(overrides)) {
+    if (typeof value === "string" && value.trim()) {
+      (next as Record<string, string>)[key] = value.trim();
+    }
+  }
+
+  return next;
+}
+
+function mergeCopyOverrides(base: MiniAppCopy, overrides?: TenantCopyOverrides | Partial<MiniAppCopy>) {
+  if (!overrides) {
+    return base;
+  }
+
+  return {
+    home: applySectionOverrides(base.home, overrides.home),
+    reports: applySectionOverrides(base.reports, overrides.reports),
+    flow: applySectionOverrides(base.flow, overrides.flow),
+    result: applySectionOverrides(base.result, overrides.result),
+    profile: applySectionOverrides(base.profile, overrides.profile),
+    balance: applySectionOverrides(base.balance, overrides.balance)
+  };
+}
+
+export function resolveCopy(base: MiniAppCopy, designCopy?: Partial<MiniAppCopy>, tenantOverrides?: TenantCopyOverrides) {
+  return mergeCopyOverrides(mergeCopyOverrides(base, designCopy), tenantOverrides);
+}
+
+export function buildSeedReport(product: MiniAppProduct, id: string, createdAtLabel: string, birthSummary: MiniAppReport["birthSummary"]): MiniAppReport {
+  return {
+    id,
+    productType: product.id,
+    title: product.title,
+    createdAtLabel,
+    status: "Готово",
+    birthSummary,
+    keyInsight: product.resultSections[0]?.body ?? "",
+    sections: product.resultSections,
+    pdfReady: true
+  };
 }

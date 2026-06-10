@@ -1,4 +1,4 @@
-import type { CreatorId, ReadingModeId, TenantId } from "./shared";
+import type { CreatorId, ProductType, TenantId } from "./shared";
 
 export type CreatorProfile = {
   creatorId: CreatorId;
@@ -55,7 +55,7 @@ export type IntegrationStatus = {
 };
 
 export type ReadingModePerformance = {
-  modeId: ReadingModeId;
+  modeId: ProductType;
   started: number;
   completed: number;
   conversionRate?: number;

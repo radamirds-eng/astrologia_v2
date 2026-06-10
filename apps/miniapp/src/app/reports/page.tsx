@@ -2,16 +2,20 @@
 
 import Link from "next/link";
 import { BrandHeader, PageBlock, ProductBadge } from "@/components/miniapp/Wireframe";
-import { products } from "@/features/miniapp/content";
+import { getMiniAppCopy, getMiniAppLayout, getProducts } from "@/features/miniapp/runtime";
 
 export default function ReportsCatalogPage() {
+  const products = getProducts();
+  const copy = getMiniAppCopy();
+  const layout = getMiniAppLayout();
+
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-catalog-${layout.catalogVariant}`}>
       <BrandHeader />
       <div className="wireframe-content">
         <section className="wireframe-section-intro">
-          <h1 className="wireframe-page-title">Разборы</h1>
-          <p className="wireframe-page-subtitle">Выберите формат детального анализа</p>
+          <h1 className="wireframe-page-title">{copy.reports.catalogTitle}</h1>
+          <p className="wireframe-page-subtitle">{copy.reports.catalogSubtitle}</p>
         </section>
 
         <div className="wireframe-stack">
@@ -37,7 +41,7 @@ export default function ReportsCatalogPage() {
           ))}
         </div>
 
-        <PageBlock title="Структура каталога" subtitle="Все 5 продуктов совпадают с утвержденной матрицей и используют единые типы для дальнейшей интеграции." />
+        <PageBlock title={copy.reports.catalogFootnoteTitle} subtitle={copy.reports.catalogFootnoteBody} />
       </div>
     </div>
   );

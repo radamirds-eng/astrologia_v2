@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { FooterActionBar, PageBlock, ProductBadge, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { getProductById } from "@/features/miniapp/content";
+import { getMiniAppLayout, getProductById } from "@/features/miniapp/runtime";
 import { setSelectedProduct } from "@/features/miniapp/state";
 import type { ProductType } from "@/features/miniapp/types";
 
 export default function ProductDetailPage({ params }: { params: { productId: ProductType } }) {
   const product = getProductById(params.productId);
+  const layout = getMiniAppLayout();
 
   const handleSelect = () => {
     setSelectedProduct(product.id);
   };
 
   return (
-    <div className="wireframe-page">
+    <div className={`wireframe-page miniapp-layout-product-detail-${layout.productDetailVariant}`}>
       <ScreenHeader title="Детали разбора" backHref="/reports" centered balanceLabel=" " />
       <div className="wireframe-content">
         <section className="wireframe-detail-hero">

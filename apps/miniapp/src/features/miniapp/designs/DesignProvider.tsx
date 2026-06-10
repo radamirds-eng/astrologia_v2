@@ -1,54 +1,46 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { getSelectedDesignId, setSelectedDesignId } from "@/lib/appStorage";
 import { applyDesignTokens } from "./applyDesignTokens";
-import { defaultMiniAppDesignId, getMiniAppDesign, miniAppDesigns } from "./registry";
+import { defaultMiniAppDesignId, getMiniAppDesign } from "./registry";
 import type { MiniAppDesign } from "./types";
+import { getResolvedDesignId, hydrateTenantPreviewFromUrl, setDesignPreviewId } from "../runtime";
 
 type DesignContextValue = {
   design: MiniAppDesign;
-  designs: MiniAppDesign[];
-  setDesignId: (designId: string) => void;
+  setDesignId: (designId: string | null) => void;
 };
 
 const DesignContext = createContext<DesignContextValue | null>(null);
 
-function resolveInitialDesignId() {
-  if (typeof window === "undefined") {
-    return defaultMiniAppDesignId;
-  }
-
-  const queryDesignId = new URLSearchParams(window.location.search).get("design");
-  if (queryDesignId) {
-    return queryDesignId;
-  }
-
-  return getSelectedDesignId();
-}
-
 export function DesignProvider({ children }: { children: React.ReactNode }) {
+  const [hydrated, setHydrated] = useState(false);
   const [designId, setDesignIdState] = useState(defaultMiniAppDesignId);
   const design = useMemo(() => getMiniAppDesign(designId), [designId]);
 
   useEffect(() => {
-    const resolvedDesignId = resolveInitialDesignId();
-    setDesignIdState(getMiniAppDesign(resolvedDesignId).id);
+    hydrateTenantPreviewFromUrl();
+    setDesignIdState(getResolvedDesignId());
+    setHydrated(true);
   }, []);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.miniappDesign = design.id;
+    root.dataset.miniappDesignId = design.id;
     applyDesignTokens(root, design.tokens);
   }, [design]);
 
-  function setDesignId(nextDesignId: string) {
-    const safeDesignId = getMiniAppDesign(nextDesignId).id;
-    setDesignIdState(safeDesignId);
-    setSelectedDesignId(safeDesignId);
+  function setDesignId(nextDesignId: string | null) {
+    const resolved = getMiniAppDesign(nextDesignId).id;
+    setDesignIdState(resolved);
+    setDesignPreviewId(nextDesignId);
   }
 
-  return <DesignContext.Provider value={{ design, designs: miniAppDesigns, setDesignId }}>{children}</DesignContext.Provider>;
+  return (
+    <DesignContext.Provider value={{ design, setDesignId }}>
+      <div key={hydrated ? "tenant-hydrated" : "tenant-default"}>{children}</div>
+    </DesignContext.Provider>
+  );
 }
 
 export function useMiniAppDesign() {

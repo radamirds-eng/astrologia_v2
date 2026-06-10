@@ -1,6 +1,6 @@
-import type { ProductType } from "@/features/miniapp/types";
+import type { ProductType as ReadingModeId } from "@astro/api-contracts";
 
-export type ReadingModeId = ProductType;
+export type { ReadingModeId };
 
 export type ReadingFocus = "personality" | "money" | "relationships" | "general";
 export type ReadingDepth = "free" | "extended";
@@ -132,49 +132,4 @@ export type FunnelEvent = {
   readingRequestId?: string;
   readingResultId?: string;
   createdAt: string;
-};
-
-export type ReadingTheme = {
-  id: string;
-  name:
-    | "Sky Light"
-    | "Dark Cosmic Gold"
-    | "Pink Soft Love"
-    | "Dark Feminine Luxury"
-    | "Soft Dreamy Astro";
-  description: string;
-  mood: string;
-  backgroundStyle: {
-    image: string;
-  };
-  cardStyle: {
-    radius: string;
-    borderWidth: string;
-    shadow: string;
-  };
-  navStyle: {
-    radius: string;
-    itemRadius: string;
-    shadow: string;
-  };
-  buttonStyle: {
-    radius: string;
-    background: string;
-    shadow: string;
-  };
-  decorativeStyle: "sky" | "gold" | "love" | "velvet" | "dream";
-  heroTone: string;
-  loadingTone: string;
-  resultTone: string;
-  colors: {
-    background: string;
-    surface: string;
-    surfaceSoft: string;
-    text: string;
-    mutedText: string;
-    accent: string;
-    accentText: string;
-    border: string;
-    glow: string;
-  };
 };

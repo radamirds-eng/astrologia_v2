@@ -3,16 +3,16 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FooterActionBar, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { brandName, defaultDraft } from "@/features/miniapp/content";
 import { getDraft, updateDraft } from "@/features/miniapp/state";
+import { getBrandName, getDefaultDraft } from "@/features/miniapp/runtime";
 
 export default function BirthStepOnePage() {
   const router = useRouter();
-  const [form, setForm] = useState(() => getDraft() ?? defaultDraft);
+  const [form, setForm] = useState(() => getDraft() ?? getDefaultDraft());
 
   return (
     <div className="wireframe-page">
-      <ScreenHeader title={brandName} backHref="/reports" balanceLabel="₽ 0" />
+      <ScreenHeader title={getBrandName()} backHref="/reports" balanceLabel="₽ 0" />
       <div className="wireframe-content">
         <div className="wireframe-progress">
           <div className="wireframe-row-between">

@@ -66,5 +66,8 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 - [Architecture](docs/ARCHITECTURE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)
+- [Creator Panel Frontend IA](docs/CREATOR_PANEL_FRONTEND_IA.md)
+- [App Builder UX Guide](docs/APP_BUILDER_UX_GUIDE.md)
+- [Creator Panel Frontend Roadmap](docs/PANEL_FRONTEND_ROADMAP.md)
 - [Migration Report](docs/MIGRATION_REPORT.md)
 - [Agent Rules](AGENTS.md)

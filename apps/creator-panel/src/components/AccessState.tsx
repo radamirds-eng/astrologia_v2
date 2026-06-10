@@ -49,7 +49,7 @@ export function AccessState(props: AccessStateProps) {
       description={`Your role does not include the ${props.permission} permission.`}
       tone="warning"
     >
-      <Link className="text-sm font-medium underline" href="/overview">
+      <Link className="text-sm font-medium underline" href="/">
         Back to overview
       </Link>
     </StateMessage>
