@@ -18,7 +18,7 @@ export default function HomePage({ searchParams }: PageProps) {
       <div className="space-y-6">
         <CreatorPanelHeader
           title="Обзор"
-          description="Сводка по настройке Mini App и демо-метрики Creator Panel."
+          description="Пилотный центр управления: готовность приложения, прогресс настройки, быстрые переходы в конструктор и демо-метрики."
           badges={[
             { label: "Frontend demo", tone: "muted" },
             { label: "Backend не подключён", tone: "warning" },

@@ -11,28 +11,23 @@ Backend integration is intentionally postponed until the main frontend flows are
 | PANEL-FE-01 | Information architecture, navigation shell, overview, preview center, mock dashboards |
 | PANEL-FE-02 | App builder UX: section nav, Russian labels, dirty state, sticky actions, setup validation, preview section |
 | PANEL-FE-03 | Product and text editor polish: validation hints, field helpers, collapsible groups, group reset |
+| PANEL-FE-04 | Overview dashboard: readiness score, setup progress deep links, next-step actions, summaries, preview shortcuts, demo funnel |
 
 ## Upcoming packages
 
-### PANEL-FE-04 — Dashboard Overview Mock Enhancements
-
-- Richer overview cards tied to draft state
-- Progress visualization for setup checklist
-- Deep links to builder section anchors (`/settings#products`, `/settings#copy`)
-
-### PANEL-FE-05 — Analytics Dashboard Mock
+### PANEL-FE-05 — Analytics Dashboard Mock Upgrade
 
 - Date range UI wired to mock filters
 - Export placeholder
 - Deeper funnel breakdowns
 
-### PANEL-FE-06 — Finance Dashboard Mock
+### PANEL-FE-06 — Finance Dashboard Mock Upgrade
 
 - Payout request flow placeholder
 - Balance history charts (static)
 - Provider status mock
 
-### PANEL-FE-07 — Orders / Reports Management Mock
+### PANEL-FE-07 — Orders / Reports Management Mock Upgrade
 
 - Order detail drawer placeholder
 - Generation status timeline mock

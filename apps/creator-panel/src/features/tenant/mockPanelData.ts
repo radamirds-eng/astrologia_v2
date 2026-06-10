@@ -57,6 +57,7 @@ export const overviewDemoMetrics: OverviewMetric[] = [
   { label: "Визиты", value: "1 248", helper: "Демо" },
   { label: "Просмотры продуктов", value: "386", helper: "Демо" },
   { label: "Начала формы", value: "92", helper: "Демо" },
+  { label: "Отправки формы", value: "64", helper: "Демо" },
   { label: "Отчёты сгенерированы", value: "31", helper: "Демо" },
   { label: "Демо-выручка", value: "84 700 ₽", helper: "Демо" }
 ];

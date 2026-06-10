@@ -1,6 +1,19 @@
 # App Builder UX Guide
 
-This guide describes the Creator Panel App Builder at `/settings` after **PANEL-FE-03**.
+This guide describes the Creator Panel App Builder at `/settings` and Overview at `/` after **PANEL-FE-04**.
+
+## Overview dashboard (`/`)
+
+The Overview page reads the same local draft as `/settings` and surfaces pilot readiness:
+
+- **Readiness score** — derived from `buildSetupValidation` (9 scorable items; excludes `payments` and `backend`)
+- **Setup progress** — same validation list with deep links to builder anchors
+- **Next steps** — priority action cards (brand, design, products, texts, support, preview)
+- **Summaries** — active design, enabled products, text override groups
+- **Preview shortcuts** — key Mini App screens via `tenantPreview`
+- **Demo metrics/funnel** — static mock data with disclaimer
+
+Validation on `/settings` and readiness on `/` share the same helpers (`setupValidation.ts`, `productValidation.ts`). Overview does not block save or publish.
 
 ## Section structure
 
