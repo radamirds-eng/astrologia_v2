@@ -12,7 +12,7 @@ export default function HomePage() {
   const brand = getBrandContent();
   const copy = getMiniAppCopy();
   const products = getProducts();
-  const freeProduct = products.find((product) => product.id === "free") ?? products[0];
+  const heroProduct = products.find((product) => product.id === "free") ?? products[0] ?? null;
 
   return (
     <div className="wireframe-page">
@@ -24,13 +24,17 @@ export default function HomePage() {
         </section>
 
         <PageBlock title={brand.heroTitle} subtitle={brand.heroSubtitle}>
-          <Link
-            href="/reports/free"
-            className="wireframe-button wireframe-button-primary"
-            onClick={() => setSelectedProduct("free")}
-          >
-            {freeProduct.detailCtaLabel}
-          </Link>
+          {heroProduct ? (
+            <Link
+              href={`/reports/${heroProduct.id}`}
+              className="wireframe-button wireframe-button-primary"
+              onClick={() => setSelectedProduct(heroProduct.id)}
+            >
+              {heroProduct.detailCtaLabel}
+            </Link>
+          ) : (
+            <p className="wireframe-page-subtitle">Разборы сейчас недоступны</p>
+          )}
         </PageBlock>
 
         <PageBlock>
