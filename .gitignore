@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+dist/
+.turbo/
+
+# Environment
+.env*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+
+# Test coverage
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+backend/astro_platform_backend.egg-info/
+
+# Migration backup (nested git metadata)
+.migration-backup/

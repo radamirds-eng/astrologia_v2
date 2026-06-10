@@ -1,0 +1,105 @@
+# Local Development
+
+## Prerequisites
+
+- Node.js 20
+- pnpm 9.1.2 (enforced via root `packageManager`)
+- Python 3.11+ (3.12 recommended for CI parity)
+
+## Initial Setup
+
+From the monorepo root:
+
+```bash
+pnpm install
+```
+
+Copy environment template if needed:
+
+```bash
+cp .env.example .env
+```
+
+App-specific examples also exist:
+
+- `apps/miniapp/.env.example`
+- `apps/creator-panel/.env.example`
+
+## Run Services
+
+### Mini App
+
+```bash
+pnpm dev:miniapp
+```
+
+- URL: http://localhost:3000
+- Package: `@astro/miniapp`
+- Uses local demo data (localStorage); no backend connection yet
+
+### Creator Panel
+
+```bash
+pnpm dev:creator-panel
+```
+
+**Not available yet.** The creator panel is docs/spec only. Port `3001` is reserved for when the Next.js app is scaffolded.
+
+### Backend
+
+```bash
+pnpm dev:backend
+```
+
+- URL: http://localhost:8000
+- Health: http://localhost:8000/health
+- Status: http://localhost:8000/api/platform/status
+
+Alternative from `backend/`:
+
+```bash
+cd backend
+pip install -e ".[dev]"
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+### Docker (optional)
+
+Start Postgres and backend scaffold:
+
+```bash
+docker compose up postgres backend
+```
+
+Frontend apps are not containerized in this foundation phase.
+
+## Verification Commands
+
+```bash
+pnpm --filter @astro/api-contracts typecheck
+pnpm --filter @astro/miniapp lint
+pnpm --filter @astro/miniapp typecheck
+pnpm --filter @astro/miniapp build
+cd backend && pip install -e ".[dev]" && python -m pytest
+```
+
+Creator panel lint/typecheck/build are skipped until a frontend exists.
+
+## Port Summary
+
+| Service | Port | Status |
+|---------|------|--------|
+| Mini App | 3000 | Active |
+| Creator Panel | 3001 | Planned |
+| Backend | 8000 | Active (scaffold) |
+| Postgres | 5432 | Docker only |
+
+## Turbo
+
+Run all available dev tasks:
+
+```bash
+pnpm dev
+```
+
+Turbo skips packages without matching scripts (e.g. creator-panel, api-contracts).

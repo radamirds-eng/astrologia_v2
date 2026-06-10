@@ -1,0 +1,256 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --app-bg: #f3f8ff;
+  --app-surface: rgba(255, 255, 255, 0.84);
+  --app-surface-soft: rgba(226, 240, 255, 0.72);
+  --app-text: #172033;
+  --app-muted: #64748b;
+  --app-accent: #6d8dff;
+  --app-accent-text: #ffffff;
+  --app-border: rgba(109, 141, 255, 0.22);
+  --app-glow: rgba(109, 141, 255, 0.24);
+  --app-bg-image: linear-gradient(160deg, #f8fbff 0%, #eaf5ff 48%, #f8fbff 100%);
+  --app-card-radius: 30px;
+  --app-card-border-width: 1px;
+  --app-card-shadow: 0 24px 70px rgba(109, 141, 255, 0.16);
+  --app-nav-radius: 30px;
+  --app-nav-item-radius: 22px;
+  --app-nav-shadow: 0 18px 50px rgba(120, 164, 232, 0.2);
+  --app-button-radius: 22px;
+  --app-button-bg: linear-gradient(135deg, #7fa2ff 0%, #5f84f0 100%);
+  --app-button-shadow: 0 18px 44px rgba(109, 141, 255, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: var(--app-bg);
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-hero-panel {
+  position: relative;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border: var(--app-card-border-width) solid var(--app-border);
+  border-radius: var(--app-card-radius);
+  background: var(--app-surface);
+  box-shadow: var(--app-card-shadow);
+  padding: 1.25rem 1.25rem 0.25rem;
+  backdrop-filter: blur(18px);
+}
+
+.theme-hero-panel::before,
+.theme-hero-panel::after,
+.theme-card::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.theme-hero-panel > *,
+.theme-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-input {
+  border-radius: calc(var(--app-button-radius) * 0.85);
+}
+
+[data-theme-id="sky-light"] .theme-hero-panel {
+  border-color: rgba(255, 255, 255, 0.72);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.95), transparent 30%),
+    rgba(255, 255, 255, 0.72);
+}
+
+[data-theme-id="sky-light"] .theme-hero-panel::before {
+  right: -2.5rem;
+  top: 1rem;
+  width: 9rem;
+  height: 4.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  filter: blur(1px);
+}
+
+[data-theme-id="sky-light"] .theme-card {
+  border-color: rgba(255, 255, 255, 0.68);
+}
+
+[data-theme-id="dark-cosmic-gold"] .theme-hero-panel,
+[data-theme-id="dark-cosmic-gold"] .theme-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.045), transparent 28%),
+    var(--app-surface);
+  outline: 1px solid rgba(214, 168, 79, 0.14);
+  outline-offset: -7px;
+}
+
+[data-theme-id="dark-cosmic-gold"] .theme-hero-panel::before {
+  right: 1rem;
+  top: 1rem;
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid rgba(214, 168, 79, 0.42);
+  border-radius: 999px;
+}
+
+[data-theme-id="dark-cosmic-gold"] .theme-hero-panel::after {
+  right: 0.75rem;
+  top: 4.6rem;
+  width: 8.5rem;
+  height: 1px;
+  rotate: -16deg;
+  background: rgba(214, 168, 79, 0.34);
+}
+
+[data-theme-id="dark-cosmic-gold"] .theme-card::before {
+  inset: 0.7rem;
+  border-top: 1px solid rgba(214, 168, 79, 0.24);
+}
+
+[data-theme-id="pink-soft-love"] .theme-hero-panel,
+[data-theme-id="pink-soft-love"] .theme-card {
+  background:
+    radial-gradient(circle at 85% 10%, rgba(255, 189, 213, 0.5), transparent 30%),
+    var(--app-surface);
+}
+
+[data-theme-id="pink-soft-love"] .theme-hero-panel::before {
+  right: 1.1rem;
+  top: 1rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 999px;
+  background: rgba(255, 222, 235, 0.78);
+}
+
+[data-theme-id="pink-soft-love"] .theme-hero-panel::after {
+  right: 2.1rem;
+  top: 4.8rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  rotate: 45deg;
+  border-radius: 0.8rem;
+  background: rgba(223, 111, 159, 0.18);
+}
+
+[data-theme-id="pink-soft-love"] .theme-card {
+  border-color: rgba(255, 173, 205, 0.42);
+}
+
+[data-theme-id="dark-feminine-luxury"] .theme-hero-panel,
+[data-theme-id="dark-feminine-luxury"] .theme-card {
+  background:
+    linear-gradient(90deg, rgba(217, 138, 177, 0.08), transparent 24%, transparent 76%, rgba(217, 138, 177, 0.08)),
+    var(--app-surface);
+  outline: 1px solid rgba(217, 138, 177, 0.16);
+  outline-offset: -0.5rem;
+}
+
+[data-theme-id="dark-feminine-luxury"] .theme-hero-panel::before {
+  right: 1.3rem;
+  top: 1.15rem;
+  width: 1.6rem;
+  height: 5.6rem;
+  border-radius: 999px;
+  background: rgba(217, 138, 177, 0.24);
+  filter: blur(5px);
+}
+
+[data-theme-id="dark-feminine-luxury"] .theme-hero-panel::after {
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.75rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 138, 177, 0.5), transparent);
+}
+
+[data-theme-id="soft-dreamy-astro"] .theme-hero-panel,
+[data-theme-id="soft-dreamy-astro"] .theme-card {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(196, 175, 255, 0.38), transparent 28%),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.66), rgba(239, 232, 255, 0.62));
+}
+
+[data-theme-id="soft-dreamy-astro"] .theme-hero-panel::before {
+  right: 1rem;
+  top: 1rem;
+  width: 6rem;
+  height: 6rem;
+  border: 1px dashed rgba(143, 117, 232, 0.42);
+  border-radius: 999px;
+}
+
+[data-theme-id="soft-dreamy-astro"] .theme-hero-panel::after {
+  right: 2.7rem;
+  top: 2.7rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid rgba(143, 117, 232, 0.28);
+  border-radius: 999px;
+}
+
+[data-decorative-style="gold"] nav > div,
+[data-decorative-style="velvet"] nav > div {
+  outline: 1px solid var(--app-border);
+  outline-offset: -0.45rem;
+}
+
+[data-decorative-style="dream"] nav > div {
+  border-style: dashed;
+}
+
+[data-decorative-style="love"] nav > div {
+  padding: 0.65rem;
+}
+
+[data-decorative-style="sky"] nav > div {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+[data-decorative-style="gold"] .theme-choice,
+[data-decorative-style="velvet"] .theme-choice {
+  border-radius: 0.75rem;
+}
+
+[data-decorative-style="love"] .theme-choice {
+  border-radius: 999px;
+}
+
+[data-decorative-style="dream"] .theme-choice {
+  border-style: dashed;
+}

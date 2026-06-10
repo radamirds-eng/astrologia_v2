@@ -1,0 +1,18 @@
+{
+  "name": "astro-platform",
+  "private": true,
+  "packageManager": "pnpm@9.1.2",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "dev:miniapp": "pnpm --filter @astro/miniapp dev",
+    "dev:creator-panel": "pnpm --filter @astro/creator-panel dev",
+    "dev:backend": "cd backend && python3 -m uvicorn app.main:app --reload --port 8000",
+    "check": "pnpm lint && pnpm typecheck && pnpm build"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  }
+}

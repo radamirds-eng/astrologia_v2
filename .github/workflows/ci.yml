@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+      - dev
+
+jobs:
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.1.2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck API contracts
+        run: pnpm --filter @astro/api-contracts typecheck
+
+      - name: Build API contracts
+        run: pnpm --filter @astro/api-contracts build
+
+      - name: Lint miniapp
+        run: pnpm --filter @astro/miniapp lint
+
+      - name: Typecheck miniapp
+        run: pnpm --filter @astro/miniapp typecheck
+
+      - name: Build miniapp
+        run: pnpm --filter @astro/miniapp build
+
+      - name: Detect creator-panel scripts
+        id: creator_panel
+        shell: bash
+        run: |
+          if node -e "const p=require('./apps/creator-panel/package.json'); process.exit(p.scripts?.lint ? 0 : 1)"; then
+            echo "has_scripts=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_scripts=false" >> "$GITHUB_OUTPUT"
+            echo "Creator panel has no lint script; skipping frontend checks."
+          fi
+
+      - name: Lint creator-panel
+        if: steps.creator_panel.outputs.has_scripts == 'true'
+        run: pnpm --filter @astro/creator-panel lint
+
+      - name: Typecheck creator-panel
+        if: steps.creator_panel.outputs.has_scripts == 'true'
+        run: pnpm --filter @astro/creator-panel typecheck
+
+      - name: Build creator-panel
+        if: steps.creator_panel.outputs.has_scripts == 'true'
+        run: pnpm --filter @astro/creator-panel build
+
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend dependencies
+        run: pip install -e "./backend[dev]"
+
+      - name: Run pytest
+        working-directory: backend
+        run: python -m pytest

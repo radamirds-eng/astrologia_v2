@@ -1,0 +1,1 @@
+# Future namespace: /api/creator/*
