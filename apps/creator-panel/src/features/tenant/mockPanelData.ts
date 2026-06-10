@@ -1,4 +1,5 @@
 import { getAnalyticsFunnelBaseline7d } from "./mockAnalyticsData";
+import { getFinanceBaseline7d } from "./mockFinanceData";
 
 export type OverviewMetric = {
   label: string;
@@ -85,21 +86,11 @@ export const analyticsTrafficSources: TrafficSourceRow[] = [
   { source: "Реферальная ссылка", visits: 142, share: "11,4%" }
 ];
 
-export const financeSummary: FinanceSummary = {
-  totalRevenue: "84 700 ₽",
-  platformCommission: "12 705 ₽",
-  creatorBalance: "58 420 ₽",
-  pendingPayout: "13 575 ₽",
-  currency: "RUB"
-};
+const financeBaseline = getFinanceBaseline7d();
 
-export const financeTransactions: FinanceTransaction[] = [
-  { id: "txn-001", date: "2026-06-09", description: "Оплата — Анна", amount: "+2 990 ₽", status: "paid", type: "payment" },
-  { id: "txn-002", date: "2026-06-08", description: "Оплата — Мария", amount: "+4 490 ₽", status: "paid", type: "payment" },
-  { id: "txn-003", date: "2026-06-07", description: "Комиссия платформы", amount: "-673 ₽", status: "processed", type: "commission" },
-  { id: "txn-004", date: "2026-06-05", description: "Выплата (демо)", amount: "-15 000 ₽", status: "pending", type: "payout" },
-  { id: "txn-005", date: "2026-06-04", description: "Оплата — Екатерина", amount: "+2 490 ₽", status: "paid", type: "payment" }
-];
+export const financeSummary: FinanceSummary = financeBaseline.summaryLegacy;
+
+export const financeTransactions: FinanceTransaction[] = financeBaseline.transactionsLegacy;
 
 export const ordersList: OrderRow[] = [
   {

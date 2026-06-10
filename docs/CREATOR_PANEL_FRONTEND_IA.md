@@ -1,6 +1,6 @@
 # Creator Panel Frontend Information Architecture
 
-This document describes the Creator Panel navigation structure after **PANEL-FE-05**.
+This document describes the Creator Panel navigation structure after **PANEL-FE-06**.
 
 ## Route map
 
@@ -10,7 +10,7 @@ This document describes the Creator Panel navigation structure after **PANEL-FE-
 | `/settings` | Конструктор | Real (local) | Mini App builder: brand, design, texts, products, support, payments, advanced JSON |
 | `/preview` | Превью | Real (local preview) | Preview Center: design demo cards, screen links, copyable `tenantPreview` URLs |
 | `/analytics` | Аналитика | Mock placeholder | Demo KPIs, 6-step funnel, product performance, traffic, event stream, insights, export placeholder |
-| `/finance` | Финансы | Mock placeholder | Demo revenue, balance, transactions, payout status |
+| `/finance` | Финансы | Mock placeholder | Demo revenue, balance breakdown, commission, payout status, transactions, product revenue, export placeholder |
 | `/orders` | Заказы | Mock placeholder | Demo orders table with payment and generation status |
 | `/platform-settings` | Настройки | Mock placeholder | Account, language, notifications, integrations placeholders |
 
@@ -51,7 +51,7 @@ Pages marked as mock show explicit labels:
 - **Backend не подключён**
 - **Данные демонстрационные**
 
-Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts` and `mockAnalyticsData.ts`.
+Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts`, `mockAnalyticsData.ts`, and `mockFinanceData.ts`.
 
 ## Backend not connected
 
@@ -138,3 +138,33 @@ After **PANEL-FE-05**, the Analytics page is a polished mock dashboard with ten 
 `app_open`, `product_view`, `form_start`, `form_submit`, `report_generated`, `payment_started`, `payment_completed`
 
 No event tracking or API integration in this package.
+
+## Finance dashboard (`/finance`)
+
+After **PANEL-FE-06**, the Finance page is a polished mock dashboard with eleven sections:
+
+| Block | Purpose |
+|-------|---------|
+| Период | Russian tabs via `?period=` |
+| Сводка выручки | 8 KPI cards (revenue, orders, avg check, commission, balance, pending, paid out, refunds) |
+| Баланс креатора | Line-item balance breakdown (demo) |
+| Комиссия платформы | 15% fee mock calculation |
+| Статус выплат | Current + future payout states (read-only) |
+| Транзакции | Payments, commissions, refunds, payouts with order id |
+| Выручка по продуктам | 5 canonical products |
+| История выплат | Payout ledger placeholder |
+| Финансовый отчёт | Export placeholder button |
+| Backend requirements | Future finance storage requirements |
+
+### Date range behavior
+
+- Uses `parseDateRange(searchParams?.period)` and page-level Russian tabs
+- Mock values scale by period via `getFinanceMockSnapshot(period)` in `mockFinanceData.ts`
+
+### Export placeholder
+
+«Скачать финансовый отчёт» shows: *Финансовый отчёт будет доступен после подключения backend.*
+
+### Future backend finance (UI note only)
+
+payments, orders, refunds, platform fees, creator balance, payout requests, payout ledger
