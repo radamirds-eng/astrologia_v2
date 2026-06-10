@@ -12,7 +12,7 @@ Polish creator panel UI copy and presentation for Russian locale. Keep structure
 
 ## 3. FE-MINIAPP-API-01 — Mini App API Adapter
 
-Replace Mini App demo/localStorage repositories with an API client adapter behind `NEXT_PUBLIC_DATA_SOURCE=api`, using the stabilized BE-04 backend surface without changing product flows.
+**Status: implemented.** Mini App supports `NEXT_PUBLIC_DATA_SOURCE=demo|api`. Demo mode preserves local mock generation; API mode calls `POST /api/generate` through `apps/miniapp/src/features/api/`. Creator Panel is not part of this package.
 
 ## 4. Astro Precision and Ephemeris Data
 
@@ -40,4 +40,4 @@ Funnel event ingestion, storage, and creator dashboard queries.
 
 ## Priority Recommendation
 
-Start with **#3 FE-MINIAPP-API-01 — Mini App API Adapter** next, because BE-04 stabilizes CORS, readiness checks, request examples, and the frontend-facing generation contract without requiring UI rewrites first.
+Continue with **#1 Mini App Presentation Cleanup** or **#7 Creator Panel Backend Adapter**, depending on product priority. FE-MINIAPP-API-01 adapter is complete.

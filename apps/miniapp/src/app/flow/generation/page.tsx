@@ -1,10 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ScreenHeader } from "@/components/miniapp/Wireframe";
-import { createGeneratedReport, getDraft } from "@/features/miniapp/state";
+import { getDataSource } from "@/features/api/config";
+import { isMiniAppApiError } from "@/features/api/errors";
+import { getDraft } from "@/features/miniapp/state";
 import { getBrandName, getLoadingSteps, getMiniAppCopy, getProductById } from "@/features/miniapp/runtime";
+import { generateReport } from "@/features/reading/reportGeneration";
 
 export default function GenerationPage() {
   const router = useRouter();
@@ -12,14 +15,51 @@ export default function GenerationPage() {
   const product = getProductById(draft.product_type);
   const copy = getMiniAppCopy();
   const loadingSteps = getLoadingSteps();
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const report = createGeneratedReport();
-      router.replace(`/reports/result/${report.id}`);
-    }, 800);
+    let cancelled = false;
+    let timer: number | undefined;
 
-    return () => window.clearTimeout(timer);
+    const finish = (reportId: string) => {
+      if (!cancelled) {
+        router.replace(`/reports/result/${reportId}`);
+      }
+    };
+
+    const handleError = (error: unknown) => {
+      if (cancelled) {
+        return;
+      }
+
+      if (isMiniAppApiError(error)) {
+        if (error.apiError?.error_code) {
+          console.error("[miniapp-generation]", error.apiError.error_code, error.apiError.message);
+        }
+        setErrorMessage(error.userMessage);
+        return;
+      }
+
+      console.error("[miniapp-generation]", error);
+      setErrorMessage("Не удалось получить разбор. Проверь подключение и попробуй ещё раз.");
+    };
+
+    const runGeneration = () => {
+      void generateReport().then((report) => finish(report.id)).catch(handleError);
+    };
+
+    if (getDataSource() === "demo") {
+      timer = window.setTimeout(runGeneration, 800);
+    } else {
+      runGeneration();
+    }
+
+    return () => {
+      cancelled = true;
+      if (timer !== undefined) {
+        window.clearTimeout(timer);
+      }
+    };
   }, [router]);
 
   return (
@@ -33,14 +73,18 @@ export default function GenerationPage() {
         </section>
 
         <div className="wireframe-card">
-          <ul className="wireframe-loading-steps">
-            {loadingSteps.map((step, index) => (
-              <li key={step} className={index < 3 ? "active" : undefined}>
-                <span className="wireframe-loading-step-dot" />
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
+          {errorMessage ? (
+            <p className="wireframe-page-subtitle">{errorMessage}</p>
+          ) : (
+            <ul className="wireframe-loading-steps">
+              {loadingSteps.map((step, index) => (
+                <li key={step} className={index < 3 ? "active" : undefined}>
+                  <span className="wireframe-loading-step-dot" />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </div>
     </div>

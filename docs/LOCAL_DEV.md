@@ -35,7 +35,17 @@ pnpm dev:miniapp
 
 - URL: http://localhost:3000
 - Package: `@astro/miniapp`
-- Uses local demo data (localStorage); no backend connection yet
+- Default: local demo data (`NEXT_PUBLIC_DATA_SOURCE=demo`, localStorage)
+- API mode: set `NEXT_PUBLIC_DATA_SOURCE=api` and `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`, then run the backend
+
+Example `.env.local` for API mode testing:
+
+```bash
+NEXT_PUBLIC_DATA_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+See [MINIAPP_BACKEND_INTEGRATION.md](MINIAPP_BACKEND_INTEGRATION.md) for adapter details.
 
 ### Creator Panel
 

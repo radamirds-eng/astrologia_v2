@@ -151,3 +151,76 @@ Purpose:
 - No AI call is made
 - No astro calculation is made
 - No secrets are exposed
+
+## Frontend Adapter (FE-MINIAPP-API-01)
+
+Implementation lives in `apps/miniapp/src/features/api/`:
+
+| File | Role |
+|------|------|
+| `config.ts` | `getDataSource()`, `getApiBaseUrl()` |
+| `client.ts` | Shared `fetchJson` wrapper |
+| `errors.ts` | Normalized error codes and Russian user messages |
+| `readinessApi.ts` | `fetchMiniAppReadiness()` |
+| `generationApi.ts` | `generateReadingViaApi()` |
+
+Mapping modules in `apps/miniapp/src/features/reading/`:
+
+| File | Role |
+|------|------|
+| `draftToGenerateRequest.ts` | `ReportFormDraft` → `GenerateRequest` |
+| `generateResponseToReport.ts` | `GenerateResponse` → `MiniAppReport` |
+| `reportGeneration.ts` | Demo/API orchestration entrypoint |
+
+### Request Mapping
+
+| Mini App field | Backend field | Notes |
+|----------------|---------------|-------|
+| `gender` UI labels | `male` / `female` / `not_specified` | `"Мужской"` → `male`, `"Женский"` → `female` |
+| `language` UI labels | `ru` / `en` | `"Русский"` → `ru`, `"English"` → `en` |
+| `birth_date` | `YYYY-MM-DD` | Converts from UI `DD.MM.YYYY` |
+| `birth_time` | `HH:MM` | Empty → temporary MVP fallback `12:00` |
+| `product_type` | same ID | 1:1 mapping for all five products |
+| `questionnaire_answers` | `{ question, answer }[]` | Main product only; Russian question labels |
+| `personal_request` | required for `main_product` | Blocked in API mode when empty |
+
+### Response Mapping
+
+- `generation_id` → report `id`
+- `generated_text` → main result text and `keyInsight`
+- `astro_data.formatted` → optional astro sections (planets, houses, aspects, additional points)
+- `pdf_template_key` → `pdfReady` metadata only (PDF not generated in frontend yet)
+- `astro_data.structured` → not rendered in UI (reserved for debug/future PDF)
+
+### Local Testing
+
+**Demo mode (default):**
+
+```bash
+pnpm dev:miniapp
+# NEXT_PUBLIC_DATA_SOURCE unset or demo — no backend required
+```
+
+**API mode:**
+
+```bash
+# Terminal 1
+pnpm dev:backend
+
+# Terminal 2 — apps/miniapp/.env.local
+NEXT_PUBLIC_DATA_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+
+pnpm dev:miniapp
+```
+
+Complete a report flow from `/reports` through `/flow/generation`. Backend readiness is checked before generation.
+
+### Known Limitations
+
+- Birth date must be valid `DD.MM.YYYY` or `YYYY-MM-DD` for API mode
+- Unknown birth time uses temporary `12:00` fallback (no dedicated UI toggle)
+- `main_product` requires non-empty `personal_request` in API mode
+- PDF download buttons remain placeholders
+- Demo seed reports in localStorage are unchanged; API mode affects new generations only
+- Creator Panel is not integrated in this package
