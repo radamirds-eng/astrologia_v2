@@ -1,4 +1,5 @@
-import { DashboardShell } from "@/components/DashboardShell";
+import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
+import { CreatorPanelShell } from "@/components/CreatorPanelShell";
 import { ErrorBlock } from "@/components/ErrorBlock";
 import { parseDateRange } from "@/config/dateRanges";
 import { creatorRepository } from "@/features/dataSource";
@@ -18,15 +19,14 @@ export default async function SettingsPage({ searchParams }: PageProps) {
   const session = sessionResult.ok ? sessionResult.data : null;
 
   return (
-    <DashboardShell dateRange={period} requiredPermission="manage_settings">
+    <CreatorPanelShell dateRange={period} requiredPermission="manage_settings">
       <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-ink">Настройка приложения</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Mini App Builder для бренда, текстов, продуктов и дизайна. Сохранение локально влияет только на Creator Panel;
-            превью отправляет текущую конфигурацию в Mini App.
-          </p>
-        </div>
+        <CreatorPanelHeader
+          title="Конструктор приложения"
+          description="Настройте бренд, дизайн, тексты, продукты, цены и превью вашего Mini App."
+          badgeLabel="Локальный черновик"
+          badgeTone="warning"
+        />
         {profileResult.ok ? (
           <>
             <TenantSettingsForm creatorDisplayName={profileResult.data.displayName} />
@@ -47,6 +47,6 @@ export default async function SettingsPage({ searchParams }: PageProps) {
           <ErrorBlock error={profileResult.error} />
         )}
       </div>
-    </DashboardShell>
+    </CreatorPanelShell>
   );
 }
