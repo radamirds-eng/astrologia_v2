@@ -55,7 +55,17 @@ pnpm dev:creator-panel
 
 - URL: http://localhost:3001
 - Package: `@astro/creator-panel`
-- Uses demo data adapters by default (`NEXT_PUBLIC_DATA_SOURCE=demo`); no real backend connection yet
+- Default: demo data for analytics/finance (`NEXT_PUBLIC_DATA_SOURCE=demo`)
+- Tenant settings/publish: set `NEXT_PUBLIC_CREATOR_DATA_SOURCE=api` and `NEXT_PUBLIC_API_BASE_URL=http://localhost:8000`
+
+Example `.env.local` for tenant backend mode:
+
+```bash
+NEXT_PUBLIC_CREATOR_DATA_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
+
+See [PILOT_E2E_SMOKE.md](PILOT_E2E_SMOKE.md) for the full tenant → runtime → generation loop.
 
 ### Backend
 
@@ -117,3 +127,13 @@ pnpm dev
 ```
 
 Turbo skips packages without matching scripts (e.g. api-contracts).
+
+## End-to-end smoke (PILOT-E2E-01)
+
+To verify the full tenant publish + Mini App runtime + generation loop locally, see [PILOT_E2E_SMOKE.md](PILOT_E2E_SMOKE.md).
+
+Quick backend-only check (backend must be running):
+
+```bash
+bash scripts/pilot-e2e-smoke.sh http://localhost:8000
+```

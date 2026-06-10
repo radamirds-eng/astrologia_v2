@@ -34,12 +34,17 @@ NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
 - `GET /api/miniapp/readiness`
 - `GET /api/public/tenants/{tenantSlug}/runtime`
 
-## Future Backend Namespaces
+## Platform Backend Routes (implemented)
 
-These are documented for direction only. They are not implemented in BE-04:
+Tenant and generation namespaces are live on the platform backend:
 
-- `/api/miniapp/*`
-- `/api/creator/*`
+- `GET/PUT /api/creator/tenant/draft`, `POST /api/creator/tenant/publish` — Creator Panel tenant settings
+- `GET /api/public/tenants/{tenantSlug}/runtime` — Mini App published runtime
+- `POST /api/generate`, `GET /api/generations`, `GET /api/generations/{generation_id}` — report generation
+- `GET /api/miniapp/readiness` — pre-generation capability check
+
+Future namespaces (not yet implemented):
+
 - `/api/admin/*`
 - `/api/webhooks/*`
 

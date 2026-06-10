@@ -43,6 +43,8 @@ pnpm dev:backend          # http://localhost:8000
 
 See [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md) for details.
 
+For the first full integration smoke (tenant publish → Mini App runtime → generation), see [docs/PILOT_E2E_SMOKE.md](docs/PILOT_E2E_SMOKE.md).
+
 ## Backend Generation Foundation
 
 The backend now includes:
@@ -93,6 +95,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)
+- [Pilot E2E Smoke](docs/PILOT_E2E_SMOKE.md)
 - [Creator Panel Frontend IA](docs/CREATOR_PANEL_FRONTEND_IA.md)
 - [App Builder UX Guide](docs/APP_BUILDER_UX_GUIDE.md)
 - [Creator Panel Frontend Roadmap](docs/PANEL_FRONTEND_ROADMAP.md)
