@@ -12,14 +12,9 @@ Backend integration is intentionally postponed until the main frontend flows are
 | PANEL-FE-02 | App builder UX: section nav, Russian labels, dirty state, sticky actions, setup validation, preview section |
 | PANEL-FE-03 | Product and text editor polish: validation hints, field helpers, collapsible groups, group reset |
 | PANEL-FE-04 | Overview dashboard: readiness score, setup progress deep links, next-step actions, summaries, preview shortcuts, demo funnel |
+| PANEL-FE-05 | Analytics dashboard mock: period tabs, KPI grid, 6-step funnel, product/traffic tables, event stream, export placeholder |
 
 ## Upcoming packages
-
-### PANEL-FE-05 — Analytics Dashboard Mock Upgrade
-
-- Date range UI wired to mock filters
-- Export placeholder
-- Deeper funnel breakdowns
 
 ### PANEL-FE-06 — Finance Dashboard Mock Upgrade
 

@@ -1,3 +1,5 @@
+import { getAnalyticsFunnelBaseline7d } from "./mockAnalyticsData";
+
 export type OverviewMetric = {
   label: string;
   value: string;
@@ -69,13 +71,7 @@ export const analyticsHeadlineMetrics: OverviewMetric[] = [
   { label: "Активных продуктов", value: "3" }
 ];
 
-export const analyticsFunnelSteps: FunnelStep[] = [
-  { step: "visit", label: "Визит Mini App", count: 1248, previousStepConversionRate: 100, totalConversionRate: 100 },
-  { step: "product_view", label: "Просмотр продукта", count: 386, previousStepConversionRate: 30.9, totalConversionRate: 30.9 },
-  { step: "form_start", label: "Начало формы", count: 92, previousStepConversionRate: 23.8, totalConversionRate: 7.4 },
-  { step: "form_submit", label: "Отправка формы", count: 64, previousStepConversionRate: 69.6, totalConversionRate: 5.1 },
-  { step: "payment", label: "Оплата", count: 31, previousStepConversionRate: 48.4, totalConversionRate: 2.5 }
-];
+export const analyticsFunnelSteps: FunnelStep[] = getAnalyticsFunnelBaseline7d();
 
 export const analyticsProductPerformance: ProductPerformanceRow[] = [
   { product: "Основной продукт", views: 214, starts: 58, conversions: 19, revenue: "51 870 ₽" },

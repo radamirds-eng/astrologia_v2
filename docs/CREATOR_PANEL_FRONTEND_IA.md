@@ -1,6 +1,6 @@
 # Creator Panel Frontend Information Architecture
 
-This document describes the Creator Panel navigation structure after **PANEL-FE-04**.
+This document describes the Creator Panel navigation structure after **PANEL-FE-05**.
 
 ## Route map
 
@@ -9,7 +9,7 @@ This document describes the Creator Panel navigation structure after **PANEL-FE-
 | `/` | Обзор | Real (local) + demo metrics | Pilot control center: readiness score, setup progress with deep links, next-step actions, design/products/texts summaries, preview shortcuts, demo funnel |
 | `/settings` | Конструктор | Real (local) | Mini App builder: brand, design, texts, products, support, payments, advanced JSON |
 | `/preview` | Превью | Real (local preview) | Preview Center: design demo cards, screen links, copyable `tenantPreview` URLs |
-| `/analytics` | Аналитика | Mock placeholder | Demo funnel, product performance, traffic sources |
+| `/analytics` | Аналитика | Mock placeholder | Demo KPIs, 6-step funnel, product performance, traffic, event stream, insights, export placeholder |
 | `/finance` | Финансы | Mock placeholder | Demo revenue, balance, transactions, payout status |
 | `/orders` | Заказы | Mock placeholder | Demo orders table with payment and generation status |
 | `/platform-settings` | Настройки | Mock placeholder | Account, language, notifications, integrations placeholders |
@@ -51,7 +51,7 @@ Pages marked as mock show explicit labels:
 - **Backend не подключён**
 - **Данные демонстрационные**
 
-Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts`.
+Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts` and `mockAnalyticsData.ts`.
 
 ## Backend not connected
 
@@ -110,3 +110,31 @@ After **PANEL-FE-04**, the Overview page is a pilot-ready control center with ni
 | `backend` | no route (docs-only future work) |
 
 Overview updates on page load/navigation after `/settings` save (no live sync).
+
+## Analytics dashboard (`/analytics`)
+
+After **PANEL-FE-05**, the Analytics page is a polished mock dashboard with ten sections:
+
+| Block | Purpose |
+|-------|---------|
+| Период | Russian tabs: Сегодня / 7 дней / 30 дней / 90 дней via `?period=` |
+| KPI cards | 9 demo metrics (visits, funnel steps, revenue, conversion, avg check) |
+| Воронка конверсии | 6 steps with bar visualization and conversion rates |
+| Эффективность продуктов | 5 canonical products with views, form starts, generations, payments, revenue |
+| Источники трафика | Telegram, Instagram, TikTok, direct, referral |
+| Последние действия | Mock event stream with safe demo user names |
+| Выводы | Demo insight bullets |
+| Экспорт CSV | Placeholder button (no real export) |
+| Backend requirements | Future Mini App events list |
+
+### Date range behavior
+
+- Uses existing `parseDateRange(searchParams?.period)` and shell `DateRangeSelector`
+- Page-level Russian tabs update `?period=` without backend calls
+- Mock values scale by period via `getAnalyticsMockSnapshot(period)` in `mockAnalyticsData.ts`
+
+### Future backend events (UI note only)
+
+`app_open`, `product_view`, `form_start`, `form_submit`, `report_generated`, `payment_started`, `payment_completed`
+
+No event tracking or API integration in this package.
