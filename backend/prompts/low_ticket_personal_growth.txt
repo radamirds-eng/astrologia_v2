@@ -1,0 +1,15 @@
+Product type: {{product_type}}
+Language: {{language}}
+Name: {{name}}
+Gender: {{gender}}
+Birth date: {{birth_date}}
+Birth time: {{birth_time}}
+Birth city: {{birth_city}}
+Planet positions: {{planet_positions}}
+Houses: {{houses}}
+Aspects: {{aspects}}
+Additional points: {{additional_points}}
+Personal request: {{personal_request}}
+Questionnaire answers: {{questionnaire_answers}}
+Example text:
+{{example_text}}

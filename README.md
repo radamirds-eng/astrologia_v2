@@ -4,8 +4,8 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 
 - **Mini App** (`apps/miniapp`) — mobile-first end-user reading experience (Telegram Mini App foundation)
 - **Creator Panel** (`apps/creator-panel`) — creator dashboard with demo data adapters
-- **Backend** (`backend/`) — shared Python FastAPI platform API (scaffold only)
-- **API Contracts** (`packages/api-contracts`) — shared TypeScript DTO placeholders
+- **Backend** (`backend/`) — shared Python FastAPI platform API with BE-01 generation foundation
+- **API Contracts** (`packages/api-contracts`) — shared TypeScript DTOs for frontend/backend alignment
 
 ## Monorepo Structure
 
@@ -27,8 +27,8 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
 | Creator Panel | Runnable Next.js dashboard with demo data adapters |
-| Backend | Health endpoints only — no DB, auth, or business logic |
-| API Contracts | TypeScript placeholders — not wired into apps yet |
+| Backend | Health endpoints plus BE-01 generation foundation with mock astro/AI path |
+| API Contracts | Shared DTOs including product generation contracts |
 
 ## Local Development
 
@@ -43,6 +43,22 @@ pnpm dev:backend          # http://localhost:8000
 
 See [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md) for details.
 
+## Backend Generation Foundation
+
+The backend now includes:
+
+- `POST /api/astro/calculate`
+- `POST /api/generate`
+- `GET /api/generations/{id}`
+
+BE-01 intentionally uses:
+
+- a dev/mock astro engine
+- a mock AI provider by default
+- JSON generation storage
+
+Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
+
 ## Checks
 
 ```bash
@@ -55,7 +71,7 @@ cd backend && pip install -e ".[dev]" && python -m pytest
 
 ## Intentionally Not Implemented
 
-- Real backend business logic, auth, payments, Telegram webhook validation
+- Real astrology engine, production AI behavior, auth, payments, Telegram webhook validation
 - Database migrations and persistence
 - Production deployment claims
 
@@ -64,6 +80,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)
 - [Migration Report](docs/MIGRATION_REPORT.md)

@@ -1,4 +1,10 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
 
 
 class Settings(BaseSettings):
@@ -7,6 +13,31 @@ class Settings(BaseSettings):
     app_env: str = "local"
     backend_port: int = 8000
     database_url: str = "postgresql://astro:astro@localhost:5432/astro_platform"
+    ai_provider: str = "mock"
+    openai_api_key: str = ""
+    openai_model: str = "gpt-4.1-mini"
+    prompts_dir: str = "backend/prompts"
+    examples_dir: str = "backend/examples"
+    generations_storage: str = "backend/data/generations.json"
+    astro_engine_mode: str = "dev"
+
+    def resolve_path(self, raw_path: str) -> Path:
+        path = Path(raw_path)
+        if path.is_absolute():
+            return path
+        return REPO_ROOT / path
+
+    @property
+    def prompts_path(self) -> Path:
+        return self.resolve_path(self.prompts_dir)
+
+    @property
+    def examples_path(self) -> Path:
+        return self.resolve_path(self.examples_dir)
+
+    @property
+    def generations_storage_path(self) -> Path:
+        return self.resolve_path(self.generations_storage)
 
 
 settings = Settings()
