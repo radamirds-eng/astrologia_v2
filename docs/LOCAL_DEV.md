@@ -43,7 +43,9 @@ pnpm dev:miniapp
 pnpm dev:creator-panel
 ```
 
-**Not available yet.** The creator panel is docs/spec only. Port `3001` is reserved for when the Next.js app is scaffolded.
+- URL: http://localhost:3001
+- Package: `@astro/creator-panel`
+- Uses demo data adapters by default (`NEXT_PUBLIC_DATA_SOURCE=demo`); no real backend connection yet
 
 ### Backend
 
@@ -77,20 +79,22 @@ Frontend apps are not containerized in this foundation phase.
 
 ```bash
 pnpm --filter @astro/api-contracts typecheck
+pnpm --filter @astro/api-contracts build
 pnpm --filter @astro/miniapp lint
 pnpm --filter @astro/miniapp typecheck
 pnpm --filter @astro/miniapp build
+pnpm --filter @astro/creator-panel lint
+pnpm --filter @astro/creator-panel typecheck
+pnpm --filter @astro/creator-panel build
 cd backend && pip install -e ".[dev]" && python -m pytest
 ```
-
-Creator panel lint/typecheck/build are skipped until a frontend exists.
 
 ## Port Summary
 
 | Service | Port | Status |
 |---------|------|--------|
 | Mini App | 3000 | Active |
-| Creator Panel | 3001 | Planned |
+| Creator Panel | 3001 | Active |
 | Backend | 8000 | Active (scaffold) |
 | Postgres | 5432 | Docker only |
 
@@ -102,4 +106,4 @@ Run all available dev tasks:
 pnpm dev
 ```
 
-Turbo skips packages without matching scripts (e.g. creator-panel, api-contracts).
+Turbo skips packages without matching scripts (e.g. api-contracts).

@@ -1,14 +1,14 @@
 # Next Steps
 
-Recommended development packages after monorepo foundation migration.
+Recommended development packages after monorepo foundation migration and creator panel restore.
 
 ## 1. Mini App Presentation Cleanup
 
 Polish visual design, themes, cards, buttons, and animations in `apps/miniapp`. Keep structure and flows intact.
 
-## 2. Creator Panel Frontend Scaffold
+## 2. Creator Panel Presentation Mode (RU)
 
-Create Next.js app in `apps/creator-panel` on port 3001 with demo data adapters. Implement route shell from `PANEL_SPEC.md` without real backend.
+Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
 ## 3. Backend API Contract Finalization
 
@@ -36,4 +36,4 @@ Funnel event ingestion, storage, and creator dashboard queries.
 
 ## Priority Recommendation
 
-Start with **#2 Creator Panel Frontend Scaffold** and **#3 API Contract Finalization** in parallel — they unblock full CI coverage and backend development without changing miniapp product behavior.
+Start with **#1 Mini App Presentation Cleanup** and **#3 API Contract Finalization** in parallel — they improve product quality and unblock backend development without changing core flows.

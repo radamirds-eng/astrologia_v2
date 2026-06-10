@@ -10,7 +10,7 @@
 - Install Command: `pnpm install --frozen-lockfile`
 - Build Command: `pnpm build`
 - Output Directory: empty/default
-- Environment variables: none required for docs-only phase
+- Environment variables: see `apps/creator-panel/.env.example` (demo mode works without secrets)
 
 ## Troubleshooting
 

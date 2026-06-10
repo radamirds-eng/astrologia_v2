@@ -1,6 +1,6 @@
 # Finance And Payments Model
 
-The Creator Panel shows finance data only. The future C# backend owns payment truth, balance truth, provider integration, refunds, payout state, and private secrets.
+The Creator Panel shows finance data only. The platform backend in `backend/` owns payment truth, balance truth, provider integration, refunds, payout state, and private secrets.
 
 Until the backend exists, the frontend can display demo data, placeholders, and disabled states. The frontend must not calculate real balances as the source of truth.
 

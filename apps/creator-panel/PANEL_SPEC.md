@@ -45,11 +45,11 @@ Use English route names and code identifiers. User-facing UI copy can be Russian
 
 ## Data Ownership
 
-The frontend may use local demo adapters until backend integration is scoped. The future C# backend is the source of truth for real data, auth, payments, Telegram validation, analytics, and persistence.
+The frontend may use local demo adapters until backend integration is scoped. The platform backend in `backend/` (Python FastAPI) is the source of truth for real data, auth, payments, Telegram validation, analytics, and persistence.
 
 ## Frontend Contract Models
 
-These models describe contract-level frontend shapes. They are provisional and may change when the C# backend contract is finalized.
+These models describe contract-level frontend shapes. They are provisional and may change when the platform backend contract is finalized.
 
 ### CreatorProfile
 

@@ -79,5 +79,5 @@ These are placeholders until OpenAPI schemas are finalized alongside backend imp
 
 - No real API endpoints exist beyond health checks
 - Mini app uses localStorage demo adapters
-- Creator panel has no frontend and no API client
-- App-level docs may still reference older backend notes; platform direction is Python FastAPI in `backend/`
+- Creator panel uses demo adapters; API client mode is prepared but not connected to real endpoints
+- Platform backend direction is Python FastAPI in `backend/`

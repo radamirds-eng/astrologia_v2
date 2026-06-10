@@ -135,3 +135,68 @@ git remote add origin https://github.com/RadamirSS/astro-platform.git
 ## Recommended Next Task
 
 Scaffold Creator Panel Next.js app in `apps/creator-panel` on port 3001 with demo data adapters (see `docs/NEXT_STEPS.md` item 2).
+
+---
+
+## Repair: Creator Panel Restore (2026-06-10)
+
+### What Was Wrong
+
+The initial monorepo migration copied only the docs-only scaffold from the local `astro-creator-panel` folder. The actual working Next.js creator panel existed in `RadamirSS/astro-creator-panel` branch `dev` and was not included.
+
+### Repair Actions
+
+1. Backed up docs-only `apps/creator-panel` to `.migration-backup/creator-panel-docs-only/`
+2. Replaced `apps/creator-panel` with source from `https://github.com/RadamirSS/astro-creator-panel` branch `dev`
+3. Set package name to `@astro/creator-panel`
+4. Set `dev` script to `next dev -p 3001`
+5. Removed CI skip logic for creator-panel
+6. Updated root docs to reflect runnable creator panel and Python FastAPI backend direction
+7. Updated creator-panel docs to remove stale C# backend references
+
+### Source Used
+
+- Repository: `RadamirSS/astro-creator-panel`
+- Branch: `dev`
+- Method: `git clone --branch dev --depth 1`
+
+### Post-Repair Structure (`apps/creator-panel`)
+
+```
+apps/creator-panel/
+├── package.json          # @astro/creator-panel, dev/build/lint/typecheck
+├── src/
+│   ├── app/              # Next.js App Router routes
+│   ├── components/
+│   ├── config/
+│   ├── features/         # demo + API adapters
+│   └── lib/
+├── docs/
+├── PANEL_SPEC.md
+└── README.md
+```
+
+### Post-Repair Checks
+
+| Check | Result |
+|-------|--------|
+| Root `pnpm install` | PASS |
+| `@astro/api-contracts` typecheck | PASS |
+| `@astro/api-contracts` build | PASS |
+| `@astro/miniapp` lint | PASS |
+| `@astro/miniapp` typecheck | PASS (after `@types/react` pnpm override) |
+| `@astro/miniapp` build | PASS |
+| `@astro/creator-panel` lint | PASS |
+| `@astro/creator-panel` typecheck | PASS |
+| `@astro/creator-panel` build | PASS |
+| Backend pytest (2 tests) | PASS |
+| No nested `.git` in `apps/creator-panel` | PASS |
+
+### Post-Repair Known Issues
+
+1. **Miniapp `@types/react` hoisting** — fixed with root `pnpm.overrides` for `@types/react` and `@types/react-dom`.
+2. **Miniapp app-level docs** — may still reference C# backend in historical notes; platform direction is Python FastAPI in `backend/`.
+
+### Updated Next Task
+
+Mini App presentation cleanup and backend API contract finalization (see `docs/NEXT_STEPS.md`).

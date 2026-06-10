@@ -3,7 +3,7 @@
 Astro Platform is a monorepo for an astrology product ecosystem:
 
 - **Mini App** (`apps/miniapp`) — mobile-first end-user reading experience (Telegram Mini App foundation)
-- **Creator Panel** (`apps/creator-panel`) — creator dashboard (docs/spec foundation; frontend not scaffolded yet)
+- **Creator Panel** (`apps/creator-panel`) — creator dashboard with demo data adapters
 - **Backend** (`backend/`) — shared Python FastAPI platform API (scaffold only)
 - **API Contracts** (`packages/api-contracts`) — shared TypeScript DTO placeholders
 
@@ -13,7 +13,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 .
 ├── apps/
 │   ├── miniapp/           # @astro/miniapp — Next.js 14
-│   └── creator-panel/     # @astro/creator-panel — docs-only for now
+│   └── creator-panel/     # @astro/creator-panel — Next.js 14
 ├── backend/               # FastAPI platform backend scaffold
 ├── packages/
 │   └── api-contracts/     # @astro/api-contracts
@@ -26,7 +26,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 | Component | Status |
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
-| Creator Panel | Docs/spec only — no frontend yet |
+| Creator Panel | Runnable Next.js dashboard with demo data adapters |
 | Backend | Health endpoints only — no DB, auth, or business logic |
 | API Contracts | TypeScript placeholders — not wired into apps yet |
 
@@ -37,16 +37,18 @@ Prerequisites: Node 20, pnpm 9.1.2, Python 3.11+
 ```bash
 pnpm install
 pnpm dev:miniapp          # http://localhost:3000
+pnpm dev:creator-panel    # http://localhost:3001
 pnpm dev:backend          # http://localhost:8000
 ```
 
-Creator panel frontend is not available yet. See [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md).
+See [docs/LOCAL_DEV.md](docs/LOCAL_DEV.md) for details.
 
 ## Checks
 
 ```bash
 pnpm check                # lint + typecheck + build (turbo)
 pnpm --filter @astro/miniapp lint
+pnpm --filter @astro/creator-panel lint
 pnpm --filter @astro/api-contracts typecheck
 cd backend && pip install -e ".[dev]" && python -m pytest
 ```
@@ -55,7 +57,6 @@ cd backend && pip install -e ".[dev]" && python -m pytest
 
 - Real backend business logic, auth, payments, Telegram webhook validation
 - Database migrations and persistence
-- Creator panel UI
 - Production deployment claims
 
 See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development sequence.

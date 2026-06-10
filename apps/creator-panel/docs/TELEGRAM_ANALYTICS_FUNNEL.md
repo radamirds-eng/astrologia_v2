@@ -1,6 +1,6 @@
 # Telegram Analytics Funnel
 
-This document lists analytics events expected from the audience app and future backend. The Creator Panel consumes aggregated metrics and event-derived summaries; the C# backend owns event validation and persistence.
+This document lists analytics events expected from the audience app and platform backend. The Creator Panel consumes aggregated metrics and event-derived summaries; the platform backend in `backend/` owns event validation and persistence.
 
 ## Expected Events
 

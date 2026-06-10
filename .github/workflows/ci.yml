@@ -48,27 +48,13 @@ jobs:
       - name: Build miniapp
         run: pnpm --filter @astro/miniapp build
 
-      - name: Detect creator-panel scripts
-        id: creator_panel
-        shell: bash
-        run: |
-          if node -e "const p=require('./apps/creator-panel/package.json'); process.exit(p.scripts?.lint ? 0 : 1)"; then
-            echo "has_scripts=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_scripts=false" >> "$GITHUB_OUTPUT"
-            echo "Creator panel has no lint script; skipping frontend checks."
-          fi
-
       - name: Lint creator-panel
-        if: steps.creator_panel.outputs.has_scripts == 'true'
         run: pnpm --filter @astro/creator-panel lint
 
       - name: Typecheck creator-panel
-        if: steps.creator_panel.outputs.has_scripts == 'true'
         run: pnpm --filter @astro/creator-panel typecheck
 
       - name: Build creator-panel
-        if: steps.creator_panel.outputs.has_scripts == 'true'
         run: pnpm --filter @astro/creator-panel build
 
   backend:
