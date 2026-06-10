@@ -2,14 +2,13 @@ import type { ReadingFocus, ReadingModeId } from "./types";
 import { getReadingMode } from "./readingModes";
 
 export const appConfig = {
-  name: "Луна Астро",
-  creator: "Личный астрологический разбор",
-  tagline: "Мягкий разбор по дате рождения",
+  name: "Ваш астролог",
+  creator: "Астрологический мини app",
+  tagline: "Структурный wireframe разборов",
   navItems: [
     { href: "/", label: "Главная" },
-    { href: "/reading", label: "Разбор" },
-    { href: "/readings", label: "Мои разборы" },
-    { href: "/style", label: "Стиль" },
+    { href: "/reports", label: "Разборы" },
+    { href: "/my-reports", label: "Мои отчёты" },
     { href: "/profile", label: "Профиль" }
   ]
 };
