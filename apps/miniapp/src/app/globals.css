@@ -3,13 +3,39 @@
 @tailwind utilities;
 
 :root {
-  --wf-bg: #f5f3f1;
-  --wf-surface: #ffffff;
-  --wf-border: #d8ccc8;
-  --wf-text: #111111;
-  --wf-muted: #5f5b58;
-  --wf-primary: #000000;
-  --wf-primary-contrast: #ffffff;
+  --miniapp-bg: #f5f3f1;
+  --miniapp-surface: #ffffff;
+  --miniapp-surface-soft: #efebea;
+  --miniapp-text: #111111;
+  --miniapp-muted: #5f5b58;
+  --miniapp-border: #d8ccc8;
+  --miniapp-primary: #000000;
+  --miniapp-primary-contrast: #ffffff;
+  --miniapp-primary-soft: #efebea;
+  --miniapp-topbar-bg: rgba(245, 243, 241, 0.96);
+  --miniapp-bottom-nav-bg: rgba(245, 243, 241, 0.98);
+  --miniapp-avatar-placeholder: #efebea;
+  --miniapp-media-placeholder: #efebea;
+  --miniapp-progress-track: #d9d4d1;
+  --miniapp-loading-dot: #000000;
+  --miniapp-shadow-card: none;
+  --miniapp-shadow-button: none;
+  --miniapp-radius-card: 16px;
+  --miniapp-radius-button: 8px;
+  --miniapp-radius-input: 8px;
+  --miniapp-radius-badge: 6px;
+  --miniapp-radius-media: 16px;
+  --miniapp-radius-avatar: 12px;
+  --miniapp-font-family: Arial, sans-serif;
+  --miniapp-heading-font-family: Arial, sans-serif;
+  --miniapp-muted-on-primary: rgba(255, 255, 255, 0.82);
+  --wf-bg: var(--miniapp-bg);
+  --wf-surface: var(--miniapp-surface);
+  --wf-border: var(--miniapp-border);
+  --wf-text: var(--miniapp-text);
+  --wf-muted: var(--miniapp-muted);
+  --wf-primary: var(--miniapp-primary);
+  --wf-primary-contrast: var(--miniapp-primary-contrast);
 }
 
 * {
@@ -22,7 +48,7 @@ body {
   min-width: 320px;
   background: var(--wf-bg);
   color: var(--wf-text);
-  font-family: Arial, sans-serif;
+  font-family: var(--miniapp-font-family);
 }
 
 body {
@@ -83,7 +109,7 @@ button {
   min-height: 56px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--wf-border);
-  background: rgba(245, 243, 241, 0.96);
+  background: var(--miniapp-topbar-bg);
   backdrop-filter: blur(8px);
 }
 
@@ -95,6 +121,7 @@ button {
 .wireframe-topbar-title {
   font-size: 20px;
   font-weight: 700;
+  font-family: var(--miniapp-heading-font-family);
 }
 
 .wireframe-avatar,
@@ -105,7 +132,7 @@ button {
   display: grid;
   place-items: center;
   border: 1px solid var(--wf-border);
-  background: #efebea;
+  background: var(--miniapp-avatar-placeholder);
 }
 
 .wireframe-avatar,
@@ -133,6 +160,7 @@ button {
   font-size: 28px;
   line-height: 1.15;
   font-weight: 700;
+  font-family: var(--miniapp-heading-font-family);
 }
 
 .wireframe-page-title.small {
@@ -153,6 +181,7 @@ button {
   margin: 0;
   font-size: 18px;
   font-weight: 700;
+  font-family: var(--miniapp-heading-font-family);
 }
 
 .wireframe-card {
@@ -161,8 +190,9 @@ button {
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
   background: var(--wf-surface);
+  box-shadow: var(--miniapp-shadow-card);
 }
 
 .wireframe-button,
@@ -172,10 +202,11 @@ button {
   justify-content: center;
   min-height: 52px;
   width: 100%;
-  border-radius: 8px;
+  border-radius: var(--miniapp-radius-button);
   border: 1px solid var(--wf-primary);
   font-weight: 700;
   transition: opacity 0.2s ease;
+  box-shadow: var(--miniapp-shadow-button);
 }
 
 .wireframe-button:hover,
@@ -211,8 +242,8 @@ button {
   justify-content: center;
   width: fit-content;
   padding: 4px 10px;
-  border-radius: 6px;
-  background: #efebea;
+  border-radius: var(--miniapp-radius-badge);
+  background: var(--miniapp-surface-soft);
   font-size: 12px;
   font-weight: 700;
 }
@@ -247,7 +278,7 @@ button {
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
   background: var(--wf-surface);
 }
 
@@ -263,7 +294,7 @@ button {
   gap: 16px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
   background: var(--wf-surface);
 }
 
@@ -284,7 +315,7 @@ button {
   gap: 14px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
   background: var(--wf-surface);
 }
 
@@ -295,7 +326,7 @@ button {
 
 .wireframe-product-card-dark .wireframe-product-description,
 .wireframe-product-card-dark .wireframe-meta-row {
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--miniapp-muted-on-primary);
 }
 
 .wireframe-product-title {
@@ -326,7 +357,8 @@ button {
 .wireframe-detail-placeholder {
   width: 132px;
   height: 132px;
-  border-radius: 20px;
+  border-radius: var(--miniapp-radius-media);
+  background: var(--miniapp-media-placeholder);
 }
 
 .wireframe-checklist,
@@ -356,7 +388,7 @@ button {
   gap: 12px;
   padding: 16px;
   border-top: 1px solid var(--wf-border);
-  background: rgba(245, 243, 241, 0.98);
+  background: var(--miniapp-bottom-nav-bg);
   backdrop-filter: blur(8px);
 }
 
@@ -373,7 +405,7 @@ button {
   height: 4px;
   overflow: hidden;
   border-radius: 999px;
-  background: #d9d4d1;
+  background: var(--miniapp-progress-track);
 }
 
 .wireframe-progress-bar span {
@@ -409,7 +441,7 @@ button {
   width: 100%;
   min-height: 52px;
   border: 1px solid var(--wf-border);
-  border-radius: 8px;
+  border-radius: var(--miniapp-radius-input);
   padding: 12px 14px;
   background: var(--wf-surface);
 }
@@ -435,7 +467,7 @@ button {
 .wireframe-choice {
   min-height: 44px;
   flex: 1;
-  border-radius: 8px;
+  border-radius: var(--miniapp-radius-input);
 }
 
 .wireframe-chip {
@@ -448,7 +480,7 @@ button {
 .wireframe-chip.active,
 .wireframe-amount.active {
   border-color: var(--wf-primary);
-  background: #ebe7e4;
+  background: var(--miniapp-surface-soft);
 }
 
 .wireframe-summary-grid,
@@ -479,7 +511,8 @@ button {
 .wireframe-loading-orb {
   width: 96px;
   height: 96px;
-  border-radius: 999px;
+  border-radius: var(--miniapp-radius-avatar);
+  background: var(--miniapp-media-placeholder);
 }
 
 .wireframe-loading-steps {
@@ -502,11 +535,11 @@ button {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: #d9d4d1;
+  background: var(--miniapp-progress-track);
 }
 
 .wireframe-loading-steps li.active .wireframe-loading-step-dot {
-  background: var(--wf-primary);
+  background: var(--miniapp-loading-dot);
 }
 
 .wireframe-result-head {
@@ -540,7 +573,7 @@ button {
 .wireframe-profile-avatar {
   width: 114px;
   height: 114px;
-  border-radius: 18px;
+  border-radius: var(--miniapp-radius-avatar);
 }
 
 .wireframe-balance-inline {
@@ -550,7 +583,7 @@ button {
 .wireframe-list-card {
   overflow: hidden;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
   background: var(--wf-surface);
 }
 
@@ -588,7 +621,7 @@ button {
 
 .wireframe-amount {
   min-height: 52px;
-  border-radius: 8px;
+  border-radius: var(--miniapp-radius-input);
   font-weight: 700;
 }
 
@@ -605,7 +638,7 @@ button {
   gap: 4px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: 16px;
+  border-radius: var(--miniapp-radius-card);
 }
 
 .wireframe-payment-item.active {
@@ -647,7 +680,7 @@ button {
   max-width: 430px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--wf-border);
-  background: rgba(245, 243, 241, 0.98);
+  background: var(--miniapp-bottom-nav-bg);
   backdrop-filter: blur(8px);
 }
 
@@ -666,5 +699,5 @@ button {
 .wireframe-nav-item.active {
   color: var(--wf-text);
   border-top: 3px solid var(--wf-primary);
-  background: #efebea;
+  background: var(--miniapp-surface-soft);
 }

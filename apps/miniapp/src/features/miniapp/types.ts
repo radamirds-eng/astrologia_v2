@@ -1,9 +1,6 @@
-export type ProductType =
-  | "free"
-  | "low_ticket_personal_growth"
-  | "low_ticket_money"
-  | "low_ticket_relationships"
-  | "main_product";
+import type { ProductType } from "@astro/api-contracts";
+
+export type { ProductType };
 
 export type ReportStatus = "Готово" | "В обработке" | "Ошибка";
 
@@ -78,4 +75,52 @@ export type MiniAppProfile = {
   phone: string;
   planLabel: string;
   language: string;
+};
+
+export type MiniAppSupportLinks = {
+  languageLabel: string;
+  languageValue: string;
+  supportLabel: string;
+  supportValue: string;
+  privacyLabel: string;
+  privacyUrl: string;
+  termsLabel: string;
+  termsUrl: string;
+};
+
+export type MiniAppCopy = {
+  home: {
+    recommendationTitle: string;
+    recommendationSubtitle: string;
+    popularProductsTitle: string;
+    recentReportLabel: string;
+  };
+  reports: {
+    catalogTitle: string;
+    catalogSubtitle: string;
+    catalogFootnoteTitle: string;
+    catalogFootnoteBody: string;
+  };
+  flow: {
+    birthHint: string;
+    questionnaireTitle: string;
+    questionnaireSubtitle: string;
+    generationSubtitle: string;
+  };
+  result: {
+    pdfActionsTitle: string;
+    upsellTitle: string;
+    upsellBody: string;
+    upsellCtaLabel: string;
+  };
+  profile: {
+    birthDataTitle: string;
+    balanceTitle: string;
+  };
+  balance: {
+    pageTitle: string;
+    topUpTitle: string;
+    paymentTitle: string;
+    historyTitle: string;
+  };
 };

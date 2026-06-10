@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { BrandHeader, PageBlock } from "@/components/miniapp/Wireframe";
 import { getDraft, getBalanceAmount } from "@/features/miniapp/state";
-import { profilePreset } from "@/features/miniapp/content";
+import { getMiniAppCopy, getProfilePreset, getSupportLinks } from "@/features/miniapp/runtime";
 
 export default function ProfilePage() {
   const draft = getDraft();
   const balance = getBalanceAmount();
+  const profilePreset = getProfilePreset();
+  const copy = getMiniAppCopy();
+  const support = getSupportLinks();
 
   return (
     <div className="wireframe-page">
@@ -24,7 +27,7 @@ export default function ProfilePage() {
           </div>
         </PageBlock>
 
-        <PageBlock title="Мои данные рождения">
+        <PageBlock title={copy.profile.birthDataTitle}>
           <dl className="wireframe-profile-grid">
             <div><dt>Дата:</dt><dd>{draft.birth_date}</dd></div>
             <div><dt>Время:</dt><dd>{draft.birth_time}</dd></div>
@@ -35,7 +38,7 @@ export default function ProfilePage() {
         <PageBlock>
           <div className="wireframe-row-between wireframe-gap-start">
             <div>
-              <p className="wireframe-card-subtitle">Текущий баланс</p>
+              <p className="wireframe-card-subtitle">{copy.profile.balanceTitle}</p>
               <strong className="wireframe-balance-inline">₽ {balance.toFixed(2)}</strong>
             </div>
             <div className="wireframe-inline-actions">
@@ -50,10 +53,10 @@ export default function ProfilePage() {
         </PageBlock>
 
         <div className="wireframe-list-card">
-          <Link href="#" className="wireframe-list-row"><span>Язык</span><strong>{profilePreset.language}</strong></Link>
-          <Link href="#" className="wireframe-list-row"><span>Поддержка</span><strong>›</strong></Link>
-          <Link href="#" className="wireframe-list-row"><span>Политика конфиденциальности</span><strong>›</strong></Link>
-          <Link href="#" className="wireframe-list-row"><span>Пользовательское соглашение</span><strong>›</strong></Link>
+          <Link href="#" className="wireframe-list-row"><span>{support.languageLabel}</span><strong>{support.languageValue}</strong></Link>
+          <Link href={`https://t.me/${support.supportValue.replace("@", "")}`} className="wireframe-list-row"><span>{support.supportLabel}</span><strong>{support.supportValue}</strong></Link>
+          <Link href={support.privacyUrl} className="wireframe-list-row"><span>{support.privacyLabel}</span><strong>›</strong></Link>
+          <Link href={support.termsUrl} className="wireframe-list-row"><span>{support.termsLabel}</span><strong>›</strong></Link>
         </div>
       </div>
     </div>

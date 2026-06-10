@@ -58,7 +58,6 @@ export const localReadingRepository: ReadingRepository = {
       source: input.source,
       status: "draft",
       birthData: input.birthData,
-      compatibilityData: input.compatibilityData,
       contactMethod: input.contactMethod ?? "none",
       telegram: input.telegram,
       createdAt: timestamp,

@@ -15,12 +15,7 @@ export type TenantId = string;
 export type CreatorId = string;
 export type EndUserId = string;
 
-export type ReadingModeId =
-  | "free-start"
-  | "personality-code"
-  | "money-code"
-  | "relationships-code"
-  | "compatibility-lite";
+export type { ProductType as ReadingModeId, ProductType } from "./generation";
 
 export type ReadingStatus =
   | "draft"

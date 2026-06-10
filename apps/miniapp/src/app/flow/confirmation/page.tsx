@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { FooterActionBar, PageBlock, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { brandName, getProductById } from "@/features/miniapp/content";
 import { getDraft } from "@/features/miniapp/state";
+import { getBrandName, getProductById } from "@/features/miniapp/runtime";
 
 export default function ConfirmationPage() {
   const draft = getDraft();
@@ -12,7 +12,7 @@ export default function ConfirmationPage() {
 
   return (
     <div className="wireframe-page">
-      <ScreenHeader title={brandName} backHref={draft.product_type === "main_product" ? "/flow/questionnaire" : "/flow/birth-step-2"} balanceLabel="₽ 0" />
+      <ScreenHeader title={getBrandName()} backHref={draft.product_type === "main_product" ? "/flow/questionnaire" : "/flow/birth-step-2"} balanceLabel="₽ 0" />
       <div className="wireframe-content">
         <div className="wireframe-progress">
           <div className="wireframe-row-between">

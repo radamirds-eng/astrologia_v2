@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import { AppShell } from "@/components/AppShell";
+import { DesignProvider } from "@/features/miniapp/designs/DesignProvider";
+import { getBrandName } from "@/features/miniapp/runtime";
 
 export const metadata: Metadata = {
-  title: "Ваш астролог",
+  title: getBrandName(),
   description: "Структурный wireframe мини-приложения астрологических разборов"
 };
 
@@ -18,9 +19,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru">
       <body>
-        <ThemeProvider>
+        <DesignProvider>
           <AppShell>{children}</AppShell>
-        </ThemeProvider>
+        </DesignProvider>
       </body>
     </html>
   );

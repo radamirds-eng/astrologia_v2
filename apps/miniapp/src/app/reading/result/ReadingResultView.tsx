@@ -6,7 +6,6 @@ import type { ReadingResult, ReadingSource } from "@/config/types";
 import { trackFunnelEvent } from "@/features/funnel/funnelEvents";
 import { localProfileRepository } from "@/features/profile/localProfileRepository";
 import { localReadingRepository } from "@/features/reading/localReadingRepository";
-import { useTheme } from "@/features/theme/ThemeProvider";
 import { getTelegramLaunchContext } from "@/lib/telegram";
 import { Card, PageHeader, PrimaryLink, SecondaryLink, SectionTitle, ThemedHeroPanel } from "@/components/ui";
 
@@ -41,7 +40,6 @@ export function ReadingResultView({
   onSaved: (result: ReadingResult) => void;
   onMissing?: () => void;
 }) {
-  const { theme } = useTheme();
   const [saved, setSaved] = useState(Boolean(result?.saved));
 
   if (!result) {
@@ -84,7 +82,7 @@ export function ReadingResultView({
       <ThemedHeroPanel>
         <PageHeader eyebrow={mode.shortTitleRu} title={result.titleRu}>
           <p>{result.subtitleRu}</p>
-          <p className="text-sm font-semibold text-[var(--app-accent)]">{statusLabel(result)} · {theme.resultTone}</p>
+          <p className="text-sm font-semibold text-[var(--app-accent)]">{statusLabel(result)} · Готов к чтению</p>
         </PageHeader>
       </ThemedHeroPanel>
 

@@ -1,18 +1,17 @@
 import type { ReadingMode, ReadingModeId } from "./types";
 
-export const defaultReadingModeId: ReadingModeId = "free-start";
+export const defaultReadingModeId: ReadingModeId = "free";
 
 export const readingModes: ReadingMode[] = [
   {
-    id: "free-start",
+    id: "free",
     titleRu: "Бесплатный разбор",
     shortTitleRu: "Бесплатный разбор",
     descriptionRu: "Базовый анализ вашей натальной карты для знакомства с сервисом.",
     emotionalPromiseRu: "Вы получите короткий понятный разбор без лишней сложности.",
     focus: "general",
-    requiredBirthFields: ["name", "birthDate"],
-    optionalBirthFields: ["birthTime", "birthPlace"],
-    requiresSecondPerson: false,
+    requiredBirthFields: ["name", "birthDate", "birthTime", "birthPlace"],
+    optionalBirthFields: [],
     resultDepth: "free",
     accessLevel: "free",
     futureBackendKey: "free",
@@ -21,15 +20,14 @@ export const readingModes: ReadingMode[] = [
     resultTitleTemplateRu: "Бесплатный разбор для {name}"
   },
   {
-    id: "personality-code",
+    id: "low_ticket_personal_growth",
     titleRu: "Личность и потенциал",
     shortTitleRu: "Личность и потенциал",
-    descriptionRu: "Глубокий анализ потенциала, кармических задач и предназначения.",
+    descriptionRu: "Анализ личности, сильных сторон, потенциала и направлений роста.",
     emotionalPromiseRu: "Поможет лучше понять сильные стороны и внутренние опоры.",
     focus: "personality",
-    requiredBirthFields: ["name", "birthDate"],
-    optionalBirthFields: ["birthTime", "birthPlace"],
-    requiresSecondPerson: false,
+    requiredBirthFields: ["name", "birthDate", "birthTime", "birthPlace"],
+    optionalBirthFields: [],
     resultDepth: "extended",
     accessLevel: "preview",
     futureBackendKey: "low_ticket_personal_growth",
@@ -38,15 +36,14 @@ export const readingModes: ReadingMode[] = [
     resultTitleTemplateRu: "Личность и потенциал: {name}"
   },
   {
-    id: "money-code",
+    id: "low_ticket_money",
     titleRu: "Деньги и карьера",
     shortTitleRu: "Деньги и карьера",
     descriptionRu: "Анализ финансового потенциала и карьерных возможностей.",
     emotionalPromiseRu: "Подсветит, где деньги легче приходят через ясную специализацию.",
     focus: "money",
-    requiredBirthFields: ["name", "birthDate"],
-    optionalBirthFields: ["birthTime", "birthPlace"],
-    requiresSecondPerson: false,
+    requiredBirthFields: ["name", "birthDate", "birthTime", "birthPlace"],
+    optionalBirthFields: [],
     resultDepth: "extended",
     accessLevel: "preview",
     futureBackendKey: "low_ticket_money",
@@ -55,15 +52,14 @@ export const readingModes: ReadingMode[] = [
     resultTitleTemplateRu: "Деньги и карьера: {name}"
   },
   {
-    id: "relationships-code",
+    id: "low_ticket_relationships",
     titleRu: "Отношения",
     shortTitleRu: "Отношения",
     descriptionRu: "Личные сценарии в отношениях, эмоциональные паттерны, ожидания от партнёра и рекомендации.",
     emotionalPromiseRu: "Поможет увидеть личные сценарии в близости и честном контакте.",
     focus: "relationships",
-    requiredBirthFields: ["name", "birthDate"],
-    optionalBirthFields: ["birthTime", "birthPlace"],
-    requiresSecondPerson: false,
+    requiredBirthFields: ["name", "birthDate", "birthTime", "birthPlace"],
+    optionalBirthFields: [],
     resultDepth: "extended",
     accessLevel: "preview",
     futureBackendKey: "low_ticket_relationships",
@@ -72,15 +68,14 @@ export const readingModes: ReadingMode[] = [
     resultTitleTemplateRu: "Отношения: {name}"
   },
   {
-    id: "compatibility-lite",
+    id: "main_product",
     titleRu: "Полный персональный разбор",
     shortTitleRu: "Полный персональный разбор",
     descriptionRu: "Натальная карта, личность, деньги, отношения, рекомендации.",
     emotionalPromiseRu: "Собирает полную картину по ключевым сферам жизни в одном документе.",
     focus: "general",
-    requiredBirthFields: ["name", "birthDate"],
-    optionalBirthFields: ["birthTime", "birthPlace"],
-    requiresSecondPerson: false,
+    requiredBirthFields: ["name", "birthDate", "birthTime", "birthPlace"],
+    optionalBirthFields: [],
     resultDepth: "extended",
     accessLevel: "full",
     futureBackendKey: "main_product",

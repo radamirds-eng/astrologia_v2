@@ -38,7 +38,7 @@ const creatorRoles: CreatorRole[] = ["owner", "manager", "analyst", "support"];
 const creatorPermissions: CreatorPermission[] = ALL_CREATOR_PERMISSIONS;
 const sessionStatuses: CreatorSessionStatus[] = ["demo", "authenticated", "unauthenticated", "expired", "backend_not_connected"];
 const authProviders: AuthProvider[] = ["demo", "backend"];
-const readingModeIds: ReadingModeId[] = ["free-start", "personality-code", "money-code", "relationships-code", "compatibility-lite"];
+const readingModeIds: ReadingModeId[] = ["free", "low_ticket_personal_growth", "low_ticket_money", "low_ticket_relationships", "main_product"];
 const dateRangeKeys: DateRangeKey[] = ["today", "7d", "30d", "90d"];
 const audienceSources: AudienceSource[] = ["web", "telegram", "unknown"];
 const contactMethods: ContactMethod[] = ["telegram", "email", "phone", "none"];
@@ -59,9 +59,9 @@ export function mapCreatorProfileDto(dto: CreatorProfileDto): CreatorProfile {
     appName: dto.appName,
     telegramBotUsername: dto.telegramBotUsername,
     miniAppUrl: dto.miniAppUrl,
-    activeThemeId: stringOr(dto.activeThemeId, "default"),
-    enabledReadingModeIds: Array.isArray(dto.enabledReadingModeIds)
-      ? dto.enabledReadingModeIds.filter((id): id is ReadingModeId => readingModeIds.includes(id))
+    activeDesignId: stringOr(dto.activeDesignId, "wireframe"),
+    enabledProductTypes: Array.isArray(dto.enabledProductTypes)
+      ? dto.enabledProductTypes.filter((id): id is ReadingModeId => readingModeIds.includes(id))
       : [],
     supportContact: dto.supportContact,
     createdAt: stringOr(dto.createdAt, new Date(0).toISOString()),
@@ -106,7 +106,7 @@ export function mapAudienceUserDto(dto: AudienceUserDto) {
     contactMethod: enumOr(dto.contactMethod, contactMethods, "none"),
     firstSeenAt: stringOr(dto.firstSeenAt, new Date(0).toISOString()),
     lastSeenAt: stringOr(dto.lastSeenAt, new Date(0).toISOString()),
-    lastReadingModeId: enumOr(dto.lastReadingModeId, readingModeIds, "free-start"),
+    lastReadingModeId: enumOr(dto.lastReadingModeId, readingModeIds, "free"),
     readingsCount: numberOrZero(dto.readingsCount),
     savedReadingsCount: numberOrZero(dto.savedReadingsCount),
     paymentCount: numberOrZero(dto.paymentCount),
@@ -116,7 +116,7 @@ export function mapAudienceUserDto(dto: AudienceUserDto) {
 
 export function mapReadingModeMetricDto(dto: ReadingModeMetricDto): ReadingModeMetric {
   return {
-    modeId: enumOr(dto.modeId, readingModeIds, "free-start"),
+    modeId: enumOr(dto.modeId, readingModeIds, "free"),
     titleRu: stringOr(dto.titleRu, dto.modeId),
     starts: numberOrZero(dto.starts),
     submissions: numberOrZero(dto.submissions),
@@ -132,7 +132,7 @@ export function mapPaymentRecordDto(dto: PaymentRecordDto): PaymentRecord {
   return {
     id: dto.id,
     userId: stringOr(dto.userId, "unknown-user"),
-    readingModeId: enumOr(dto.readingModeId, readingModeIds, "free-start"),
+    readingModeId: enumOr(dto.readingModeId, readingModeIds, "free"),
     amount: numberOrZero(dto.amount),
     currency: stringOr(dto.currency, "RUB"),
     status: enumOr(dto.status, paymentStatuses, "pending"),

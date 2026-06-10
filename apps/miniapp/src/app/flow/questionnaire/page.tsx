@@ -3,20 +3,21 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FooterActionBar, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { brandName } from "@/features/miniapp/content";
 import { getDraft, updateDraft } from "@/features/miniapp/state";
+import { getBrandName, getMiniAppCopy } from "@/features/miniapp/runtime";
 
 export default function QuestionnairePage() {
   const router = useRouter();
   const [form, setForm] = useState(() => getDraft());
+  const copy = getMiniAppCopy();
 
   return (
     <div className="wireframe-page">
-      <ScreenHeader title={brandName} backHref="/flow/birth-step-2" balanceLabel="₽ 0" />
+      <ScreenHeader title={getBrandName()} backHref="/flow/birth-step-2" balanceLabel="₽ 0" />
       <div className="wireframe-content">
         <section className="wireframe-form-section">
-          <h1 className="wireframe-page-title">Дополнительная информация</h1>
-          <p className="wireframe-page-subtitle">Короткий опросник для более глубокого анализа вашей карты.</p>
+          <h1 className="wireframe-page-title">{copy.flow.questionnaireTitle}</h1>
+          <p className="wireframe-page-subtitle">{copy.flow.questionnaireSubtitle}</p>
 
           <label className="wireframe-field">
             <span>Ваш личный запрос или вопрос к астрологу</span>

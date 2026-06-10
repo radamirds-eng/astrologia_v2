@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { BrandHeader, PageBlock, ProductBadge } from "@/components/miniapp/Wireframe";
-import { getProductById } from "@/features/miniapp/content";
 import { getReports } from "@/features/miniapp/state";
+import { getMiniAppCopy, getProductById } from "@/features/miniapp/runtime";
 
 export default function ReportResultPage({ params }: { params: { reportId: string } }) {
   const report = getReports().find((item) => item.id === params.reportId) ?? getReports()[0];
   const product = getProductById(report.productType);
+  const copy = getMiniAppCopy();
 
   return (
     <div className="wireframe-page">
@@ -38,7 +39,7 @@ export default function ReportResultPage({ params }: { params: { reportId: strin
             <PageBlock key={section.title} title={section.title} subtitle={section.body} />
           ))}
 
-        <PageBlock title="PDF и действия">
+        <PageBlock title={copy.result.pdfActionsTitle}>
           <div className="wireframe-inline-actions">
             <Link href="#" className="wireframe-button wireframe-button-primary">Скачать PDF</Link>
             <Link href="#" className="wireframe-square-button">↗</Link>
@@ -46,9 +47,9 @@ export default function ReportResultPage({ params }: { params: { reportId: strin
         </PageBlock>
 
         {product.id !== "main_product" ? (
-          <PageBlock title="Рекомендуем дальше" subtitle="Если хотите получить полную картину по всем сферам жизни, откройте полный персональный разбор." >
+          <PageBlock title={copy.result.upsellTitle} subtitle={copy.result.upsellBody} >
             <Link href="/reports/main_product" className="wireframe-button wireframe-button-secondary">
-              Перейти к полному разбору
+              {copy.result.upsellCtaLabel}
             </Link>
           </PageBlock>
         ) : null}

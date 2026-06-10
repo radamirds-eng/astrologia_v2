@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { brandName } from "@/features/miniapp/content";
+import { getBrandName } from "@/features/miniapp/runtime";
 import type { ProductType } from "@/features/miniapp/types";
 
 export function cx(...parts: Array<string | false | null | undefined>) {
@@ -39,7 +39,7 @@ export function ScreenHeader({
   );
 }
 
-export function BrandHeader({ title = brandName, balanceLabel = "₽ 0" }: { title?: string; balanceLabel?: string }) {
+export function BrandHeader({ title = getBrandName(), balanceLabel = "₽ 0" }: { title?: string; balanceLabel?: string }) {
   return <ScreenHeader title={title} balanceLabel={balanceLabel} />;
 }
 
