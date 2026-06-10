@@ -64,6 +64,7 @@ The real astro engine depends on `pyswisseph`, a bundled local city dictionary, 
 
 Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
 Mini App API-mode integration guidance lives in [docs/MINIAPP_BACKEND_INTEGRATION.md](docs/MINIAPP_BACKEND_INTEGRATION.md).
+Backend requirements derived from the finished frontend are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md).
 
 ## Checks
 
@@ -86,6 +87,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
+- [Backend Requirements From Frontend](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md)
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)

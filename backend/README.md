@@ -81,6 +81,9 @@ python -m pytest
 - `/api/creator/*` — creator panel
 - `/api/admin/*` — internal admin tools
 - `/api/webhooks/*` — Telegram and payment webhooks
+- `/api/public/*` — public tenant runtime config (no auth)
+
+Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). No creator, analytics, finance, or orders endpoints are implemented yet.
 
 ## Current Limitations
 
