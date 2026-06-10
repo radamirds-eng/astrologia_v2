@@ -3,6 +3,14 @@ import { getGenerationResultText, isCompletedGeneration } from "@astro/api-contr
 import { getProductById } from "@/features/miniapp/runtime";
 import type { MiniAppReport, ReportFormDraft } from "@/features/miniapp/types";
 
+export const EMPTY_GENERATED_TEXT_FALLBACK =
+  "Текст разбора пока недоступен. Попробуйте позже.";
+
+function resolveGeneratedText(response: GenerateResponse): string {
+  const text = getGenerationResultText(response).trim();
+  return text || EMPTY_GENERATED_TEXT_FALLBACK;
+}
+
 function extractKeyInsight(text: string): string {
   const paragraph = text.split(/\n\n+/)[0]?.trim();
   if (!paragraph) {
@@ -14,13 +22,8 @@ function extractKeyInsight(text: string): string {
   return paragraph;
 }
 
-function buildSections(response: GenerateResponse): MiniAppReport["sections"] {
-  const sections: MiniAppReport["sections"] = [];
-  const text = getGenerationResultText(response);
-
-  if (text.trim()) {
-    sections.push({ title: "Ваш разбор", body: text });
-  }
+function buildSections(response: GenerateResponse, text: string): MiniAppReport["sections"] {
+  const sections: MiniAppReport["sections"] = [{ title: "Ваш разбор", body: text }];
 
   const formatted = response.astro_data.formatted;
   if (formatted.planet_positions.trim()) {
@@ -41,7 +44,7 @@ function buildSections(response: GenerateResponse): MiniAppReport["sections"] {
 
 export function generateResponseToReport(response: GenerateResponse, draft: ReportFormDraft): MiniAppReport {
   const product = getProductById(response.product_type);
-  const text = getGenerationResultText(response);
+  const text = resolveGeneratedText(response);
 
   return {
     id: response.generation_id,
@@ -56,7 +59,7 @@ export function generateResponseToReport(response: GenerateResponse, draft: Repo
       birthCity: draft.birth_city
     },
     keyInsight: extractKeyInsight(text),
-    sections: buildSections(response),
+    sections: buildSections(response, text),
     pdfReady: Boolean(response.pdf_template_key)
   };
 }

@@ -216,6 +216,12 @@ pnpm dev:miniapp
 
 Complete a report flow from `/reports` through `/flow/generation`. Backend readiness is checked before generation.
 
+### QA Polish (MINIAPP-QA-01)
+
+- `getApiBaseUrl()` strips a trailing slash from `NEXT_PUBLIC_API_BASE_URL` to avoid double-slash request URLs.
+- When generation fails in API mode, `/flow/generation` shows a Russian error message and a **«Вернуться и проверить данные»** link back to `/flow/confirmation`. No report is saved on failure.
+- If the backend returns `completed` with empty `generated_text`, the result screen shows: *«Текст разбора пока недоступен. Попробуйте позже.»* instead of a blank report.
+
 ### Known Limitations
 
 - Birth date must be valid `DD.MM.YYYY` or `YYYY-MM-DD` for API mode
