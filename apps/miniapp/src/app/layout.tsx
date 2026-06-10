@@ -4,8 +4,8 @@ import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import { AppShell } from "@/components/AppShell";
 
 export const metadata: Metadata = {
-  title: "Луна Астро",
-  description: "Мягкий астрологический разбор по дате рождения"
+  title: "Ваш астролог",
+  description: "Структурный wireframe мини-приложения астрологических разборов"
 };
 
 export const viewport: Viewport = {

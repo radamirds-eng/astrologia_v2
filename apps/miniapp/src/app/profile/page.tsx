@@ -1,93 +1,60 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { getTheme } from "@/config/themes";
-import type { ReadingResult, UserProfile } from "@/config/types";
-import { trackFunnelEvent } from "@/features/funnel/funnelEvents";
-import { localProfileRepository } from "@/features/profile/localProfileRepository";
-import { localReadingRepository } from "@/features/reading/localReadingRepository";
-import { getTelegramLaunchContext } from "@/lib/telegram";
-import { Card, PageHeader, PrimaryLink, SecondaryLink, SectionTitle } from "@/components/ui";
-
-function contactLabel(method?: string) {
-  if (method === "telegram") return "Telegram";
-  if (method === "email") return "Email позже";
-  return "Можно добавить позже";
-}
+import Link from "next/link";
+import { BrandHeader, PageBlock } from "@/components/miniapp/Wireframe";
+import { getDraft, getBalanceAmount } from "@/features/miniapp/state";
+import { profilePreset } from "@/features/miniapp/content";
 
 export default function ProfilePage() {
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [latestReading, setLatestReading] = useState<ReadingResult | null>(null);
-
-  useEffect(() => {
-    const context = getTelegramLaunchContext();
-    const nextProfile = localProfileRepository.updateTelegramContext(context);
-    trackFunnelEvent({ name: "profile_viewed", source: context.source });
-    setProfile(nextProfile);
-    setLatestReading(localReadingRepository.listSavedReadings()[0] ?? localReadingRepository.getCurrentResult());
-  }, []);
-
-  const birthData = profile?.birthData;
-  const theme = getTheme(profile?.selectedThemeId);
+  const draft = getDraft();
+  const balance = getBalanceAmount();
 
   return (
-    <div>
-      <PageHeader eyebrow="Профиль" title="Твое пространство">
-        <p>Здесь хранится самое нужное для разборов и мягких напоминаний.</p>
-      </PageHeader>
-
-      <div className="space-y-4">
-        <Card>
-          <SectionTitle>{profile?.displayName ? profile.displayName : "Профиль"}</SectionTitle>
-          <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">
-            Источник: {profile?.source === "telegram" || profile?.telegram ? "Telegram" : "Web"}
-          </p>
-        </Card>
-
-        <Card>
-          <SectionTitle>Данные рождения</SectionTitle>
-          {birthData ? (
-            <dl className="mt-3 space-y-2 text-sm leading-6 text-[var(--app-muted)]">
-              <div className="flex justify-between gap-4"><dt>Имя</dt><dd className="text-right text-[var(--app-text)]">{birthData.name}</dd></div>
-              <div className="flex justify-between gap-4"><dt>Дата</dt><dd className="text-right text-[var(--app-text)]">{birthData.birthDate}</dd></div>
-              <div className="flex justify-between gap-4"><dt>Время</dt><dd className="text-right text-[var(--app-text)]">{birthData.birthTime ?? "Можно добавить позже"}</dd></div>
-              <div className="flex justify-between gap-4"><dt>Место</dt><dd className="text-right text-[var(--app-text)]">{birthData.birthPlace ?? "Можно добавить позже"}</dd></div>
-            </dl>
-          ) : (
-            <div className="mt-3 space-y-4">
-              <p className="text-sm leading-6 text-[var(--app-muted)]">После первого разбора здесь появится краткая запись.</p>
-              <PrimaryLink href="/reading?mode=free-start">Добавить через разбор</PrimaryLink>
+    <div className="wireframe-page">
+      <BrandHeader />
+      <div className="wireframe-content">
+        <PageBlock>
+          <div className="wireframe-profile-head">
+            <div className="wireframe-profile-avatar" />
+            <div>
+              <h1 className="wireframe-page-title small">{profilePreset.fullName}</h1>
+              <p className="wireframe-page-subtitle">{profilePreset.phone}</p>
+              <span className="wireframe-badge">{profilePreset.planLabel}</span>
             </div>
-          )}
-        </Card>
+          </div>
+        </PageBlock>
 
-        <Card>
-          <SectionTitle>Стиль</SectionTitle>
-          <p className="mt-3 text-sm leading-6 text-[var(--app-muted)]">Сейчас выбран: {theme.name}</p>
-        </Card>
-
-        <Card>
-          <SectionTitle>Связь и напоминания</SectionTitle>
-          <dl className="mt-3 space-y-2 text-sm leading-6 text-[var(--app-muted)]">
-            <div className="flex justify-between gap-4"><dt>Контакт</dt><dd className="text-right text-[var(--app-text)]">{contactLabel(profile?.contactMethod)}</dd></div>
-            <div className="flex justify-between gap-4"><dt>Напоминания</dt><dd className="text-right text-[var(--app-text)]">{profile?.notificationsEnabled ? "Включены" : "Выключены"}</dd></div>
+        <PageBlock title="Мои данные рождения">
+          <dl className="wireframe-profile-grid">
+            <div><dt>Дата:</dt><dd>{draft.birth_date}</dd></div>
+            <div><dt>Время:</dt><dd>{draft.birth_time}</dd></div>
+            <div><dt>Место:</dt><dd>{draft.birth_city}</dd></div>
           </dl>
-        </Card>
+        </PageBlock>
 
-        <Card className="space-y-4">
-          <SectionTitle>Последний разбор</SectionTitle>
-          {latestReading ? (
-            <>
-              <p className="text-sm leading-6 text-[var(--app-muted)]">{latestReading.titleRu}</p>
-              <SecondaryLink href={`/reading/result/${latestReading.id}`}>Открыть разбор</SecondaryLink>
-            </>
-          ) : (
-            <>
-              <p className="text-sm leading-6 text-[var(--app-muted)]">Здесь появится быстрый переход после первого разбора.</p>
-              <SecondaryLink href="/reading?mode=free-start">Начать первый разбор</SecondaryLink>
-            </>
-          )}
-        </Card>
+        <PageBlock>
+          <div className="wireframe-row-between wireframe-gap-start">
+            <div>
+              <p className="wireframe-card-subtitle">Текущий баланс</p>
+              <strong className="wireframe-balance-inline">₽ {balance.toFixed(2)}</strong>
+            </div>
+            <div className="wireframe-inline-actions">
+              <Link href="/profile/balance" className="wireframe-button wireframe-button-primary">
+                Пополнить
+              </Link>
+              <Link href="/profile/balance" className="wireframe-button wireframe-button-secondary">
+                История операций
+              </Link>
+            </div>
+          </div>
+        </PageBlock>
+
+        <div className="wireframe-list-card">
+          <Link href="#" className="wireframe-list-row"><span>Язык</span><strong>{profilePreset.language}</strong></Link>
+          <Link href="#" className="wireframe-list-row"><span>Поддержка</span><strong>›</strong></Link>
+          <Link href="#" className="wireframe-list-row"><span>Политика конфиденциальности</span><strong>›</strong></Link>
+          <Link href="#" className="wireframe-list-row"><span>Пользовательское соглашение</span><strong>›</strong></Link>
+        </div>
       </div>
     </div>
   );
