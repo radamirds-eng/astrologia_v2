@@ -1,6 +1,6 @@
 # App Builder UX Guide
 
-This guide describes the Creator Panel App Builder at `/settings` after **PANEL-FE-02**.
+This guide describes the Creator Panel App Builder at `/settings` after **PANEL-FE-03**.
 
 ## Section structure
 
@@ -45,16 +45,63 @@ Preview encoding semantics are unchanged from CONFIG/DESIGN packages.
 
 ## Product editor
 
-- Each canonical product type has a collapsible card
-- Shows display name, product type id (technical), enabled state, price, currency, CTA labels
-- Disabled products are hidden in Mini App preview
-- Product type ids are not editable
+Each canonical product type (`free`, `low_ticket_*`, `main_product`) has a collapsible card with:
+
+- **Summary:** display name, price, visibility (Показан/Скрыт в Mini App), technical id, CTA preview
+- **Validation hints:** non-blocking badges (Готово, Рекомендуется заполнить, Проверьте цену, Скрыт)
+- **Editable fields:** name, price, currency, CTA labels, descriptions, includes list, how-it-works text, sort order, badge/recommendation tag
+
+### Product visibility
+
+- **Включён в Mini App** — product appears in catalog and preview
+- **Отключён** — product is hidden from Mini App storefront; validation shows **Скрыт**
+
+### Price and CTA impact on preview
+
+- Price amount and label update product cards in Mini App preview after local save
+- Free product (`free`) should have price `0`; paid products should have price `> 0`
+- CTA labels appear on product cards and detail pages in preview
+
+### Product validation (non-blocking)
+
+Per-product checks in `productValidation.ts`:
+
+- Empty title or CTA on enabled products
+- Invalid price for free vs paid products
+- Missing descriptions or fewer than 2 includes items
+
+Global checks: at least 3 enabled products, `main_product` enabled.
+
+Product type ids are not editable.
 
 ## Text overrides
 
-- Grouped by: Главная, Каталог, Форма, Результат, Профиль, Баланс
-- Empty fields fall back to design copy or base defaults
-- Data structure (`TenantCopyOverrides`) is unchanged
+Grouped by screen area with collapsible cards:
+
+- **Главная** — home recommendations and popular products
+- **Каталог** — catalog titles and footnotes
+- **Форма** — birth data and questionnaire copy
+- **Результат** — report result and upsell copy
+- **Профиль** — profile section labels
+- **Баланс** — balance, top-up, payment, history labels
+
+Each group shows:
+
+- Screen hint (where text appears in Mini App)
+- Short description
+- Russian field labels
+- **Сбросить тексты группы** — clears local overrides for that group only
+
+### Empty field behavior
+
+When a text override field is empty:
+
+1. Mini App uses text from the selected design preset
+2. If design has no override, base default text from `DEFAULT_TENANT_RUNTIME_CONFIG` applies
+
+Clearing a group does not change design or base copy — it only removes local override entries.
+
+Data structure (`TenantCopyOverrides`) is unchanged.
 
 ## Payments placeholder
 
@@ -69,7 +116,9 @@ Preview encoding semantics are unchanged from CONFIG/DESIGN packages.
 
 - Brand and app name filled
 - Design selected
-- At least 3 active products
+- At least 3 active products; main product enabled
+- CTA and prices valid for enabled products
+- Texts reviewed (or recommendation to review)
 - Support contact and legal links
 - Payments and backend save marked as future work
 
@@ -81,10 +130,13 @@ The following are **not** connected:
 - Real payments, analytics, orders
 - Account settings (see `/platform-settings` placeholder)
 
+All product and text changes affect Mini App only through local draft + `tenantPreview` until backend is connected.
+
 ## What backend must later provide
 
-- Persist `TenantRuntimeConfig` per tenant
+- Persist `TenantRuntimeConfig` per tenant (products, copy overrides, brand)
+- Validate product pricing and enabled state server-side
 - Auth session tied to creator identity
 - Payment provider integration and balance truth
 - Publish flow replacing local-only draft
-- Validation of legal URLs and product pricing against business rules
+- Versioning/audit of product and text changes

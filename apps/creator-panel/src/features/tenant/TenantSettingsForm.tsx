@@ -17,8 +17,10 @@ import { CopyOverridesSection } from "./components/CopyOverridesSection";
 import { DesignCardPicker, openPreviewWithDesign } from "./components/DesignCardPicker";
 import { Field, TextAreaField, fieldClassName, labelClassName } from "./components/formFields";
 import { ProductEditorCard } from "./components/ProductEditorCard";
+import { ProductValidationHints } from "./components/ProductValidationHints";
 import { SettingsPreviewSection } from "./components/SettingsPreviewSection";
 import { SetupValidationPanel } from "./components/SetupValidationPanel";
+import { buildProductsGlobalValidation } from "./productValidation";
 import { buildMiniAppPreviewUrl } from "./previewLink";
 import { clearTenantConfigDraft, loadTenantConfigDraft, saveTenantConfigDraft } from "./tenantStorage";
 
@@ -143,6 +145,23 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
     });
   }
 
+  function clearCopyOverrideGroup(groups: (keyof TenantCopyOverrides)[]) {
+    updateConfig((current) => {
+      const existingOverrides = { ...current.copyOverrides };
+
+      for (const group of groups) {
+        delete existingOverrides[group];
+      }
+
+      const nextOverrides = Object.keys(existingOverrides).length > 0 ? existingOverrides : undefined;
+
+      return {
+        ...current,
+        copyOverrides: nextOverrides
+      };
+    });
+  }
+
   function handleSaveLocally() {
     const nextConfig = {
       ...config,
@@ -245,18 +264,28 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
           title="Тексты"
           description="Пустое поле использует текст выбранного дизайна или базовый текст приложения."
         >
-          <CopyOverridesSection config={config} onUpdateCopyOverride={updateCopyOverride} />
+          <CopyOverridesSection
+            config={config}
+            onUpdateCopyOverride={updateCopyOverride}
+            onClearGroup={clearCopyOverrideGroup}
+          />
         </SectionCard>
       </div>
 
       <div id="products" className="scroll-mt-28">
         <SectionCard
           title="Продукты и цены"
-          description="Эти настройки меняют витрину Mini App и preview. Backend-покупки будут подключены позже."
+          description="Эти настройки меняют витрину Mini App: названия, цены, описания, CTA и список того, что входит в разбор. Реальные покупки будут подключены позже через backend."
         >
-          <div className="space-y-4">
-            {sortedProducts.map((product) => (
-              <ProductEditorCard key={product.productType} product={product} onUpdateProduct={updateProduct} />
+          <ProductValidationHints hints={buildProductsGlobalValidation(config.products)} />
+          <div className="mt-4 space-y-4">
+            {sortedProducts.map((product, index) => (
+              <ProductEditorCard
+                key={product.productType}
+                product={product}
+                defaultOpen={index === 0}
+                onUpdateProduct={updateProduct}
+              />
             ))}
           </div>
         </SectionCard>

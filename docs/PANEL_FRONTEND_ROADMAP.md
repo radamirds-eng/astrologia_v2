@@ -10,34 +10,35 @@ Backend integration is intentionally postponed until the main frontend flows are
 | DESIGN-01 | Mini App design presets |
 | PANEL-FE-01 | Information architecture, navigation shell, overview, preview center, mock dashboards |
 | PANEL-FE-02 | App builder UX: section nav, Russian labels, dirty state, sticky actions, setup validation, preview section |
+| PANEL-FE-03 | Product and text editor polish: validation hints, field helpers, collapsible groups, group reset |
 
 ## Upcoming packages
 
-### PANEL-FE-03 — Dashboard Overview Mock Enhancements
+### PANEL-FE-04 — Dashboard Overview Mock Enhancements
 
 - Richer overview cards tied to draft state
 - Progress visualization for setup checklist
-- Deep links to builder section anchors (`/settings#products`, etc.)
+- Deep links to builder section anchors (`/settings#products`, `/settings#copy`)
 
-### PANEL-FE-04 — Analytics Dashboard Mock
+### PANEL-FE-05 — Analytics Dashboard Mock
 
 - Date range UI wired to mock filters
 - Export placeholder
 - Deeper funnel breakdowns
 
-### PANEL-FE-05 — Finance Dashboard Mock
+### PANEL-FE-06 — Finance Dashboard Mock
 
 - Payout request flow placeholder
 - Balance history charts (static)
 - Provider status mock
 
-### PANEL-FE-06 — Orders / Reports Management Mock
+### PANEL-FE-07 — Orders / Reports Management Mock
 
 - Order detail drawer placeholder
 - Generation status timeline mock
 - Refund/cancel action placeholders
 
-### PANEL-FE-07 — Pilot Creator Experience Polish
+### PANEL-FE-08 — Pilot Creator Experience Polish
 
 - Russian copy pass across remaining panel pages
 - Mobile nav improvements
