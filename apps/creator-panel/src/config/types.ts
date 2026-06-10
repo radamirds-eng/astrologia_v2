@@ -1,7 +1,9 @@
 export type DateRangeKey = "today" | "7d" | "30d" | "90d";
 export type PaymentStatus = "pending" | "processing" | "paid" | "failed" | "refunded" | "cancelled";
 export type PayoutStatus = "not_available" | "available" | "requested" | "processing" | "paid" | "rejected";
-export type ReadingModeId = "free-start" | "personality-code" | "money-code" | "relationships-code" | "compatibility-lite";
+import type { ProductType as ReadingModeId } from "@astro/api-contracts";
+
+export type { ReadingModeId };
 export type AudienceSource = "web" | "telegram" | "unknown";
 export type ContactMethod = "telegram" | "email" | "phone" | "none";
 export type AudienceStatus = "new" | "active" | "saved_reading" | "paid" | "inactive";
@@ -13,8 +15,8 @@ export type CreatorProfile = {
   appName: string;
   telegramBotUsername?: string;
   miniAppUrl?: string;
-  activeThemeId: string;
-  enabledReadingModeIds: ReadingModeId[];
+  activeDesignId: string;
+  enabledProductTypes: ReadingModeId[];
   supportContact?: string;
   createdAt: string;
   updatedAt: string;

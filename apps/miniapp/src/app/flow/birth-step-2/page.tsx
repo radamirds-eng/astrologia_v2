@@ -3,16 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { FooterActionBar, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { brandName } from "@/features/miniapp/content";
 import { getDraft, updateDraft } from "@/features/miniapp/state";
+import { getBrandName, getMiniAppCopy } from "@/features/miniapp/runtime";
 
 export default function BirthStepTwoPage() {
   const router = useRouter();
   const [form, setForm] = useState(() => getDraft());
+  const copy = getMiniAppCopy();
 
   return (
     <div className="wireframe-page">
-      <ScreenHeader title={brandName} backHref="/flow/birth-step-1" balanceLabel="₽ 0" />
+      <ScreenHeader title={getBrandName()} backHref="/flow/birth-step-1" balanceLabel="₽ 0" />
       <div className="wireframe-content">
         <div className="wireframe-progress">
           <div className="wireframe-row-between">
@@ -35,7 +36,7 @@ export default function BirthStepTwoPage() {
           <label className="wireframe-field">
             <span>Время рождения</span>
             <input required value={form.birth_time} onChange={(event) => setForm({ ...form, birth_time: event.target.value })} />
-            <small>Если не знаете точное время, укажите примерное.</small>
+            <small>{copy.flow.birthHint}</small>
           </label>
 
           <label className="wireframe-field">

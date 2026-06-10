@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AppShell } from "@/components/AppShell";
 import { DesignProvider } from "@/features/miniapp/designs/DesignProvider";
+import { getBrandName } from "@/features/miniapp/runtime";
 
 export const metadata: Metadata = {
-  title: "Ваш астролог",
+  title: getBrandName(),
   description: "Структурный wireframe мини-приложения астрологических разборов"
 };
 

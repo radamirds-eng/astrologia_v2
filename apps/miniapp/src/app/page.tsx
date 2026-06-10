@@ -2,30 +2,34 @@
 
 import Link from "next/link";
 import { BrandHeader, PageBlock } from "@/components/miniapp/Wireframe";
-import { products } from "@/features/miniapp/content";
 import { getBalanceAmount, getReports, setSelectedProduct } from "@/features/miniapp/state";
+import { getBrandContent, getMiniAppCopy, getProducts } from "@/features/miniapp/runtime";
 
 export default function HomePage() {
   const reports = getReports();
   const latestReport = reports[0] ?? null;
   const balance = getBalanceAmount();
+  const brand = getBrandContent();
+  const copy = getMiniAppCopy();
+  const products = getProducts();
+  const freeProduct = products.find((product) => product.id === "free") ?? products[0];
 
   return (
     <div className="wireframe-page">
       <BrandHeader />
       <div className="wireframe-content">
         <section className="wireframe-section-intro">
-          <h1 className="wireframe-home-title">Добро пожаловать</h1>
-          <p className="wireframe-home-subtitle">Я помогу вам раскрыть потенциал с помощью звезд.</p>
+          <h1 className="wireframe-home-title">{brand.welcomeTitle}</h1>
+          <p className="wireframe-home-subtitle">{brand.welcomeSubtitle}</p>
         </section>
 
-        <PageBlock title="Ваш путь к звездам" subtitle="Узнайте свои сильные стороны, кармические задачи и скрытые таланты.">
+        <PageBlock title={brand.heroTitle} subtitle={brand.heroSubtitle}>
           <Link
             href="/reports/free"
             className="wireframe-button wireframe-button-primary"
             onClick={() => setSelectedProduct("free")}
           >
-            Получить бесплатный разбор
+            {freeProduct.detailCtaLabel}
           </Link>
         </PageBlock>
 
@@ -42,7 +46,7 @@ export default function HomePage() {
         </PageBlock>
 
         <section>
-          <h2 className="wireframe-section-title">Популярные разборы</h2>
+          <h2 className="wireframe-section-title">{copy.home.popularProductsTitle}</h2>
           <div className="wireframe-horizontal-cards">
             {products.map((product) => (
               <Link key={product.id} href={`/reports/${product.id}`} className="wireframe-mini-product">
@@ -61,7 +65,7 @@ export default function HomePage() {
           <Link href={`/reports/result/${latestReport.id}`} className="wireframe-report-preview">
             <div>
               <strong>{latestReport.title}</strong>
-              <p>Создано: {latestReport.createdAtLabel}</p>
+              <p>{copy.home.recentReportLabel}: {latestReport.createdAtLabel}</p>
             </div>
             <span>›</span>
           </Link>

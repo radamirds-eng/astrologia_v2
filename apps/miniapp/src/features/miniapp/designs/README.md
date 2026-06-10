@@ -1,34 +1,39 @@
-# Mini App Designs
+# Mini app design variants
 
-This folder contains the visual design architecture for `apps/miniapp`.
-
-## Default active design
-
-- `wireframe`
-
-## Safe workflow for future design agents
+This folder is the only safe place for future visual design variants.
 
 To add a new visual design:
+1. Create `apps/miniapp/src/features/miniapp/designs/<design-id>/tokens.ts`
+2. Optionally add `copy.ts`, `layout.ts`, and a local `README.md`
+3. Export a `MiniAppDesign` object or partial design parts
+4. Register the design in `apps/miniapp/src/features/miniapp/designs/registry.ts`
 
-1. Create `designs/<design-id>/tokens.ts`
-2. Export a `MiniAppDesign` object from that file
-3. Register it in [`registry.ts`](./registry.ts)
-4. If the design truly needs extra local styling, keep it inside `designs/<design-id>/`
-5. Do not edit screens, routes, product content, form flow, backend logic, creator panel, or dashboard
-
-## Files design agents may touch
-
+Future design agents may touch only:
 - `apps/miniapp/src/features/miniapp/designs/<design-id>/**`
 - `apps/miniapp/src/features/miniapp/designs/registry.ts`
 
-## Files design agents must not change for visual-only work
-
+They must not touch:
+- `apps/miniapp/src/app/**`
 - `apps/miniapp/src/features/miniapp/content.ts`
-- `apps/miniapp/src/app/**` route logic
 - `apps/miniapp/src/features/miniapp/state.ts`
-- backend files
-- creator panel files
+- `apps/miniapp/src/components/**`
+- `backend/**`
+- `apps/creator-panel/**`
 
-## Why this exists
+Design variants must not change:
+- routes
+- the 14-screen flow
+- product matrix
+- form fields
+- support/legal logic
+- backend contracts
 
-The mini app structure, product matrix, forms, and screen flow are fixed by the approved Astroguide wireframe. Future design work must change tokens and design-local assets only, so visual experiments cannot break the product matrix or navigation.
+Text priority is:
+1. tenant runtime config overrides
+2. design copy preset
+3. canonical fallback copy
+
+Layout presets live in each design's `layout.ts` and use `MiniAppDesignLayout` variants:
+- `homeVariant`, `catalogVariant`, `productDetailVariant`, `resultVariant`, `profileVariant`
+
+Tenant preview uses query param `tenantPreview`. Design preview override uses `miniappDesign` when `allowPreviewOverride` is true.

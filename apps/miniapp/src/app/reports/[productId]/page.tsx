@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FooterActionBar, PageBlock, ProductBadge, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { getProductById } from "@/features/miniapp/content";
+import { getProductById } from "@/features/miniapp/runtime";
 import { setSelectedProduct } from "@/features/miniapp/state";
 import type { ProductType } from "@/features/miniapp/types";
 

@@ -2,27 +2,30 @@
 
 import { useState } from "react";
 import { FooterActionBar, PageBlock, ScreenHeader } from "@/components/miniapp/Wireframe";
-import { balancePresets } from "@/features/miniapp/content";
 import { getBalanceAmount, getTransactions, saveBalanceAmount } from "@/features/miniapp/state";
+import { getBalancePresets, getMiniAppCopy, getPaymentMethods, getProviderNote } from "@/features/miniapp/runtime";
 
 export default function BalancePage() {
   const [selectedAmount, setSelectedAmount] = useState<number>(500);
   const [customAmount, setCustomAmount] = useState("");
   const transactions = getTransactions();
   const currentBalance = getBalanceAmount();
+  const balancePresets = getBalancePresets();
+  const paymentMethods = getPaymentMethods();
+  const copy = getMiniAppCopy();
 
   const resolvedAmount = customAmount ? Number(customAmount) || 0 : selectedAmount;
 
   return (
     <div className="wireframe-page">
-      <ScreenHeader title="Баланс" backHref="/profile" balanceLabel="₽ 0" centered />
+      <ScreenHeader title={copy.balance.pageTitle} backHref="/profile" balanceLabel="₽ 0" centered />
       <div className="wireframe-content">
         <section className="wireframe-balance-hero">
           <span>Текущий баланс</span>
           <strong>₽ {currentBalance.toFixed(2)}</strong>
         </section>
 
-        <PageBlock title="Сумма пополнения">
+        <PageBlock title={copy.balance.topUpTitle}>
           <div className="wireframe-amount-grid">
             {balancePresets.map((amount) => (
               <button
@@ -46,15 +49,19 @@ export default function BalancePage() {
           </div>
         </PageBlock>
 
-        <PageBlock title="Способ оплаты">
+        <PageBlock title={copy.balance.paymentTitle}>
           <div className="wireframe-payment-list">
-            <label className="wireframe-payment-item active"><span>Банковская карта</span><small>Без комиссии</small></label>
-            <label className="wireframe-payment-item"><span>Криптовалюта</span><small>USDT, TON, BTC</small></label>
-            <label className="wireframe-payment-item"><span>Другой способ оплаты</span><small>Альтернативные методы</small></label>
+            {paymentMethods.map((method, index) => (
+              <label key={method.id} className={index === 0 ? "wireframe-payment-item active" : "wireframe-payment-item"}>
+                <span>{method.title}</span>
+                <small>{method.description}</small>
+              </label>
+            ))}
           </div>
+          <p className="wireframe-card-subtitle">{getProviderNote()}</p>
         </PageBlock>
 
-        <PageBlock title="История транзакций">
+        <PageBlock title={copy.balance.historyTitle}>
           <div className="wireframe-transaction-list">
             {transactions.map((item) => (
               <div key={item.id} className="wireframe-transaction-item">

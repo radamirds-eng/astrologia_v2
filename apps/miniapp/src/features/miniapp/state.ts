@@ -1,9 +1,8 @@
 "use client";
 
 import { createId, readJson, writeJson } from "@/lib/storage";
-import { defaultDraft, reportSeed, transactionSeed } from "./content";
 import type { BalanceTransaction, MiniAppReport, ProductType, ReportFormDraft } from "./types";
-import { getProductById } from "./content";
+import { getDefaultDraft, getProductById, getReportSeed, getTransactionSeed } from "./runtime";
 
 const draftKey = "astroguide-miniapp.draft";
 const reportsKey = "astroguide-miniapp.reports";
@@ -11,7 +10,7 @@ const balanceKey = "astroguide-miniapp.balance";
 const transactionsKey = "astroguide-miniapp.transactions";
 
 export function getDraft() {
-  return readJson<ReportFormDraft>(draftKey, defaultDraft);
+  return readJson<ReportFormDraft>(draftKey, getDefaultDraft());
 }
 
 export function updateDraft(partial: Partial<ReportFormDraft>) {
@@ -25,7 +24,7 @@ export function setSelectedProduct(productType: ProductType) {
 }
 
 export function getReports() {
-  return readJson<MiniAppReport[]>(reportsKey, reportSeed);
+  return readJson<MiniAppReport[]>(reportsKey, getReportSeed());
 }
 
 export function saveReports(reports: MiniAppReport[]) {
@@ -41,7 +40,7 @@ export function saveBalanceAmount(amount: number) {
 }
 
 export function getTransactions() {
-  return readJson<BalanceTransaction[]>(transactionsKey, transactionSeed);
+  return readJson<BalanceTransaction[]>(transactionsKey, getTransactionSeed());
 }
 
 export function saveTransactions(transactions: BalanceTransaction[]) {

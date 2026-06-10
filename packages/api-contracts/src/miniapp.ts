@@ -1,7 +1,7 @@
 import type {
   EndUserId,
   PaymentStatus,
-  ReadingModeId,
+  ProductType,
   ReadingStatus,
   TenantId,
 } from "./shared";
@@ -10,7 +10,7 @@ export type TenantConfig = {
   tenantId: TenantId;
   displayName: string;
   botUsername?: string;
-  defaultReadingMode: ReadingModeId;
+  defaultReadingMode: ProductType;
   themeId?: string;
 };
 
@@ -23,22 +23,17 @@ export type MiniappLaunchConfig = {
 
 export type BirthData = {
   birthDate: string;
-  birthTime?: string;
-  birthPlace?: string;
+  birthTime: string;
+  birthPlace: string;
   timezone?: string;
-};
-
-export type CompatibilityBirthData = {
-  personA: BirthData;
-  personB: BirthData;
 };
 
 export type ReadingRequest = {
   id: string;
   tenantId: TenantId;
   endUserId: EndUserId;
-  modeId: ReadingModeId;
-  birthData: BirthData | CompatibilityBirthData;
+  modeId: ProductType;
+  birthData: BirthData;
   status: ReadingStatus;
   createdAt: string;
   updatedAt: string;
@@ -56,7 +51,7 @@ export type ReadingResult = {
   requestId: string;
   tenantId: TenantId;
   endUserId: EndUserId;
-  modeId: ReadingModeId;
+  modeId: ProductType;
   title: string;
   summary?: string;
   blocks: ReadingBlock[];

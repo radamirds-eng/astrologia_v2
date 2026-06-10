@@ -1,10 +1,10 @@
-# Wireframe Design
+# Wireframe design
 
-This is the default design for the mini app.
+Default structural mini app design.
 
-Rules:
-- Keep it visually close to the approved grayscale structural wireframe.
-- Change only design tokens and design-local styling when adjusting this design.
-- Do not edit product data, routes, form flow, or backend-facing field shapes from here.
+This folder owns only presentation defaults:
+- `tokens.ts`
+- `copy.ts`
+- `layout.ts`
 
-This folder is the reference example for future design variants.
+Do not place product logic, routes, or form behavior here.
