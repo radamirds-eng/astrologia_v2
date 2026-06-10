@@ -1,6 +1,6 @@
 # Creator Panel Frontend Information Architecture
 
-This document describes the Creator Panel navigation structure after **PANEL-FE-06**.
+This document describes the Creator Panel navigation structure after **PANEL-FE-07**.
 
 ## Route map
 
@@ -11,7 +11,7 @@ This document describes the Creator Panel navigation structure after **PANEL-FE-
 | `/preview` | Превью | Real (local preview) | Preview Center: design demo cards, screen links, copyable `tenantPreview` URLs |
 | `/analytics` | Аналитика | Mock placeholder | Demo KPIs, 6-step funnel, product performance, traffic, event stream, insights, export placeholder |
 | `/finance` | Финансы | Mock placeholder | Demo revenue, balance breakdown, commission, payout status, transactions, product revenue, export placeholder |
-| `/orders` | Заказы | Mock placeholder | Demo orders table with payment and generation status |
+| `/orders` | Заказы | Mock placeholder | Demo orders dashboard: KPIs, pipeline, filters, expandable order details, export placeholder |
 | `/platform-settings` | Настройки | Mock placeholder | Account, language, notifications, integrations placeholders |
 
 ### Legacy routes (hidden from nav)
@@ -51,7 +51,7 @@ Pages marked as mock show explicit labels:
 - **Backend не подключён**
 - **Данные демонстрационные**
 
-Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts`, `mockAnalyticsData.ts`, and `mockFinanceData.ts`.
+Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts`, `mockAnalyticsData.ts`, `mockFinanceData.ts`, and `mockOrdersData.ts`.
 
 ## Backend not connected
 
@@ -168,3 +168,32 @@ After **PANEL-FE-06**, the Finance page is a polished mock dashboard with eleven
 ### Future backend finance (UI note only)
 
 payments, orders, refunds, platform fees, creator balance, payout requests, payout ledger
+
+## Orders dashboard (`/orders`)
+
+After **PANEL-FE-07**, the Orders page is a polished mock operations dashboard with eleven sections:
+
+| Block | Purpose |
+|-------|---------|
+| Период | Russian tabs via `?period=` |
+| Сводка заказов | 8 KPI cards (total, paid, pending payment, generating, ready, errors, demo revenue, avg check) |
+| Воронка заказов | 8 pipeline stages from creation to cancellation |
+| Фильтры | Local product / payment / generation filters (client-side only) |
+| Заказы и отчёты | Table (desktop) + cards (mobile) with expandable order detail |
+| Детали заказа | Birth data / questionnaire labels, statuses, report URL placeholder, internal notes |
+| Экспорт заказов | Export placeholder button |
+| Backend requirements | Future orders, payments, generation, delivery, metadata, audit log |
+
+### Date range behavior
+
+- Uses `parseDateRange(searchParams?.period)` and page-level Russian tabs
+- Summary and pipeline counts scale by period via `getOrdersMockSnapshot(period)` in `mockOrdersData.ts`
+- Individual order rows keep fixed demo dates (filters operate client-side)
+
+### Export placeholder
+
+«Экспорт заказов» shows: *Экспорт заказов будет доступен после подключения backend.*
+
+### Future backend orders (UI note only)
+
+orders, payments, generation runs, delivery status, client metadata, audit log

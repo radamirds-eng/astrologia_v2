@@ -14,14 +14,9 @@ Backend integration is intentionally postponed until the main frontend flows are
 | PANEL-FE-04 | Overview dashboard: readiness score, setup progress deep links, next-step actions, summaries, preview shortcuts, demo funnel |
 | PANEL-FE-05 | Analytics dashboard mock: period tabs, KPI grid, 6-step funnel, product/traffic tables, event stream, export placeholder |
 | PANEL-FE-06 | Finance dashboard mock: revenue summary, balance breakdown, commission, payout status, transactions, product revenue, export placeholder |
+| PANEL-FE-07 | Orders dashboard mock: period tabs, KPI grid, pipeline, filters, expandable order details, export placeholder |
 
 ## Upcoming packages
-
-### PANEL-FE-07 — Orders / Reports Management Mock Upgrade
-
-- Order detail drawer placeholder
-- Generation status timeline mock
-- Refund/cancel action placeholders
 
 ### PANEL-FE-08 — Pilot Creator Experience Polish
 

@@ -1,5 +1,6 @@
 import { getAnalyticsFunnelBaseline7d } from "./mockAnalyticsData";
 import { getFinanceBaseline7d } from "./mockFinanceData";
+import { getOrdersBaseline7d } from "./mockOrdersData";
 
 export type OverviewMetric = {
   label: string;
@@ -92,53 +93,7 @@ export const financeSummary: FinanceSummary = financeBaseline.summaryLegacy;
 
 export const financeTransactions: FinanceTransaction[] = financeBaseline.transactionsLegacy;
 
-export const ordersList: OrderRow[] = [
-  {
-    id: "ord-1042",
-    product: "Основной продукт",
-    clientName: "Анна",
-    amount: "2 990 ₽",
-    paymentStatus: "Оплачен",
-    generationStatus: "Готов",
-    createdAt: "2026-06-09T14:22:00"
-  },
-  {
-    id: "ord-1041",
-    product: "Личностный разбор",
-    clientName: "Мария",
-    amount: "4 490 ₽",
-    paymentStatus: "Оплачен",
-    generationStatus: "Генерация",
-    createdAt: "2026-06-08T11:05:00"
-  },
-  {
-    id: "ord-1040",
-    product: "Финансовый разбор",
-    clientName: "Екатерина",
-    amount: "2 490 ₽",
-    paymentStatus: "Ожидает",
-    generationStatus: "Ожидает оплаты",
-    createdAt: "2026-06-07T18:40:00"
-  },
-  {
-    id: "ord-1039",
-    product: "Основной продукт",
-    clientName: "Ольга",
-    amount: "2 990 ₽",
-    paymentStatus: "Оплачен",
-    generationStatus: "Готов",
-    createdAt: "2026-06-06T09:15:00"
-  },
-  {
-    id: "ord-1038",
-    product: "Личностный разбор",
-    clientName: "Демо-клиент",
-    amount: "2 490 ₽",
-    paymentStatus: "Отменён",
-    generationStatus: "—",
-    createdAt: "2026-06-05T16:30:00"
-  }
-];
+export const ordersList: OrderRow[] = getOrdersBaseline7d();
 
 export const previewScreenRoutes = [
   { label: "Главная", path: "/" },
