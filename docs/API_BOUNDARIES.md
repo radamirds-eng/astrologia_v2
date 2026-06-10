@@ -67,13 +67,13 @@ Webhook endpoints belong on the backend only. Frontend apps must never receive p
 
 ## Generation Foundation API
 
-BE-01 adds a backend-only product generation foundation:
+BE-02 keeps the backend-only product generation foundation and upgrades astrology calculation:
 
-- `POST /api/astro/calculate` performs contract-shaped astro calculation through the dev/mock engine
+- `POST /api/astro/calculate` performs contract-shaped astro calculation through either the dev engine or the local real engine
 - `POST /api/generate` validates product requests, builds prompts, calls the configured AI provider, and returns frontend PDF inputs
 - `GET /api/generations/{id}` retrieves the saved generation record from JSON storage
 
-The generation backend is responsible for prompt selection and variable injection. The frontend is responsible for PDF rendering.
+The generation backend is responsible for prompt selection, questionnaire formatting, and astro block injection. The frontend is responsible for PDF rendering.
 
 ## Contract Package
 
@@ -84,11 +84,13 @@ The generation backend is responsible for prompt selection and variable injectio
 - `creator.ts` — profile, dashboard, finance, integration
 - `generation.ts` — product generation DTOs aligned with the FastAPI backend foundation
 
-These are placeholders until OpenAPI schemas are finalized alongside backend implementation.
+These DTOs now include structured astro arrays, formatted astro blocks, and object-based questionnaire answers.
 
 ## Current Limitations
 
-- Product generation uses JSON storage and a dev/mock astro engine in BE-01
+- Product generation uses JSON storage and supports `ASTRO_ENGINE_MODE=dev|real`
+- Real mode uses a bundled city dictionary and local Swiss Ephemeris calculations
+- Chiron is currently omitted in real mode unless additional ephemeris files are bundled locally
 - Mini app uses localStorage demo adapters
 - Creator panel uses demo adapters; API client mode is prepared but not connected to real endpoints
 - Platform backend direction is Python FastAPI in `backend/`

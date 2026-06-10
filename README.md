@@ -4,7 +4,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 
 - **Mini App** (`apps/miniapp`) — mobile-first end-user reading experience (Telegram Mini App foundation)
 - **Creator Panel** (`apps/creator-panel`) — creator dashboard with demo data adapters
-- **Backend** (`backend/`) — shared Python FastAPI platform API with BE-01 generation foundation
+- **Backend** (`backend/`) — shared Python FastAPI platform API with BE-02 real astro engine MVP
 - **API Contracts** (`packages/api-contracts`) — shared TypeScript DTOs for frontend/backend alignment
 
 ## Monorepo Structure
@@ -27,7 +27,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
 | Creator Panel | Runnable Next.js dashboard with demo data adapters |
-| Backend | Health endpoints plus BE-01 generation foundation with mock astro/AI path |
+| Backend | Health endpoints plus BE-02 generation foundation with real/dev astro modes |
 | API Contracts | Shared DTOs including product generation contracts |
 
 ## Local Development
@@ -51,11 +51,14 @@ The backend now includes:
 - `POST /api/generate`
 - `GET /api/generations/{id}`
 
-BE-01 intentionally uses:
+BE-02 currently uses:
 
-- a dev/mock astro engine
+- a real local astro engine in `ASTRO_ENGINE_MODE=real`
+- a deterministic development engine in `ASTRO_ENGINE_MODE=dev`
 - a mock AI provider by default
 - JSON generation storage
+
+The real astro engine depends on `pyswisseph`, a bundled local city dictionary, and backend-owned formatted astro blocks for prompt injection.
 
 Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
 
@@ -71,7 +74,7 @@ cd backend && pip install -e ".[dev]" && python -m pytest
 
 ## Intentionally Not Implemented
 
-- Real astrology engine, production AI behavior, auth, payments, Telegram webhook validation
+- Higher-precision ephemeris coverage, production AI behavior, auth, payments, Telegram webhook validation
 - Database migrations and persistence
 - Production deployment claims
 

@@ -2,12 +2,24 @@ from uuid import uuid4
 
 from app.modules.ai import generate_text
 from app.modules.astro_engine import AstroCalculateRequest, calculate_astro_data
-from app.modules.generations.schemas import GenerateRequest, GenerateResponse, GenerationRecord, UserData
+from app.modules.generations.schemas import (
+    GenerateRequest,
+    GenerateResponse,
+    GenerationRecord,
+    QuestionnaireAnswer,
+    UserData,
+)
 from app.modules.prompts import build_prompt
 from app.modules.storage import GenerationStore
 
 
-def _build_prompt_variables(payload: GenerateRequest, astro_data: dict) -> dict[str, str]:
+def _format_questionnaire_answers(items: list[QuestionnaireAnswer]) -> str:
+    if not items:
+        return ""
+    return "\n".join(f"Question: {item.question}\nAnswer: {item.answer}" for item in items)
+
+
+def _build_prompt_variables(payload: GenerateRequest, astro_formatted: dict) -> dict[str, str]:
     return {
         "name": payload.name,
         "gender": payload.gender,
@@ -16,12 +28,12 @@ def _build_prompt_variables(payload: GenerateRequest, astro_data: dict) -> dict[
         "birth_city": payload.birth_city,
         "product_type": payload.product_type,
         "language": payload.language,
-        "planet_positions": astro_data["planet_positions"],
-        "houses": astro_data["houses"],
-        "aspects": astro_data["aspects"],
-        "additional_points": astro_data["additional_points"],
+        "planet_positions": astro_formatted["planet_positions"],
+        "houses": astro_formatted["houses"],
+        "aspects": astro_formatted["aspects"],
+        "additional_points": astro_formatted["additional_points"],
         "personal_request": payload.personal_request or "",
-        "questionnaire_answers": ", ".join(payload.questionnaire_answers),
+        "questionnaire_answers": _format_questionnaire_answers(payload.questionnaire_answers),
     }
 
 
@@ -34,12 +46,12 @@ def generate_product(payload: GenerateRequest, store: GenerationStore | None = N
             birth_city=payload.birth_city,
         )
     )
-    astro_structured = astro_response.model_dump()
+    astro_structured = astro_response
     astro_formatted = astro_response.formatted
 
     final_prompt, product = build_prompt(
         payload.product_type,
-        _build_prompt_variables(payload, astro_structured),
+        _build_prompt_variables(payload, astro_formatted.model_dump()),
     )
     generated_text = generate_text(
         prompt=final_prompt,
@@ -78,7 +90,7 @@ def generate_product(payload: GenerateRequest, store: GenerationStore | None = N
         status=record.status,
         product_type=record.product_type,
         user_data=record.user_data,
-        astro_data=record.astro_data_formatted,
+        astro_data=record.astro_data_structured,
         generated_text=record.generated_text,
         pdf_template_key=record.pdf_template_key,
     )

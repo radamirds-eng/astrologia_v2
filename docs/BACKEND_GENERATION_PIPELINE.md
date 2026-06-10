@@ -1,6 +1,6 @@
 # Backend Generation Pipeline
 
-BE-01 establishes the first product generation foundation inside the existing FastAPI backend.
+BE-02 extends the FastAPI backend with a real local Astro Engine MVP while preserving the BE-01 product generation foundation.
 
 ## Runtime Choice
 
@@ -31,12 +31,50 @@ USER_FORM
 - Backend returns structured generation output plus `pdf_template_key`.
 - Frontend is responsible for PDF generation and file download.
 
-## BE-01 Temporary Implementations
+## Engine Modes
 
-- `ASTRO_ENGINE_MODE=dev` uses a deterministic mock astro engine with the future response shape.
+- `ASTRO_ENGINE_MODE=dev` uses a deterministic development engine for local development and schema-safe tests.
+- `ASTRO_ENGINE_MODE=real` uses local Swiss Ephemeris calculations through `pyswisseph` in Moshier mode.
 - `AI_PROVIDER=mock` is the default and returns deterministic development text.
 - `AI_PROVIDER=openai` can be enabled later with `OPENAI_API_KEY`.
 - JSON storage at `backend/data/generations.json` is MVP-only and not production persistence.
+
+## Real Astro Engine MVP
+
+Real mode currently performs:
+
+- local city resolution from a bundled dictionary
+- timezone-aware local-to-UTC conversion using `zoneinfo`
+- Julian Day calculation
+- 10 required planet positions
+- 12 Placidus houses
+- planet-to-house assignment
+- basic aspects with a 6-degree orb
+- additional points: Ascendant, Midheaven, North Node, South Node, Lilith, and Part of Fortune
+
+Prompt generation uses only the formatted astro blocks from the backend response. AI still does not calculate astrology.
+
+## Local City Dictionary
+
+Bundled city coverage in BE-02:
+
+- Москва / Moscow
+- Санкт-Петербург / Saint Petersburg
+- Киев / Kyiv
+- Минск / Minsk
+- Алматы / Almaty
+- Ереван / Yerevan
+- Тбилиси / Tbilisi
+- Баку / Baku
+- Стамбул / Istanbul
+- Рим / Rome
+- Милан / Milan
+- Турин / Turin
+- Париж / Paris
+- Лондон / London
+- Нью-Йорк / New York
+- Лос-Анджелес / Los Angeles
+- Дубай / Dubai
 
 ## Supported Product Types
 
@@ -56,8 +94,15 @@ USER_FORM
 
 ## Explicit Non-Goals
 
-- No real Swiss Ephemeris or production astrology engine in BE-01
+- No external geocoding API
 - No payments
 - No Telegram runtime
 - No backend PDF generation
 - No production readiness claim
+
+## Known Limitations
+
+- Real mode depends on bundled local calculations only; it does not call external city or astrology APIs.
+- Chiron is not returned in current real mode because `pyswisseph` Moshier mode requires additional Swiss Ephemeris files for that point. The backend does not fake Chiron values.
+- JSON storage remains MVP-only.
+- Frontend PDF generation remains outside the backend.

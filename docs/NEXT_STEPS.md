@@ -10,9 +10,9 @@ Polish visual design, themes, cards, buttons, and animations in `apps/miniapp`. 
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 3. Backend Generation Engine (BE-02)
+## 3. Astro Precision and Ephemeris Data (BE-03)
 
-Replace the BE-01 dev/mock astro engine with a real astrology calculation service, preserve the current response contract, and keep AI separate from astro computation.
+Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
 ## 4. Backend API Contract Finalization
 
@@ -40,4 +40,4 @@ Funnel event ingestion, storage, and creator dashboard queries.
 
 ## Priority Recommendation
 
-Start with **#3 Backend Generation Engine (BE-02)** next, because BE-01 now defines the product contract, mock astro shape, prompt pipeline, and storage seam that the real engine should plug into.
+Start with **#3 Astro Precision and Ephemeris Data (BE-03)** next, because BE-02 now establishes the real local calculation seam, but still needs bundled ephemeris data to broaden object coverage and reduce documented limitations.

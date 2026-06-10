@@ -36,7 +36,59 @@ class AstroCalculateRequest(BaseModel):
         return value.strip()
 
 
-class AstroData(BaseModel):
+class BirthData(BaseModel):
+    birth_date: str
+    birth_time: str
+    birth_city: str
+    country: str
+    latitude: float
+    longitude: float
+    timezone: str
+    utc_datetime: str
+    julian_day: float
+
+
+class PlanetPosition(BaseModel):
+    planet: str
+    sign: str
+    degree: int
+    minute: int
+    longitude: float
+    house: int
+    is_retrograde: bool
+    formatted: str
+
+
+class HousePosition(BaseModel):
+    house: int
+    sign: str
+    degree: int
+    minute: int
+    longitude: float
+    formatted: str
+
+
+class Aspect(BaseModel):
+    planet_1: str
+    planet_2: str
+    aspect: str
+    exact_angle: int
+    orb_degree: int
+    orb_minute: int
+    formatted: str
+
+
+class AdditionalPoint(BaseModel):
+    name: str
+    sign: str
+    degree: int
+    minute: int
+    longitude: float
+    is_retrograde: bool = False
+    formatted: str
+
+
+class AstroFormattedBlocks(BaseModel):
     planet_positions: str
     houses: str
     aspects: str
@@ -45,9 +97,9 @@ class AstroData(BaseModel):
 
 class AstroCalculateResponse(BaseModel):
     status: str
-    birth_data: AstroCalculateRequest
-    planet_positions: str
-    houses: str
-    aspects: str
-    additional_points: str
-    formatted: AstroData
+    birth_data: BirthData
+    planet_positions: list[PlanetPosition]
+    houses: list[HousePosition]
+    aspects: list[Aspect]
+    additional_points: list[AdditionalPoint]
+    formatted: AstroFormattedBlocks

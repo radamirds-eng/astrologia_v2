@@ -4,13 +4,13 @@ Python FastAPI backend foundation for the Astro Platform monorepo.
 
 ## Status
 
-This backend now includes the BE-01 product generation foundation. It still avoids production claims and uses development-only seams for astrology calculation, AI generation, and persistence.
+This backend now includes the BE-02 product generation foundation with a real local Astro Engine MVP. It still avoids production claims and keeps AI generation, astrology calculation, and persistence as clearly separated seams.
 
 ## Endpoints
 
 - `GET /health` — simple liveness check
 - `GET /api/platform/status` — platform readiness placeholder
-- `POST /api/astro/calculate` — contract-shaped dev/mock astro calculation
+- `POST /api/astro/calculate` — contract-shaped astro calculation in `dev` or `real` mode
 - `POST /api/generate` — validated generation flow with product registry, prompt engine, and AI provider abstraction
 - `GET /api/generations/{id}` — saved generation record retrieval
 
@@ -29,6 +29,8 @@ pip install -e ".[dev]"
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
+The backend depends on `pyswisseph` for the local real-mode astro engine.
+
 ## Environment
 
 Relevant backend env vars:
@@ -38,7 +40,7 @@ Relevant backend env vars:
 - `PROMPTS_DIR=backend/prompts`
 - `EXAMPLES_DIR=backend/examples`
 - `GENERATIONS_STORAGE=backend/data/generations.json`
-- `ASTRO_ENGINE_MODE=dev`
+- `ASTRO_ENGINE_MODE=dev|real`
 
 ## Tests
 
@@ -57,7 +59,8 @@ python -m pytest
 
 ## Current Limitations
 
-- Dev/mock astro engine only
 - Mock AI provider by default
 - JSON file storage only
 - Frontend PDF generation only; no backend PDF rendering
+- Real mode uses a bundled city dictionary only; no external geocoding API
+- Chiron is omitted in current real mode because Moshier mode does not provide it without extra Swiss Ephemeris files

@@ -1,4 +1,21 @@
 export * from "./shared";
 export * from "./miniapp";
 export * from "./creator";
-export * from "./generation";
+export type {
+  AdditionalPoint,
+  Aspect,
+  AstroCalculateRequest,
+  AstroCalculateResponse,
+  AstroFormattedBlocks,
+  BirthData as AstroBirthData,
+  GenerateRequest,
+  GenerateResponse,
+  Gender,
+  GenerationRecord,
+  HousePosition,
+  Language,
+  PlanetPosition,
+  ProductType,
+  QuestionnaireAnswer,
+  UserData,
+} from "./generation";

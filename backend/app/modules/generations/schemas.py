@@ -4,7 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, Field, model_validator
 
 from app.core.errors import AppError
-from app.modules.astro_engine.schemas import AstroCalculateRequest, AstroData
+from app.modules.astro_engine.schemas import AstroCalculateRequest, AstroCalculateResponse, AstroFormattedBlocks
 from app.modules.products import PRODUCT_REGISTRY
 
 ProductType = Literal[
@@ -16,6 +16,17 @@ ProductType = Literal[
 ]
 Gender = Literal["male", "female", "not_specified"]
 Language = Literal["ru", "en"]
+
+
+class QuestionnaireAnswer(BaseModel):
+    question: str
+    answer: str
+
+    @model_validator(mode="after")
+    def validate_item(self) -> "QuestionnaireAnswer":
+        if not self.question.strip() or not self.answer.strip():
+            raise AppError("MISSING_REQUIRED_FIELD", "questionnaire_answers items must include question and answer", 400)
+        return self
 
 
 class UserData(BaseModel):
@@ -36,7 +47,7 @@ class GenerateRequest(BaseModel):
     product_type: str
     language: str
     personal_request: str | None = None
-    questionnaire_answers: list[str] = Field(default_factory=list)
+    questionnaire_answers: list[QuestionnaireAnswer] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def validate_request(self) -> "GenerateRequest":
@@ -80,7 +91,7 @@ class GenerateResponse(BaseModel):
     status: str
     product_type: ProductType
     user_data: UserData
-    astro_data: AstroData
+    astro_data: AstroCalculateResponse
     generated_text: str
     pdf_template_key: str
 
@@ -90,8 +101,8 @@ class GenerationRecord(BaseModel):
     status: str
     product_type: ProductType
     user_data: UserData
-    astro_data_structured: dict
-    astro_data_formatted: AstroData
+    astro_data_structured: AstroCalculateResponse
+    astro_data_formatted: AstroFormattedBlocks
     prompt_file: str
     example_files: list[str]
     final_prompt: str
