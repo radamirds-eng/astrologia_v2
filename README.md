@@ -4,7 +4,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 
 - **Mini App** (`apps/miniapp`) — mobile-first end-user reading experience (Telegram Mini App foundation)
 - **Creator Panel** (`apps/creator-panel`) — creator dashboard with demo data adapters
-- **Backend** (`backend/`) — shared Python FastAPI platform API with BE-02 real astro engine MVP
+- **Backend** (`backend/`) — shared Python FastAPI platform API with BE-03 generation lifecycle and persistence hardening
 - **API Contracts** (`packages/api-contracts`) — shared TypeScript DTOs for frontend/backend alignment
 
 ## Monorepo Structure
@@ -27,7 +27,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
 | Creator Panel | Runnable Next.js dashboard with demo data adapters |
-| Backend | Health endpoints plus BE-02 generation foundation with real/dev astro modes |
+| Backend | Health endpoints plus BE-03 generation lifecycle, list/detail APIs, and real/dev astro modes |
 | API Contracts | Shared DTOs including product generation contracts |
 
 ## Local Development
@@ -49,14 +49,15 @@ The backend now includes:
 
 - `POST /api/astro/calculate`
 - `POST /api/generate`
+- `GET /api/generations`
 - `GET /api/generations/{id}`
 
-BE-02 currently uses:
+BE-03 currently uses:
 
 - a real local astro engine in `ASTRO_ENGINE_MODE=real`
 - a deterministic development engine in `ASTRO_ENGINE_MODE=dev`
 - a mock AI provider by default
-- JSON generation storage
+- JSON generation storage with atomic writes and persisted failed records
 
 The real astro engine depends on `pyswisseph`, a bundled local city dictionary, and backend-owned formatted astro blocks for prompt injection.
 

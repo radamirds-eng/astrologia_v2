@@ -1,6 +1,6 @@
 # Backend Generation Pipeline
 
-BE-02 extends the FastAPI backend with a real local Astro Engine MVP while preserving the BE-01 product generation foundation.
+BE-03 hardens the generation API contract and MVP persistence layer on top of the BE-02 real local Astro Engine.
 
 ## Runtime Choice
 
@@ -28,8 +28,39 @@ USER_FORM
 - Backend validates request fields and product requirements.
 - Backend selects prompt and example files by `product_type`.
 - Backend injects `user_data`, `astro_data`, `personal_request`, `questionnaire_answers`, and `example_text`.
-- Backend returns structured generation output plus `pdf_template_key`.
+- Backend returns frontend-friendly generation output plus `pdf_template_key`.
 - Frontend is responsible for PDF generation and file download.
+
+## Generation Response Shape
+
+`POST /api/generate` now returns:
+
+- `generation_id`
+- `status`
+- `product_type`
+- `user_data`
+- `astro_data.structured` as the full astro calculation response
+- `astro_data.formatted` as prompt/PDF-ready formatted blocks
+- `generated_text`
+- `pdf_template_key`
+
+The API no longer returns the raw astro calculation object directly at `astro_data`; it is now wrapped into `structured` and `formatted`.
+
+## Generation Lifecycle
+
+Generation records now move through explicit statuses:
+
+- `created`
+- `validating`
+- `calculating_astro`
+- `astro_calculated`
+- `building_prompt`
+- `prompt_built`
+- `generating_text`
+- `completed`
+- `failed`
+
+The API remains synchronous for now, but the persisted record keeps the lifecycle for future async execution and debugging.
 
 ## Engine Modes
 
@@ -53,6 +84,17 @@ Real mode currently performs:
 - additional points: Ascendant, Midheaven, North Node, South Node, Lilith, and Part of Fortune
 
 Prompt generation uses only the formatted astro blocks from the backend response. AI still does not calculate astrology.
+
+## Persistence Behavior
+
+Generation persistence now:
+
+- creates a record as early as possible
+- updates status before each major stage
+- stores `completed_at` for successful runs
+- stores `failed_at` and an `{ error_code, message, stage }` object for failed runs
+- writes JSON storage atomically through a temporary file + replace
+- returns `GENERATION_STORAGE_FAILED` for invalid or unwritable JSON storage
 
 ## Local City Dictionary
 
@@ -88,9 +130,14 @@ Bundled city coverage in BE-02:
 
 - `POST /api/astro/calculate`
 - `POST /api/generate`
+- `GET /api/generations`
 - `GET /api/generations/{id}`
 - `GET /health`
 - `GET /api/platform/status`
+
+`GET /api/generations` returns a lightweight list for operational/debugging use. It intentionally omits `final_prompt`.
+
+`GET /api/generations/{id}` still returns the full record, including `final_prompt`, for backend/dev workflows. In production, that field must not be exposed to unauthenticated users.
 
 ## Explicit Non-Goals
 
@@ -104,5 +151,5 @@ Bundled city coverage in BE-02:
 
 - Real mode depends on bundled local calculations only; it does not call external city or astrology APIs.
 - Chiron is not returned in current real mode because `pyswisseph` Moshier mode requires additional Swiss Ephemeris files for that point. The backend does not fake Chiron values.
-- JSON storage remains MVP-only.
+- JSON storage remains MVP-only and is not a substitute for database-backed concurrency or audit storage.
 - Frontend PDF generation remains outside the backend.

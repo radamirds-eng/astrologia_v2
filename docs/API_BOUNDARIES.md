@@ -67,13 +67,14 @@ Webhook endpoints belong on the backend only. Frontend apps must never receive p
 
 ## Generation Foundation API
 
-BE-02 keeps the backend-only product generation foundation and upgrades astrology calculation:
+BE-03 keeps the backend-only product generation foundation, upgrades astrology calculation, and stabilizes generation persistence:
 
 - `POST /api/astro/calculate` performs contract-shaped astro calculation through either the dev engine or the local real engine
-- `POST /api/generate` validates product requests, builds prompts, calls the configured AI provider, and returns frontend PDF inputs
-- `GET /api/generations/{id}` retrieves the saved generation record from JSON storage
+- `POST /api/generate` validates product requests, builds prompts, calls the configured AI provider, persists lifecycle states, and returns frontend PDF inputs
+- `GET /api/generations` returns lightweight generation records for operational/debugging views
+- `GET /api/generations/{id}` retrieves the full saved generation record from JSON storage
 
-The generation backend is responsible for prompt selection, questionnaire formatting, and astro block injection. The frontend is responsible for PDF rendering.
+The generation backend is responsible for prompt selection, questionnaire formatting, astro block injection, lifecycle persistence, and failed-record storage. The frontend is responsible for PDF rendering.
 
 ## Contract Package
 
@@ -84,13 +85,14 @@ The generation backend is responsible for prompt selection, questionnaire format
 - `creator.ts` — profile, dashboard, finance, integration
 - `generation.ts` — product generation DTOs aligned with the FastAPI backend foundation
 
-These DTOs now include structured astro arrays, formatted astro blocks, and object-based questionnaire answers.
+These DTOs now include structured astro arrays, formatted astro blocks, object-based questionnaire answers, explicit generation statuses, error persistence, and list/detail record shapes.
 
 ## Current Limitations
 
 - Product generation uses JSON storage and supports `ASTRO_ENGINE_MODE=dev|real`
 - Real mode uses a bundled city dictionary and local Swiss Ephemeris calculations
 - Chiron is currently omitted in real mode unless additional ephemeris files are bundled locally
+- `GET /api/generations/{id}` currently exposes `final_prompt` for backend/dev workflows only and will need role-based restriction later
 - Mini app uses localStorage demo adapters
 - Creator panel uses demo adapters; API client mode is prepared but not connected to real endpoints
 - Platform backend direction is Python FastAPI in `backend/`

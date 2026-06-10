@@ -9,6 +9,17 @@ export type Gender = "male" | "female" | "not_specified";
 
 export type Language = "ru" | "en";
 
+export type GenerationStatus =
+  | "created"
+  | "validating"
+  | "calculating_astro"
+  | "astro_calculated"
+  | "building_prompt"
+  | "prompt_built"
+  | "generating_text"
+  | "completed"
+  | "failed";
+
 export type QuestionnaireAnswer = {
   question: string;
   answer: string;
@@ -110,29 +121,55 @@ export type AstroCalculateResponse = {
   formatted: AstroFormattedBlocks;
 };
 
+export type GenerationError = {
+  error_code: string;
+  message: string;
+  stage: string;
+};
+
+export type GenerationAstroData = {
+  structured: AstroCalculateResponse;
+  formatted: AstroFormattedBlocks;
+};
+
 export type GenerateResponse = {
   generation_id: string;
-  status: string;
+  status: GenerationStatus;
   product_type: ProductType;
   user_data: UserData;
-  astro_data: AstroCalculateResponse;
+  astro_data: GenerationAstroData;
   generated_text: string;
   pdf_template_key: string;
 };
 
 export type GenerationRecord = {
   id: string;
-  status: string;
+  status: GenerationStatus;
   product_type: ProductType;
   user_data: UserData;
-  astro_data_structured: AstroCalculateResponse;
-  astro_data_formatted: AstroFormattedBlocks;
-  prompt_file: string;
+  astro_data: GenerationAstroData | null;
+  prompt_file: string | null;
   example_files: string[];
-  final_prompt: string;
-  generated_text: string;
-  pdf_template_key: string;
-  error: string | null;
+  final_prompt: string | null;
+  generated_text: string | null;
+  pdf_template_key: string | null;
+  error: GenerationError | null;
   created_at: string;
   updated_at: string;
+  completed_at: string | null;
+  failed_at: string | null;
+};
+
+export type GenerationListItem = {
+  id: string;
+  status: GenerationStatus;
+  product_type: ProductType;
+  created_at: string;
+  updated_at: string;
+  completed_at: string | null;
+  failed_at: string | null;
+};
+
+export type GenerationListResponse = {
+  items: GenerationListItem[];
 };

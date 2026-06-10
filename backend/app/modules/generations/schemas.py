@@ -16,6 +16,17 @@ ProductType = Literal[
 ]
 Gender = Literal["male", "female", "not_specified"]
 Language = Literal["ru", "en"]
+GenerationStatus = Literal[
+    "created",
+    "validating",
+    "calculating_astro",
+    "astro_calculated",
+    "building_prompt",
+    "prompt_built",
+    "generating_text",
+    "completed",
+    "failed",
+]
 
 
 class QuestionnaireAnswer(BaseModel):
@@ -25,7 +36,11 @@ class QuestionnaireAnswer(BaseModel):
     @model_validator(mode="after")
     def validate_item(self) -> "QuestionnaireAnswer":
         if not self.question.strip() or not self.answer.strip():
-            raise AppError("MISSING_REQUIRED_FIELD", "questionnaire_answers items must include question and answer", 400)
+            raise AppError(
+                "MISSING_REQUIRED_FIELD",
+                "questionnaire_answers items must include question and answer",
+                400,
+            )
         return self
 
 
@@ -86,32 +101,58 @@ class GenerateRequest(BaseModel):
         return self
 
 
+class GenerationError(BaseModel):
+    error_code: str
+    message: str
+    stage: str
+
+
+class GenerationAstroData(BaseModel):
+    structured: AstroCalculateResponse
+    formatted: AstroFormattedBlocks
+
+
 class GenerateResponse(BaseModel):
     generation_id: str
-    status: str
+    status: GenerationStatus
     product_type: ProductType
     user_data: UserData
-    astro_data: AstroCalculateResponse
+    astro_data: GenerationAstroData
     generated_text: str
     pdf_template_key: str
 
 
 class GenerationRecord(BaseModel):
     id: str
-    status: str
+    status: GenerationStatus
     product_type: ProductType
     user_data: UserData
-    astro_data_structured: AstroCalculateResponse
-    astro_data_formatted: AstroFormattedBlocks
-    prompt_file: str
+    astro_data: GenerationAstroData | None
+    prompt_file: str | None
     example_files: list[str]
-    final_prompt: str
-    generated_text: str
-    pdf_template_key: str
-    error: str | None = None
+    final_prompt: str | None
+    generated_text: str | None
+    pdf_template_key: str | None
+    error: GenerationError | None = None
     created_at: str
     updated_at: str
+    completed_at: str | None
+    failed_at: str | None
 
     @classmethod
     def timestamp(cls) -> str:
         return datetime.now(UTC).isoformat().replace("+00:00", "Z")
+
+
+class GenerationListItem(BaseModel):
+    id: str
+    status: GenerationStatus
+    product_type: ProductType
+    created_at: str
+    updated_at: str
+    completed_at: str | None
+    failed_at: str | None
+
+
+class GenerationListResponse(BaseModel):
+    items: list[GenerationListItem]

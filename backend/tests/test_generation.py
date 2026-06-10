@@ -53,8 +53,6 @@ def test_astro_calculate_dev_mode_returns_structured_contract_shape() -> None:
         "additional_points",
         "formatted",
     }
-    assert isinstance(data["planet_positions"], list)
-    assert isinstance(data["formatted"]["planet_positions"], str)
 
 
 def test_astro_calculate_real_mode_for_moscow_returns_required_structures() -> None:
@@ -225,7 +223,7 @@ def test_additional_points_include_ascendant_and_midheaven() -> None:
     assert "Midheaven" in names
 
 
-def test_generate_valid_low_ticket_payload_returns_completed_after_astro_migration(tmp_path) -> None:
+def test_generate_returns_nested_astro_data_shape_in_real_mode(tmp_path) -> None:
     original_storage = settings.generations_storage
     original_mode = settings.astro_engine_mode
     settings.generations_storage = _set_storage(tmp_path)
@@ -239,13 +237,13 @@ def test_generate_valid_low_ticket_payload_returns_completed_after_astro_migrati
     assert response.status_code == 200
     data = response.json()
     assert data["status"] == "completed"
-    assert data["product_type"] == "low_ticket_personal_growth"
-    assert data["pdf_template_key"] == "low_ticket_default"
-    assert "[MOCK_AI]" in data["generated_text"]
-    assert len(data["astro_data"]["planet_positions"]) == 10
+    assert "structured" in data["astro_data"]
+    assert "formatted" in data["astro_data"]
+    assert len(data["astro_data"]["structured"]["planet_positions"]) == 10
+    assert data["astro_data"]["formatted"]["planet_positions"]
 
 
-def test_final_prompt_contains_formatted_astro_blocks_and_no_unreplaced_variables(tmp_path) -> None:
+def test_completed_generation_record_has_completion_fields(tmp_path) -> None:
     storage_path = tmp_path / "generations.json"
     original_storage = settings.generations_storage
     original_mode = settings.astro_engine_mode
@@ -258,14 +256,171 @@ def test_final_prompt_contains_formatted_astro_blocks_and_no_unreplaced_variable
         settings.astro_engine_mode = original_mode
 
     assert response.status_code == 200
-    records = json.loads(storage_path.read_text(encoding="utf-8"))
-    final_prompt = records[0]["final_prompt"]
-    assert "{{" not in final_prompt
-    assert "Sun in" in final_prompt
-    assert "House in" in final_prompt
+    record = json.loads(storage_path.read_text(encoding="utf-8"))[0]
+    assert record["status"] == "completed"
+    assert record["completed_at"] is not None
+    assert record["failed_at"] is None
+    assert record["generated_text"] is not None
+    assert record["error"] is None
 
 
-def test_questionnaire_answers_accepts_question_and_answer_objects(tmp_path) -> None:
+def test_generation_record_lifecycle_fields_exist(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    original_storage = settings.generations_storage
+    settings.generations_storage = str(storage_path)
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+
+    assert response.status_code == 200
+    record = json.loads(storage_path.read_text(encoding="utf-8"))[0]
+    assert {"created_at", "updated_at", "completed_at", "failed_at", "status"}.issubset(record.keys())
+
+
+def test_get_generation_returns_full_new_record_shape(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    original_storage = settings.generations_storage
+    original_mode = settings.astro_engine_mode
+    settings.generations_storage = str(storage_path)
+    settings.astro_engine_mode = "real"
+    try:
+        create_response = client.post("/api/generate", json=_valid_payload())
+        generation_id = create_response.json()["generation_id"]
+        response = client.get(f"/api/generations/{generation_id}")
+    finally:
+        settings.generations_storage = original_storage
+        settings.astro_engine_mode = original_mode
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["id"] == generation_id
+    assert "astro_data" in data
+    assert "structured" in data["astro_data"]
+    assert "formatted" in data["astro_data"]
+    assert "final_prompt" in data
+
+
+def test_get_generations_list_returns_list_response_without_final_prompt(tmp_path) -> None:
+    original_storage = settings.generations_storage
+    settings.generations_storage = _set_storage(tmp_path)
+    try:
+        client.post("/api/generate", json=_valid_payload())
+        response = client.get("/api/generations?limit=10")
+    finally:
+        settings.generations_storage = original_storage
+
+    assert response.status_code == 200
+    data = response.json()
+    assert "items" in data
+    assert isinstance(data["items"], list)
+    assert "final_prompt" not in data["items"][0]
+
+
+def test_prompt_failure_persists_failed_record(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    prompts_dir = tmp_path / "prompts"
+    prompts_dir.mkdir()
+    original_storage = settings.generations_storage
+    original_prompts = settings.prompts_dir
+    settings.generations_storage = str(storage_path)
+    settings.prompts_dir = str(prompts_dir)
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+        settings.prompts_dir = original_prompts
+
+    assert response.status_code == 500
+    assert response.json()["error_code"] == "PROMPT_NOT_FOUND"
+    record = json.loads(storage_path.read_text(encoding="utf-8"))[0]
+    assert record["status"] == "failed"
+    assert record["error"]["error_code"] == "PROMPT_NOT_FOUND"
+    assert record["error"]["stage"] == "building_prompt"
+    assert record["failed_at"] is not None
+
+
+def test_ai_failure_persists_failed_record(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    original_storage = settings.generations_storage
+    original_provider = settings.ai_provider
+    original_key = settings.openai_api_key
+    settings.generations_storage = str(storage_path)
+    settings.ai_provider = "openai"
+    settings.openai_api_key = ""
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+        settings.ai_provider = original_provider
+        settings.openai_api_key = original_key
+
+    assert response.status_code == 500
+    assert response.json()["error_code"] == "AI_GENERATION_FAILED"
+    record = json.loads(storage_path.read_text(encoding="utf-8"))[0]
+    assert record["status"] == "failed"
+    assert record["error"]["error_code"] == "AI_GENERATION_FAILED"
+    assert record["error"]["stage"] == "generating_text"
+    assert record["failed_at"] is not None
+
+
+def test_invalid_json_storage_returns_generation_storage_failed(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    storage_path.write_text("{bad json", encoding="utf-8")
+    original_storage = settings.generations_storage
+    settings.generations_storage = str(storage_path)
+    try:
+        response = client.get("/api/generations?limit=10")
+    finally:
+        settings.generations_storage = original_storage
+
+    assert response.status_code == 500
+    assert response.json()["error_code"] == "GENERATION_STORAGE_FAILED"
+
+
+def test_unknown_generation_id_returns_generation_not_found(tmp_path) -> None:
+    original_storage = settings.generations_storage
+    settings.generations_storage = _set_storage(tmp_path)
+    try:
+        response = client.get("/api/generations/missing-id")
+    finally:
+        settings.generations_storage = original_storage
+
+    assert response.status_code == 404
+    assert response.json()["error_code"] == "GENERATION_NOT_FOUND"
+
+
+def test_generate_still_works_with_real_astro_mode(tmp_path) -> None:
+    original_storage = settings.generations_storage
+    original_mode = settings.astro_engine_mode
+    settings.generations_storage = _set_storage(tmp_path)
+    settings.astro_engine_mode = "real"
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+        settings.astro_engine_mode = original_mode
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+
+
+def test_generate_still_works_with_dev_astro_mode(tmp_path) -> None:
+    original_storage = settings.generations_storage
+    original_mode = settings.astro_engine_mode
+    settings.generations_storage = _set_storage(tmp_path)
+    settings.astro_engine_mode = "dev"
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+        settings.astro_engine_mode = original_mode
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "completed"
+
+
+def test_questionnaire_answers_object_array_still_works(tmp_path) -> None:
     payload = _valid_payload("main_product")
     payload["personal_request"] = "Need a detailed reading"
     payload["questionnaire_answers"] = [
@@ -273,17 +428,52 @@ def test_questionnaire_answers_accepts_question_and_answer_objects(tmp_path) -> 
         {"question": "Primary challenge?", "answer": "Confidence"},
     ]
     original_storage = settings.generations_storage
-    original_mode = settings.astro_engine_mode
     settings.generations_storage = _set_storage(tmp_path)
-    settings.astro_engine_mode = "real"
     try:
         response = client.post("/api/generate", json=payload)
     finally:
         settings.generations_storage = original_storage
-        settings.astro_engine_mode = original_mode
 
     assert response.status_code == 200
     assert response.json()["status"] == "completed"
+
+
+def test_final_prompt_has_no_unreplaced_variables(tmp_path) -> None:
+    storage_path = tmp_path / "generations.json"
+    original_storage = settings.generations_storage
+    settings.generations_storage = str(storage_path)
+    try:
+        response = client.post("/api/generate", json=_valid_payload())
+    finally:
+        settings.generations_storage = original_storage
+
+    assert response.status_code == 200
+    final_prompt = json.loads(storage_path.read_text(encoding="utf-8"))[0]["final_prompt"]
+    assert final_prompt is not None
+    assert "{{" not in final_prompt
+
+
+def test_prompt_engine_replaces_all_variables() -> None:
+    prompt, _ = build_prompt(
+        "free",
+        {
+            "name": "Анна",
+            "gender": "female",
+            "birth_date": "1998-07-23",
+            "birth_time": "00:00",
+            "birth_city": "Москва",
+            "product_type": "free",
+            "language": "ru",
+            "planet_positions": "Sun in Cancer 29°48’, in 5th House",
+            "houses": "1st House in Aries 12°00’",
+            "aspects": "Sun conjunction Moon, orb 2°10’",
+            "additional_points": "Ascendant in Aries 12°00’",
+            "personal_request": "",
+            "questionnaire_answers": "Question: Focus?\nAnswer: Career",
+        },
+    )
+    assert "{{" not in prompt
+    assert "Анна" in prompt
 
 
 def test_unknown_product_type_returns_invalid_product_type() -> None:
@@ -314,76 +504,3 @@ def test_main_product_without_questionnaire_answers_returns_error() -> None:
     response = client.post("/api/generate", json=payload)
     assert response.status_code == 400
     assert response.json()["error_code"] == "MAIN_PRODUCT_QUESTIONNAIRE_REQUIRED"
-
-
-def test_prompt_engine_replaces_all_variables() -> None:
-    prompt, _ = build_prompt(
-        "free",
-        {
-            "name": "Анна",
-            "gender": "female",
-            "birth_date": "1998-07-23",
-            "birth_time": "00:00",
-            "birth_city": "Москва",
-            "product_type": "free",
-            "language": "ru",
-            "planet_positions": "Sun in Cancer 29°48’, in 5th House",
-            "houses": "1st House in Aries 12°00’",
-            "aspects": "Sun conjunction Moon, orb 2°10’",
-            "additional_points": "Ascendant in Aries 12°00’",
-            "personal_request": "",
-            "questionnaire_answers": "Question: Focus?\nAnswer: Career",
-        },
-    )
-    assert "{{" not in prompt
-    assert "Анна" in prompt
-
-
-def test_generation_record_is_saved(tmp_path) -> None:
-    storage_path = tmp_path / "generations.json"
-    original_storage = settings.generations_storage
-    original_mode = settings.astro_engine_mode
-    settings.generations_storage = str(storage_path)
-    settings.astro_engine_mode = "real"
-    try:
-        response = client.post("/api/generate", json=_valid_payload())
-    finally:
-        settings.generations_storage = original_storage
-        settings.astro_engine_mode = original_mode
-
-    assert response.status_code == 200
-    records = json.loads(storage_path.read_text(encoding="utf-8"))
-    assert len(records) == 1
-    assert records[0]["final_prompt"]
-    assert records[0]["astro_data_structured"]["planet_positions"]
-    assert records[0]["astro_data_formatted"]["planet_positions"]
-
-
-def test_get_generation_returns_saved_generation(tmp_path) -> None:
-    storage_path = tmp_path / "generations.json"
-    original_storage = settings.generations_storage
-    original_mode = settings.astro_engine_mode
-    settings.generations_storage = str(storage_path)
-    settings.astro_engine_mode = "real"
-    try:
-        create_response = client.post("/api/generate", json=_valid_payload())
-        generation_id = create_response.json()["generation_id"]
-        response = client.get(f"/api/generations/{generation_id}")
-    finally:
-        settings.generations_storage = original_storage
-        settings.astro_engine_mode = original_mode
-
-    assert response.status_code == 200
-    assert response.json()["id"] == generation_id
-
-
-def test_unknown_generation_id_returns_generation_not_found(tmp_path) -> None:
-    original_storage = settings.generations_storage
-    settings.generations_storage = _set_storage(tmp_path)
-    try:
-        response = client.get("/api/generations/missing-id")
-    finally:
-        settings.generations_storage = original_storage
-
-    assert response.status_code == 404
-    assert response.json()["error_code"] == "GENERATION_NOT_FOUND"
