@@ -5,7 +5,7 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 - **Mini App** (`apps/miniapp`) — mobile-first end-user reading experience (Telegram Mini App foundation)
 - **Creator Panel** (`apps/creator-panel`) — creator dashboard with demo data adapters
 - **Backend** (`backend/`) — shared Python FastAPI platform API with BE-03 generation lifecycle and persistence hardening
-- **API Contracts** (`packages/api-contracts`) — shared TypeScript DTOs for frontend/backend alignment
+- **API Contracts** (`packages/api-contracts`) — shared TypeScript DTOs and lightweight helpers for frontend/backend alignment
 
 ## Monorepo Structure
 
@@ -27,8 +27,8 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
 | Creator Panel | Runnable Next.js dashboard with demo data adapters |
-| Backend | Health endpoints plus BE-03 generation lifecycle, list/detail APIs, and real/dev astro modes |
-| API Contracts | Shared DTOs including product generation contracts |
+| Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, and real/dev astro modes |
+| API Contracts | Shared DTOs including product generation contracts and Mini App adapter helpers |
 
 ## Local Development
 
@@ -50,7 +50,8 @@ The backend now includes:
 - `POST /api/astro/calculate`
 - `POST /api/generate`
 - `GET /api/generations`
-- `GET /api/generations/{id}`
+- `GET /api/generations/{generation_id}`
+- `GET /api/miniapp/readiness`
 
 BE-03 currently uses:
 
@@ -62,6 +63,7 @@ BE-03 currently uses:
 The real astro engine depends on `pyswisseph`, a bundled local city dictionary, and backend-owned formatted astro blocks for prompt injection.
 
 Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
+Mini App API-mode integration guidance lives in [docs/MINIAPP_BACKEND_INTEGRATION.md](docs/MINIAPP_BACKEND_INTEGRATION.md).
 
 ## Checks
 

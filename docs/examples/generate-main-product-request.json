@@ -1,0 +1,16 @@
+{
+  "name": "Анна",
+  "birth_date": "1998-07-23",
+  "birth_time": "00:00",
+  "birth_city": "Москва",
+  "gender": "female",
+  "product_type": "main_product",
+  "language": "ru",
+  "personal_request": "Хочу понять предназначение и деньги",
+  "questionnaire_answers": [
+    {
+      "question": "В какой сфере сейчас главный запрос?",
+      "answer": "Карьера и деньги"
+    }
+  ]
+}

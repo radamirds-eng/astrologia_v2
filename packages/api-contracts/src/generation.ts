@@ -1,24 +1,30 @@
-export type ProductType =
-  | "free"
-  | "low_ticket_personal_growth"
-  | "low_ticket_money"
-  | "low_ticket_relationships"
-  | "main_product";
+export const PRODUCT_TYPES = [
+  "free",
+  "low_ticket_personal_growth",
+  "low_ticket_money",
+  "low_ticket_relationships",
+  "main_product",
+] as const;
+
+export type ProductType = (typeof PRODUCT_TYPES)[number];
 
 export type Gender = "male" | "female" | "not_specified";
 
 export type Language = "ru" | "en";
 
-export type GenerationStatus =
-  | "created"
-  | "validating"
-  | "calculating_astro"
-  | "astro_calculated"
-  | "building_prompt"
-  | "prompt_built"
-  | "generating_text"
-  | "completed"
-  | "failed";
+export const GENERATION_STATUSES = [
+  "created",
+  "validating",
+  "calculating_astro",
+  "astro_calculated",
+  "building_prompt",
+  "prompt_built",
+  "generating_text",
+  "completed",
+  "failed",
+] as const;
+
+export type GenerationStatus = (typeof GENERATION_STATUSES)[number];
 
 export type QuestionnaireAnswer = {
   question: string;
@@ -173,3 +179,19 @@ export type GenerationListItem = {
 export type GenerationListResponse = {
   items: GenerationListItem[];
 };
+
+export function isProductType(value: string): value is ProductType {
+  return PRODUCT_TYPES.includes(value as ProductType);
+}
+
+export function isGenerationStatus(value: string): value is GenerationStatus {
+  return GENERATION_STATUSES.includes(value as GenerationStatus);
+}
+
+export function isCompletedGeneration(response: GenerateResponse): boolean {
+  return response.status === "completed";
+}
+
+export function getGenerationResultText(response: GenerateResponse): string {
+  return response.generated_text;
+}

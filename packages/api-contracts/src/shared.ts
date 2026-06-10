@@ -5,10 +5,10 @@ export type ApiEnvelope<T> = {
 };
 
 export type ApiError = {
-  status?: "error";
-  code?: string;
-  error_code?: string;
+  status: "error";
+  error_code: string;
   message: string;
+  code?: string;
 };
 
 export type TenantId = string;

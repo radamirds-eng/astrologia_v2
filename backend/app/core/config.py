@@ -10,6 +10,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[2]
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
+    api_version: str = "0.1.0"
     app_env: str = "local"
     backend_port: int = 8000
     database_url: str = "postgresql://astro:astro@localhost:5432/astro_platform"
@@ -20,12 +21,17 @@ class Settings(BaseSettings):
     examples_dir: str = "backend/examples"
     generations_storage: str = "backend/data/generations.json"
     astro_engine_mode: str = "dev"
+    cors_allowed_origins: str = "http://localhost:3000,http://localhost:3001"
 
     def resolve_path(self, raw_path: str) -> Path:
         path = Path(raw_path)
         if path.is_absolute():
             return path
         return REPO_ROOT / path
+
+    @property
+    def cors_allowed_origins_list(self) -> list[str]:
+        return [origin.strip() for origin in self.cors_allowed_origins.split(",") if origin.strip()]
 
     @property
     def prompts_path(self) -> Path:

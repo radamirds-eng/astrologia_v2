@@ -1,6 +1,6 @@
 # Backend Generation Pipeline
 
-BE-03 hardens the generation API contract and MVP persistence layer on top of the BE-02 real local Astro Engine.
+BE-03 hardens the generation API contract and MVP persistence layer on top of the BE-02 real local Astro Engine. BE-04 keeps that flow synchronous while making the Mini App integration surface safer and clearer.
 
 ## Runtime Choice
 
@@ -29,6 +29,7 @@ USER_FORM
 - Backend selects prompt and example files by `product_type`.
 - Backend injects `user_data`, `astro_data`, `personal_request`, `questionnaire_answers`, and `example_text`.
 - Backend returns frontend-friendly generation output plus `pdf_template_key`.
+- Backend exposes a public readiness check and explicit CORS configuration for local frontend API mode.
 - Frontend is responsible for PDF generation and file download.
 
 ## Generation Response Shape
@@ -131,13 +132,27 @@ Bundled city coverage in BE-02:
 - `POST /api/astro/calculate`
 - `POST /api/generate`
 - `GET /api/generations`
-- `GET /api/generations/{id}`
+- `GET /api/generations/{generation_id}`
+- `GET /api/miniapp/readiness`
 - `GET /health`
 - `GET /api/platform/status`
 
 `GET /api/generations` returns a lightweight list for operational/debugging use. It intentionally omits `final_prompt`.
 
-`GET /api/generations/{id}` still returns the full record, including `final_prompt`, for backend/dev workflows. In production, that field must not be exposed to unauthenticated users.
+`GET /api/generations/{generation_id}` still returns the full record, including `final_prompt`, for backend/dev workflows. In production, that field must not be exposed to unauthenticated users.
+
+## Mini App Integration Readiness
+
+- The backend remains synchronous in BE-04; no async job orchestration is introduced yet.
+- `NEXT_PUBLIC_DATA_SOURCE=demo|api` remains a frontend concern, but the backend now documents the API mode contract.
+- `GET /api/miniapp/readiness` can be used before switching the Mini App to API mode.
+- The backend continues to support `AI_PROVIDER=mock` for deterministic demo/dev integration.
+
+## CORS
+
+- `CORS_ALLOWED_ORIGINS` is parsed as a comma-separated list.
+- Default local development origins are `http://localhost:3000` and `http://localhost:3001`.
+- Production deployments should set explicit trusted frontend origins and should not use wildcard CORS by default.
 
 ## Explicit Non-Goals
 
