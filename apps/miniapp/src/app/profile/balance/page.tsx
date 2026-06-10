@@ -3,7 +3,13 @@
 import { useState } from "react";
 import { FooterActionBar, PageBlock, ScreenHeader } from "@/components/miniapp/Wireframe";
 import { getBalanceAmount, getTransactions, saveBalanceAmount } from "@/features/miniapp/state";
-import { getBalancePresets, getMiniAppCopy, getPaymentMethods, getProviderNote } from "@/features/miniapp/runtime";
+import {
+  getBalancePresets,
+  getMiniAppCopy,
+  getPaymentMethods,
+  getPaymentsEnabled,
+  getProviderNote
+} from "@/features/miniapp/runtime";
 
 export default function BalancePage() {
   const [selectedAmount, setSelectedAmount] = useState<number>(500);
@@ -13,6 +19,7 @@ export default function BalancePage() {
   const balancePresets = getBalancePresets();
   const paymentMethods = getPaymentMethods();
   const copy = getMiniAppCopy();
+  const paymentsEnabled = getPaymentsEnabled();
 
   const resolvedAmount = customAmount ? Number(customAmount) || 0 : selectedAmount;
 
@@ -21,33 +28,37 @@ export default function BalancePage() {
       <ScreenHeader title={copy.balance.pageTitle} backHref="/profile" balanceLabel="₽ 0" centered />
       <div className="wireframe-content">
         <section className="wireframe-balance-hero">
-          <span>Текущий баланс</span>
-          <strong>₽ {currentBalance.toFixed(2)}</strong>
+          <span>{copy.profile.balanceTitle}</span>
+          <strong>₽ {Math.round(currentBalance)}</strong>
         </section>
 
-        <PageBlock title={copy.balance.topUpTitle}>
-          <div className="wireframe-amount-grid">
-            {balancePresets.map((amount) => (
-              <button
-                key={amount}
-                type="button"
-                className={selectedAmount === amount && !customAmount ? "wireframe-amount active" : "wireframe-amount"}
-                onClick={() => {
-                  setSelectedAmount(amount);
-                  setCustomAmount("");
-                }}
-              >
-                ₽ {amount}
-              </button>
-            ))}
-            <input
-              className="wireframe-input"
-              placeholder="₽ Другая"
-              value={customAmount}
-              onChange={(event) => setCustomAmount(event.target.value)}
-            />
-          </div>
-        </PageBlock>
+        {!paymentsEnabled ? (
+          <PageBlock title={copy.balance.topUpTitle} subtitle={getProviderNote()} />
+        ) : (
+          <PageBlock title={copy.balance.topUpTitle}>
+            <div className="wireframe-amount-grid">
+              {balancePresets.map((amount) => (
+                <button
+                  key={amount}
+                  type="button"
+                  className={selectedAmount === amount && !customAmount ? "wireframe-amount active" : "wireframe-amount"}
+                  onClick={() => {
+                    setSelectedAmount(amount);
+                    setCustomAmount("");
+                  }}
+                >
+                  ₽ {amount}
+                </button>
+              ))}
+              <input
+                className="wireframe-input"
+                placeholder="₽ Другая"
+                value={customAmount}
+                onChange={(event) => setCustomAmount(event.target.value)}
+              />
+            </div>
+          </PageBlock>
+        )}
 
         <PageBlock title={copy.balance.paymentTitle}>
           <div className="wireframe-payment-list">
@@ -58,10 +69,10 @@ export default function BalancePage() {
               </label>
             ))}
           </div>
-          <p className="wireframe-card-subtitle">{getProviderNote()}</p>
+          {paymentsEnabled ? <p className="wireframe-card-subtitle">{getProviderNote()}</p> : null}
         </PageBlock>
 
-        <PageBlock title={copy.balance.historyTitle}>
+        <PageBlock title={copy.balance.historyTitle} subtitle={copy.balance.demoHistoryNote}>
           <div className="wireframe-transaction-list">
             {transactions.map((item) => (
               <div key={item.id} className="wireframe-transaction-item">
@@ -80,9 +91,14 @@ export default function BalancePage() {
         <button
           type="button"
           className="wireframe-button wireframe-button-primary"
-          onClick={() => saveBalanceAmount(currentBalance + resolvedAmount)}
+          disabled={!paymentsEnabled}
+          onClick={() => {
+            if (paymentsEnabled) {
+              saveBalanceAmount(currentBalance + resolvedAmount);
+            }
+          }}
         >
-          Пополнить на ₽ {resolvedAmount || 0}
+          {paymentsEnabled ? `Пополнить на ₽ ${resolvedAmount || 0}` : copy.balance.topUpDisabledLabel}
         </button>
       </FooterActionBar>
     </div>

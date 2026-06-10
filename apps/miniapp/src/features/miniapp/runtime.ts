@@ -190,6 +190,13 @@ export function getPaymentsEnabled() {
   return getResolvedTenantRuntimeConfig().payments.paymentsEnabled;
 }
 
+export function getConfirmationCtaLabel(product: MiniAppProduct) {
+  if (getPaymentsEnabled() || product.isFree) {
+    return product.confirmationCtaLabel;
+  }
+  return "Получить разбор";
+}
+
 export function getLoadingSteps() {
   return loadingSteps;
 }

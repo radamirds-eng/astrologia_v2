@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { FooterActionBar, PageBlock, ScreenHeader } from "@/components/miniapp/Wireframe";
 import { getDraft } from "@/features/miniapp/state";
-import { getBrandName, getProductById } from "@/features/miniapp/runtime";
+import { getBrandName, getConfirmationCtaLabel, getMiniAppCopy, getProductById } from "@/features/miniapp/runtime";
 
 export default function ConfirmationPage() {
   const draft = getDraft();
   const product = getProductById(draft.product_type);
-  const ctaLabel = product.confirmationCtaLabel;
+  const copy = getMiniAppCopy();
+  const ctaLabel = getConfirmationCtaLabel(product);
 
   return (
     <div className="wireframe-page">
@@ -25,6 +26,7 @@ export default function ConfirmationPage() {
         </div>
 
         <h1 className="wireframe-page-title">Проверьте данные</h1>
+        <p className="wireframe-page-subtitle">{copy.flow.confirmationSubtitle}</p>
 
         <PageBlock title="Личные данные">
           <dl className="wireframe-summary-grid">
@@ -33,7 +35,7 @@ export default function ConfirmationPage() {
             <div><dt>Дата рождения</dt><dd>{draft.birth_date}</dd></div>
             <div><dt>Время</dt><dd>{draft.birth_time}</dd></div>
             <div className="full"><dt>Место рождения</dt><dd>{draft.birth_city}</dd></div>
-            <div className="full"><dt>Язык отчёта</dt><dd>{draft.language}</dd></div>
+            <div className="full"><dt>Язык разбора</dt><dd>{draft.language}</dd></div>
           </dl>
         </PageBlock>
 

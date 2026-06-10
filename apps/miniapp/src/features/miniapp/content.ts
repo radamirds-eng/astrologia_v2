@@ -1,12 +1,20 @@
 import type { ProductType, TenantCopyOverrides } from "@astro/api-contracts";
-import type { BalanceTransaction, MiniAppCopy, MiniAppProduct, MiniAppProfile, MiniAppReport, ReportFormDraft } from "./types";
+import type {
+  BalanceTransaction,
+  DeepPartial,
+  MiniAppCopy,
+  MiniAppProduct,
+  MiniAppProfile,
+  MiniAppReport,
+  ReportFormDraft
+} from "./types";
 
 type CanonicalProductContent = Pick<MiniAppProduct, "durationLabel" | "pagesLabel" | "recommendation" | "resultSections">;
 
 export const canonicalProductContent: Record<ProductType, CanonicalProductContent> = {
   free: {
     durationLabel: "~3 мин",
-    pagesLabel: "PDF отчёт",
+    pagesLabel: "Краткий текстовый разбор",
     recommendation: "Заполните данные о рождении, мы рассчитываем карту и собираем короткий текстовый разбор.",
     resultSections: [
       {
@@ -106,8 +114,8 @@ export const canonicalProductContent: Record<ProductType, CanonicalProductConten
         body: "Практические советы по гармонизации напряженных аспектов и максимальному раскрытию вашего заложенного потенциала."
       },
       {
-        title: "Астрологические данные",
-        body: "Техническая информация о положении планет, домах и аспектах на момент вашего рождения для глубокого анализа."
+        title: "Данные вашей карты",
+        body: "Подробности о положении планет и домов на момент вашего рождения — для тех, кто хочет заглянуть глубже."
       }
     ]
   }
@@ -123,20 +131,39 @@ export const canonicalCopy: MiniAppCopy = {
   reports: {
     catalogTitle: "Разборы",
     catalogSubtitle: "Выберите формат детального анализа",
-    catalogFootnoteTitle: "Структура каталога",
-    catalogFootnoteBody: "Все 5 продуктов совпадают с утвержденной матрицей и используют единые типы для дальнейшей интеграции."
+    catalogFootnoteTitle: "Как выбрать разбор",
+    catalogFootnoteBody:
+      "Начните с бесплатного разбора — так проще познакомиться с форматом. Остальные разборы углубляют отдельные темы."
   },
   flow: {
     birthHint: "Если не знаете точное время, укажите примерное.",
     questionnaireTitle: "Дополнительная информация",
     questionnaireSubtitle: "Короткий опросник для более глубокого анализа вашей карты.",
-    generationSubtitle: "Мы собираем ваш разбор по утверждённой структуре."
+    generationSubtitle: "Считаем карту и готовим ваш персональный разбор.",
+    confirmationSubtitle: "После подтверждения мы подготовим ваш разбор. Это займёт несколько минут.",
+    generationLoadingTitle: "Готовим ваш разбор",
+    retryCta: "Попробовать снова",
+    backToConfirmationCta: "Вернуться и проверить данные"
   },
   result: {
-    pdfActionsTitle: "PDF и действия",
+    pdfActionsTitle: "Сохранить и поделиться",
+    pdfSoonLabel: "PDF будет доступен позже",
     upsellTitle: "Рекомендуем дальше",
     upsellBody: "Если хотите получить полную картину по всем сферам жизни, откройте полный персональный разбор.",
-    upsellCtaLabel: "Перейти к полному разбору"
+    upsellCtaLabel: "Перейти к полному разбору",
+    notFoundTitle: "Разбор не найден",
+    notFoundBody: "Возможно, он был удалён или ссылка устарела.",
+    notFoundCta: "Выбрать разбор",
+    errorTitle: "Не удалось подготовить разбор",
+    errorBody: "Попробуйте пройти путь заново или выберите другой формат разбора."
+  },
+  myReports: {
+    pageTitle: "Мои отчёты",
+    openCta: "Открыть",
+    pdfSoonLabel: "PDF скоро",
+    emptyTitle: "Пока нет разборов",
+    emptyBody: "Начните с бесплатного разбора, и первый отчёт появится здесь.",
+    emptyCta: "Получить первый разбор"
   },
   profile: {
     birthDataTitle: "Мои данные рождения",
@@ -146,16 +173,17 @@ export const canonicalCopy: MiniAppCopy = {
     pageTitle: "Баланс",
     topUpTitle: "Сумма пополнения",
     paymentTitle: "Способ оплаты",
-    historyTitle: "История транзакций"
+    historyTitle: "История транзакций",
+    topUpDisabledLabel: "Пополнение скоро будет доступно",
+    demoHistoryNote: "Пример операций для демонстрации."
   }
 };
 
 export const loadingSteps = [
   "Проверяем данные рождения",
   "Рассчитываем натальную карту",
-  "Анализируем планеты, дома и аспекты",
-  "Готовим текст разбора",
-  "Подготавливаем PDF"
+  "Собираем персональный текст",
+  "Финальная проверка"
 ];
 
 export const profilePreset: MiniAppProfile = {
@@ -201,7 +229,7 @@ function applySectionOverrides<T extends Record<string, string>>(base: T, overri
   return next;
 }
 
-function mergeCopyOverrides(base: MiniAppCopy, overrides?: TenantCopyOverrides | Partial<MiniAppCopy>) {
+function mergeCopyOverrides(base: MiniAppCopy, overrides?: TenantCopyOverrides | DeepPartial<MiniAppCopy>) {
   if (!overrides) {
     return base;
   }
@@ -211,12 +239,16 @@ function mergeCopyOverrides(base: MiniAppCopy, overrides?: TenantCopyOverrides |
     reports: applySectionOverrides(base.reports, overrides.reports),
     flow: applySectionOverrides(base.flow, overrides.flow),
     result: applySectionOverrides(base.result, overrides.result),
+    myReports: applySectionOverrides(
+      base.myReports,
+      "myReports" in overrides ? overrides.myReports : undefined
+    ),
     profile: applySectionOverrides(base.profile, overrides.profile),
     balance: applySectionOverrides(base.balance, overrides.balance)
   };
 }
 
-export function resolveCopy(base: MiniAppCopy, designCopy?: Partial<MiniAppCopy>, tenantOverrides?: TenantCopyOverrides) {
+export function resolveCopy(base: MiniAppCopy, designCopy?: DeepPartial<MiniAppCopy>, tenantOverrides?: TenantCopyOverrides) {
   return mergeCopyOverrides(mergeCopyOverrides(base, designCopy), tenantOverrides);
 }
 
