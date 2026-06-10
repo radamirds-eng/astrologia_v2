@@ -6,11 +6,11 @@ type AuthStatusBadgeProps = {
 };
 
 const sessionLabels: Record<CreatorSession["status"], string> = {
-  demo: "Demo session",
-  authenticated: "Authenticated",
-  unauthenticated: "Not signed in",
-  expired: "Session expired",
-  backend_not_connected: "Backend auth not connected"
+  demo: "Демо-сессия",
+  authenticated: "Авторизован",
+  unauthenticated: "Не выполнен вход",
+  expired: "Сессия истекла",
+  backend_not_connected: "Backend auth не подключён"
 };
 
 const sessionTones: Record<CreatorSession["status"], "good" | "warning" | "muted" | "danger"> = {

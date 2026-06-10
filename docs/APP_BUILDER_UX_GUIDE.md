@@ -1,6 +1,6 @@
 # App Builder UX Guide
 
-This guide describes the Creator Panel App Builder at `/settings` and Overview at `/` after **PANEL-FE-04**.
+This guide describes the Creator Panel App Builder at `/settings` and Overview at `/` after **PANEL-FE-08**.
 
 ## Overview dashboard (`/`)
 
@@ -153,3 +153,26 @@ All product and text changes affect Mini App only through local draft + `tenantP
 - Payment provider integration and balance truth
 - Publish flow replacing local-only draft
 - Versioning/audit of product and text changes
+
+## Pilot demo notes (PANEL-FE-08)
+
+### Badge vocabulary
+
+- **Builder pages** (`/settings`): `Локальный черновик`, `Backend не подключён`, `Preview доступно`
+- **Preview page** (`/preview`): `Frontend demo`, `Локальный черновик`, `Backend не подключён`
+- **Mock dashboards** (`/`, `/analytics`, `/finance`, `/orders`, `/platform-settings`): `Frontend demo`, `Backend не подключён`, `Данные демонстрационные` + amber banner
+
+Shared constants live in `apps/creator-panel/src/config/demoPageLabels.ts`.
+
+### Mobile builder tips
+
+- Sticky section nav (`BuilderSectionNav`) and action bar (`BuilderActionBar`) stay visible while scrolling
+- Main content has bottom padding on mobile so sticky bars do not cover the last fields
+- Action buttons wrap on narrow screens; use horizontal scroll for section tabs if needed
+- Save locally before opening preview on another device — draft is browser-local only
+
+### Preview empty state
+
+If no local draft has been saved, `/preview` shows a hint to configure and save in the constructor first.
+
+See [`PILOT_CREATOR_PANEL_QA.md`](PILOT_CREATOR_PANEL_QA.md) for the full pilot checklist.

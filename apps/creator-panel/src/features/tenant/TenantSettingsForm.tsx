@@ -205,7 +205,7 @@ export function TenantSettingsForm({ creatorDisplayName, sessionPermissions }: T
   const sortedProducts = [...config.products].sort((left, right) => left.sortOrder - right.sortOrder);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 pb-8">
       <BuilderSectionNav />
       <BuilderActionBar
         config={config}

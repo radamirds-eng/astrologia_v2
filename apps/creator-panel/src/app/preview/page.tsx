@@ -1,5 +1,6 @@
 import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
 import { CreatorPanelShell } from "@/components/CreatorPanelShell";
+import { previewPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 import { PreviewCenterPanel } from "@/features/tenant/components/PreviewCenterPanel";
 
@@ -19,11 +20,7 @@ export default function PreviewPage({ searchParams }: PageProps) {
         <CreatorPanelHeader
           title="Центр превью"
           description="Просмотрите Mini App с локальным черновиком через tenantPreview."
-          badges={[
-            { label: "Демо", tone: "muted" },
-            { label: "Локальный черновик", tone: "warning" },
-            { label: "Backend не подключён", tone: "warning" }
-          ]}
+          badges={[...previewPageBadges]}
         />
         <PreviewCenterPanel />
       </div>

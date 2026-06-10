@@ -6,6 +6,14 @@ import {
 
 const tenantConfigDraftStorageKey = "astroguide-creator.tenant-config-draft";
 
+export function hasTenantConfigDraft(): boolean {
+  if (typeof window === "undefined") {
+    return false;
+  }
+
+  return window.localStorage.getItem(tenantConfigDraftStorageKey) !== null;
+}
+
 export function loadTenantConfigDraft(): TenantRuntimeConfig {
   if (typeof window === "undefined") {
     return DEFAULT_TENANT_RUNTIME_CONFIG;

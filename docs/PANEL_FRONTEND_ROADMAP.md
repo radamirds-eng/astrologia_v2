@@ -15,14 +15,9 @@ Backend integration is intentionally postponed until the main frontend flows are
 | PANEL-FE-05 | Analytics dashboard mock: period tabs, KPI grid, 6-step funnel, product/traffic tables, event stream, export placeholder |
 | PANEL-FE-06 | Finance dashboard mock: revenue summary, balance breakdown, commission, payout status, transactions, product revenue, export placeholder |
 | PANEL-FE-07 | Orders dashboard mock: period tabs, KPI grid, pipeline, filters, expandable order details, export placeholder |
+| PANEL-FE-08 | Pilot creator experience polish: Russian-first shell, demo label consistency, platform settings placeholders, mobile nav, pilot QA doc |
 
 ## Upcoming packages
-
-### PANEL-FE-08 — Pilot Creator Experience Polish
-
-- Russian copy pass across remaining panel pages
-- Mobile nav improvements
-- Onboarding hints for first-time creators
 
 ### BACKEND-FE-CONTRACTS-01 — Backend Requirements From Finished Frontend
 

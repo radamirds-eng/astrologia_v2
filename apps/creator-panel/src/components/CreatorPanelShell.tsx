@@ -28,9 +28,9 @@ export async function CreatorPanelShell({ children, dateRange, requiredPermissio
   const profile = profileResult.ok
     ? profileResult.data
     : {
-        displayName: session.displayName ?? "Creator",
+        displayName: session.displayName ?? "Креатор",
         brandName: "Astro Creator Panel",
-        appName: "Dashboard"
+        appName: "Панель управления"
       };
 
   const creatorName = session.displayName ?? profile.displayName;
@@ -48,7 +48,7 @@ export async function CreatorPanelShell({ children, dateRange, requiredPermissio
   return (
     <div className="min-h-screen bg-panel lg:grid lg:grid-cols-[240px_1fr]">
       <aside className="border-b border-line bg-panel lg:border-b-0 lg:border-r">
-        <div className="hidden px-5 py-5 lg:block">
+        <div className="px-4 py-4 lg:px-5 lg:py-5">
           <p className="text-sm font-semibold text-ink">{profile.brandName}</p>
           <p className="mt-1 text-xs text-slate-500">{profile.appName}</p>
         </div>
@@ -56,7 +56,7 @@ export async function CreatorPanelShell({ children, dateRange, requiredPermissio
       </aside>
       <div className="min-w-0">
         <TopBar creatorName={creatorName} dateRange={dateRange} session={session} />
-        <main className="mx-auto max-w-7xl px-4 py-6 lg:px-8">{mainContent}</main>
+        <main className="mx-auto max-w-7xl px-4 py-6 pb-24 lg:px-8 lg:pb-6">{mainContent}</main>
       </div>
     </div>
   );

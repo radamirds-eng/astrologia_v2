@@ -1,5 +1,7 @@
 import { CreatorPanelHeader } from "@/components/CreatorPanelHeader";
 import { CreatorPanelShell } from "@/components/CreatorPanelShell";
+import { DemoBackendBanner } from "@/components/DemoBackendBanner";
+import { mockPageBadges } from "@/config/demoPageLabels";
 import { parseDateRange } from "@/config/dateRanges";
 import { AnalyticsDashboard } from "@/features/tenant/components/analytics/AnalyticsDashboard";
 
@@ -19,16 +21,12 @@ export default function AnalyticsPage({ searchParams }: PageProps) {
         <CreatorPanelHeader
           title="Аналитика"
           description="Демо-аналитика по воронке Mini App, продуктам и действиям пользователей."
-          badges={[
-            { label: "Frontend demo", tone: "muted" },
-            { label: "Backend не подключён", tone: "warning" },
-            { label: "Данные демонстрационные", tone: "muted" }
-          ]}
+          badges={[...mockPageBadges]}
         />
 
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <DemoBackendBanner>
           Это демо-аналитика. Реальные события, фильтры и backend-хранилище будут подключены позже.
-        </div>
+        </DemoBackendBanner>
 
         <AnalyticsDashboard period={period} />
       </div>

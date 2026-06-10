@@ -10,14 +10,14 @@ export default function LoginPage() {
     return (
       <main className="mx-auto flex min-h-screen max-w-lg items-center px-4 py-10">
         <div className="w-full space-y-4">
-          <h1 className="text-2xl font-semibold text-ink">Creator Login</h1>
+          <h1 className="text-2xl font-semibold text-ink">Вход креатора</h1>
           <StateMessage
-            title="Demo creator access"
-            description="Auth mode is demo. The panel uses a local demo session with owner permissions. No password or provider is required."
+            title="Демо-доступ креатора"
+            description="Режим auth — demo. Панель использует локальную демо-сессию с правами владельца. Пароль и провайдер не требуются."
             tone="neutral"
           />
-          <Link className="inline-flex rounded-md bg-ink px-4 py-2 text-sm font-medium text-white" href="/overview">
-            Continue to dashboard
+          <Link className="inline-flex rounded-md bg-ink px-4 py-2 text-sm font-medium text-white" href="/">
+            Перейти к обзору
           </Link>
         </div>
       </main>
@@ -27,21 +27,21 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-lg items-center px-4 py-10">
       <div className="w-full space-y-4">
-        <h1 className="text-2xl font-semibold text-ink">Creator Login</h1>
+        <h1 className="text-2xl font-semibold text-ink">Вход креатора</h1>
         <StateMessage
-          title="Backend login is not connected yet"
-          description="The C# backend will provide the session and auth flow. This page is a placeholder only."
+          title="Backend login не подключён"
+          description="Backend предоставит сессию и auth flow. Эта страница — заглушка."
           tone="warning"
         />
         <div className="rounded-lg border border-line bg-panel p-4 text-sm text-slate-700">
-          <p className="font-medium text-ink">Required env</p>
+          <p className="font-medium text-ink">Необходимые переменные</p>
           <ul className="mt-2 space-y-1 font-mono text-xs">
             <li>NEXT_PUBLIC_AUTH_MODE=backend</li>
             <li>NEXT_PUBLIC_API_BASE_URL=https://api.example.com</li>
           </ul>
         </div>
         <Link className="inline-flex text-sm font-medium underline" href="/integration">
-          View integration status
+          Статус интеграции
         </Link>
       </div>
     </main>

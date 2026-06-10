@@ -1,6 +1,6 @@
 # Creator Panel Frontend Information Architecture
 
-This document describes the Creator Panel navigation structure after **PANEL-FE-07**.
+This document describes the Creator Panel navigation structure after **PANEL-FE-08**.
 
 ## Route map
 
@@ -12,7 +12,7 @@ This document describes the Creator Panel navigation structure after **PANEL-FE-
 | `/analytics` | Аналитика | Mock placeholder | Demo KPIs, 6-step funnel, product performance, traffic, event stream, insights, export placeholder |
 | `/finance` | Финансы | Mock placeholder | Demo revenue, balance breakdown, commission, payout status, transactions, product revenue, export placeholder |
 | `/orders` | Заказы | Mock placeholder | Demo orders dashboard: KPIs, pipeline, filters, expandable order details, export placeholder |
-| `/platform-settings` | Настройки | Mock placeholder | Account, language, notifications, integrations placeholders |
+| `/platform-settings` | Настройки | Mock placeholder | Account, notifications, integrations, Telegram, payments, backend status placeholders |
 
 ### Legacy routes (hidden from nav)
 
@@ -52,6 +52,24 @@ Pages marked as mock show explicit labels:
 - **Данные демонстрационные**
 
 Mock data lives in `apps/creator-panel/src/features/tenant/mockPanelData.ts`, `mockAnalyticsData.ts`, `mockFinanceData.ts`, and `mockOrdersData.ts`.
+
+Shared badge constants: `apps/creator-panel/src/config/demoPageLabels.ts`.
+
+Mock pages also show an amber `DemoBackendBanner` callout below the header.
+
+## Permission matrix
+
+| Route | `requiredPermission` | Notes |
+|-------|---------------------|-------|
+| `/` | `view_overview` | |
+| `/analytics` | `view_analytics` | |
+| `/finance` | `view_finance` | |
+| `/orders` | `view_finance` | Temporary — future backend contract should add `view_orders` |
+| `/settings` | `manage_settings` | |
+| `/preview` | `manage_settings` | |
+| `/platform-settings` | `manage_settings` | |
+
+Demo session (`NEXT_PUBLIC_AUTH_MODE=demo`) grants all permissions locally.
 
 ## Backend not connected
 
@@ -197,3 +215,29 @@ After **PANEL-FE-07**, the Orders page is a polished mock operations dashboard w
 ### Future backend orders (UI note only)
 
 orders, payments, generation runs, delivery status, client metadata, audit log
+
+## Platform settings (`/platform-settings`)
+
+After **PANEL-FE-08**, the Platform Settings page is a structured placeholder with six sections:
+
+| Section | Purpose |
+|---------|---------|
+| Статус подключения | Backend and local draft status badges |
+| Аккаунт | Profile, email, security — future auth backend |
+| Уведомления | Email/Telegram alerts — future backend |
+| Интеграции | Webhook and API keys — future backend |
+| Telegram | Bot, Mini App, webhook — future backend |
+| Платежи | Payment provider and payout status — future backend |
+| Backend | Auth, persistence, orders/finance API readiness |
+
+All sections show «Будет подключено позже». No forms or save logic.
+
+## Pilot polish (`PANEL-FE-08`)
+
+After **PANEL-FE-08**, the panel is pilot-ready with:
+
+- Russian-first shell copy (TopBar, date range, auth badges, access states)
+- Consistent demo badges and amber banners on mock pages
+- Mobile brand visible in sidebar; nav scroll hint on narrow screens
+- Platform settings expanded from dead placeholder to structured sections
+- Pilot QA checklist: [`PILOT_CREATOR_PANEL_QA.md`](PILOT_CREATOR_PANEL_QA.md)
