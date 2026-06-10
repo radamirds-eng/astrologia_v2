@@ -1,9 +1,10 @@
-import type { BirthData, ContactMethod, ReadingMode, ReadingModeId, ReadingRequest, ReadingResult, ReadingSource, TelegramUserShell } from "@/config/types";
+import type { BirthData, CompatibilityBirthData, ContactMethod, ReadingMode, ReadingModeId, ReadingRequest, ReadingResult, ReadingSource, TelegramUserShell } from "@/config/types";
 
 export type CreateDraftRequestInput = {
   modeId: ReadingModeId;
   source: ReadingSource;
   birthData: BirthData;
+  compatibilityData?: CompatibilityBirthData;
   contactMethod?: ContactMethod;
   telegram?: TelegramUserShell;
 };

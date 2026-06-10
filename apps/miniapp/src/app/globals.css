@@ -3,36 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --miniapp-bg: #f5f3f1;
-  --miniapp-surface: #ffffff;
-  --miniapp-surface-muted: #efebea;
-  --miniapp-text: #111111;
-  --miniapp-muted: #5f5b58;
-  --miniapp-border: #d8ccc8;
-  --miniapp-primary: #000000;
-  --miniapp-primary-contrast: #ffffff;
-  --miniapp-topbar-background: rgba(245, 243, 241, 0.96);
-  --miniapp-bottom-nav-background: rgba(245, 243, 241, 0.98);
-  --miniapp-active-surface: #efebea;
-  --miniapp-button-secondary-background: transparent;
-  --miniapp-input-background: #ffffff;
-  --miniapp-radius-card: 16px;
-  --miniapp-radius-button: 8px;
-  --miniapp-radius-input: 8px;
-  --miniapp-radius-badge: 6px;
-  --miniapp-shadow-card: none;
-  --wf-bg: var(--miniapp-bg);
-  --wf-surface: var(--miniapp-surface);
-  --wf-border: var(--miniapp-border);
-  --wf-text: var(--miniapp-text);
-  --wf-muted: var(--miniapp-muted);
-  --wf-primary: var(--miniapp-primary);
-  --wf-primary-contrast: var(--miniapp-primary-contrast);
-  --wf-radius-card: var(--miniapp-radius-card);
-  --wf-radius-button: var(--miniapp-radius-button);
-  --wf-radius-input: var(--miniapp-radius-input);
-  --wf-radius-badge: var(--miniapp-radius-badge);
-  --wf-shadow-card: var(--miniapp-shadow-card);
+  --wf-bg: #f5f3f1;
+  --wf-surface: #ffffff;
+  --wf-border: #d8ccc8;
+  --wf-text: #111111;
+  --wf-muted: #5f5b58;
+  --wf-primary: #000000;
+  --wf-primary-contrast: #ffffff;
 }
 
 * {
@@ -106,7 +83,7 @@ button {
   min-height: 56px;
   padding: 10px 16px;
   border-bottom: 1px solid var(--wf-border);
-  background: var(--miniapp-topbar-background);
+  background: rgba(245, 243, 241, 0.96);
   backdrop-filter: blur(8px);
 }
 
@@ -128,7 +105,7 @@ button {
   display: grid;
   place-items: center;
   border: 1px solid var(--wf-border);
-  background: var(--miniapp-surface-muted);
+  background: #efebea;
 }
 
 .wireframe-avatar,
@@ -184,9 +161,8 @@ button {
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
   background: var(--wf-surface);
-  box-shadow: var(--wf-shadow-card);
 }
 
 .wireframe-button,
@@ -196,7 +172,7 @@ button {
   justify-content: center;
   min-height: 52px;
   width: 100%;
-  border-radius: var(--wf-radius-button);
+  border-radius: 8px;
   border: 1px solid var(--wf-primary);
   font-weight: 700;
   transition: opacity 0.2s ease;
@@ -213,7 +189,7 @@ button {
 }
 
 .wireframe-button-secondary {
-  background: var(--miniapp-button-secondary-background);
+  background: transparent;
   color: var(--wf-primary);
 }
 
@@ -235,8 +211,8 @@ button {
   justify-content: center;
   width: fit-content;
   padding: 4px 10px;
-  border-radius: var(--wf-radius-badge);
-  background: var(--miniapp-surface-muted);
+  border-radius: 6px;
+  background: #efebea;
   font-size: 12px;
   font-weight: 700;
 }
@@ -271,9 +247,8 @@ button {
   gap: 12px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
   background: var(--wf-surface);
-  box-shadow: var(--wf-shadow-card);
 }
 
 .wireframe-mini-product p {
@@ -288,9 +263,8 @@ button {
   gap: 16px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
   background: var(--wf-surface);
-  box-shadow: var(--wf-shadow-card);
 }
 
 .wireframe-report-preview p {
@@ -310,9 +284,8 @@ button {
   gap: 14px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
   background: var(--wf-surface);
-  box-shadow: var(--wf-shadow-card);
 }
 
 .wireframe-product-card-dark {
@@ -383,7 +356,7 @@ button {
   gap: 12px;
   padding: 16px;
   border-top: 1px solid var(--wf-border);
-  background: var(--miniapp-bottom-nav-background);
+  background: rgba(245, 243, 241, 0.98);
   backdrop-filter: blur(8px);
 }
 
@@ -436,9 +409,9 @@ button {
   width: 100%;
   min-height: 52px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-input);
+  border-radius: 8px;
   padding: 12px 14px;
-  background: var(--miniapp-input-background);
+  background: var(--wf-surface);
 }
 
 .wireframe-choice-row,
@@ -462,7 +435,7 @@ button {
 .wireframe-choice {
   min-height: 44px;
   flex: 1;
-  border-radius: var(--wf-radius-input);
+  border-radius: 8px;
 }
 
 .wireframe-chip {
@@ -475,7 +448,7 @@ button {
 .wireframe-chip.active,
 .wireframe-amount.active {
   border-color: var(--wf-primary);
-  background: var(--miniapp-active-surface);
+  background: #ebe7e4;
 }
 
 .wireframe-summary-grid,
@@ -577,9 +550,8 @@ button {
 .wireframe-list-card {
   overflow: hidden;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
   background: var(--wf-surface);
-  box-shadow: var(--wf-shadow-card);
 }
 
 .wireframe-list-row {
@@ -633,7 +605,7 @@ button {
   gap: 4px;
   padding: 16px;
   border: 1px solid var(--wf-border);
-  border-radius: var(--wf-radius-card);
+  border-radius: 16px;
 }
 
 .wireframe-payment-item.active {
@@ -675,7 +647,7 @@ button {
   max-width: 430px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--wf-border);
-  background: var(--miniapp-bottom-nav-background);
+  background: rgba(245, 243, 241, 0.98);
   backdrop-filter: blur(8px);
 }
 
@@ -694,5 +666,5 @@ button {
 .wireframe-nav-item.active {
   color: var(--wf-text);
   border-top: 3px solid var(--wf-primary);
-  background: var(--miniapp-active-surface);
+  background: #efebea;
 }

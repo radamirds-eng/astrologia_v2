@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/features/theme/ThemeProvider";
 import { AppShell } from "@/components/AppShell";
-import { DesignProvider } from "@/features/miniapp/designs/DesignProvider";
 
 export const metadata: Metadata = {
   title: "Ваш астролог",
@@ -18,9 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ru">
       <body>
-        <DesignProvider>
+        <ThemeProvider>
           <AppShell>{children}</AppShell>
-        </DesignProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -1,19 +1,19 @@
 "use client";
 
+import { defaultThemeId } from "@/config/themes";
 import type { BirthData, TelegramLaunchContext, UserProfile } from "@/config/types";
-import { defaultMiniAppDesignId } from "@/features/miniapp/designs/registry";
 import { readJson, writeJson } from "@/lib/storage";
 import type { ProfileRepository } from "./profileRepository";
 
 const profileKey = "astro-reading.profile";
-const designKey = "astro-reading.miniapp-design";
+const themeKey = "astro-reading.theme";
 
 function now() {
   return new Date().toISOString();
 }
 
-function getStoredDesignId() {
-  return readJson<string>(designKey, defaultMiniAppDesignId);
+function getStoredThemeId() {
+  return readJson<string>(themeKey, defaultThemeId);
 }
 
 function defaultProfile(): UserProfile {
@@ -21,7 +21,7 @@ function defaultProfile(): UserProfile {
   return {
     id: "guest",
     contactMethod: "none",
-    selectedDesignId: getStoredDesignId(),
+    selectedThemeId: getStoredThemeId(),
     notificationsEnabled: false,
     source: "web",
     createdAt,
@@ -35,7 +35,7 @@ export const localProfileRepository: ProfileRepository = {
     return {
       ...defaultProfile(),
       ...profile,
-      selectedDesignId: getStoredDesignId()
+      selectedThemeId: getStoredThemeId()
     };
   },
 

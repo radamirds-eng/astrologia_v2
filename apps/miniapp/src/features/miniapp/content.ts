@@ -20,8 +20,8 @@ export const products: MiniAppProduct[] = [
       "PDF-версия разбора"
     ],
     recommendation: "Заполните данные о рождении, мы рассчитываем карту и собираем короткий текстовый разбор.",
-    cardCtaLabel: "Получить бесплатно",
-    detailCtaLabel: "Получить бесплатный разбор",
+    cardCtaLabel: "Оформить",
+    detailCtaLabel: "Получить разбор",
     resultSections: [
       {
         title: "Главные выводы",
@@ -43,8 +43,8 @@ export const products: MiniAppProduct[] = [
     priceLabel: "990 ₽",
     amountRub: 990,
     isFree: false,
-    summary: "Анализ личности, сильных сторон, потенциала и направлений роста.",
-    detailDescription: "Анализ личности, сильных сторон, потенциала и направлений роста.",
+    summary: "Глубокий анализ потенциала, кармических задач и предназначения.",
+    detailDescription: "Глубокий анализ потенциала, кармических задач и предназначения.",
     durationLabel: "~15 мин",
     pagesLabel: "15-20 страниц",
     includes: [
