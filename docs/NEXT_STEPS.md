@@ -14,31 +14,34 @@ Recommended development packages after monorepo foundation migration and creator
 
 **Status: implemented.** Mini App supports `NEXT_PUBLIC_DATA_SOURCE=demo|api`. Demo mode preserves local mock generation; API mode calls `POST /api/generate` through `apps/miniapp/src/features/api/`. Creator Panel is not part of this package.
 
-## 4. Backend Implementation Sequence
+## 4. BE-TENANT-01 — Tenant Draft Persistence + Public Runtime Config
 
-Recommended order after contract documentation:
+**Status: implemented.** Backend JSON persistence for tenant draft config, publish validation, and public runtime config. Creator routes operate on the default tenant without auth until BE-AUTH-01. See [TENANT_BACKEND_API.md](./TENANT_BACKEND_API.md).
 
-1. **BE-TENANT-01** — Tenant Draft Persistence + Public Runtime Config
-2. **BE-AUTH-01** — Creator Session + Roles/Permissions
-3. **FE-CREATOR-BE-01** — Creator Panel Backend Adapter
-4. **FE-MINIAPP-RUNTIME-01** — Mini App Public Runtime Config Adapter
-5. **BE-ANALYTICS-01** — Analytics Event Ingestion + Summary API
-6. **BE-ORDERS-01** — Orders/Reports Backend
-7. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
-8. **PILOT-SMOKE-01** — End-to-End Pilot Smoke Test
+## 5. Backend Implementation Sequence
 
-## 5. Creator Panel Presentation Mode (RU)
+Recommended order after tenant backend:
+
+1. **BE-AUTH-01** — Creator Session + Roles/Permissions
+2. **FE-CREATOR-BE-01** — Creator Panel Backend Adapter
+3. **FE-MINIAPP-RUNTIME-01** — Mini App Public Runtime Config Adapter
+4. **BE-ANALYTICS-01** — Analytics Event Ingestion + Summary API
+5. **BE-ORDERS-01** — Orders/Reports Backend
+6. **BE-FINANCE-01** — Payments/Finance/Payout Ledger
+7. **PILOT-SMOKE-01** — End-to-End Pilot Smoke Test
+
+## 6. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 6. Astro Precision and Ephemeris Data
+## 7. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 7. Backend API Contract Finalization
+## 8. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **BE-TENANT-01** (tenant draft persistence + public runtime config) as the first backend integration package.
+Continue with **FE-CREATOR-BE-01** (Creator Panel settings/publish backend adapter) as the next integration package, followed by **FE-MINIAPP-RUNTIME-01**.

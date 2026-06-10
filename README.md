@@ -27,8 +27,8 @@ Astro Platform is a monorepo for an astrology product ecosystem:
 |-----------|--------|
 | Mini App | Runnable Next.js app with local demo data |
 | Creator Panel | Runnable Next.js dashboard; pilot-ready frontend polish (PANEL-FE-08) |
-| Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, and real/dev astro modes |
-| API Contracts | Shared DTOs including product generation contracts and Mini App adapter helpers |
+| Backend | Health endpoints plus BE-04 Mini App readiness/CORS surface, generation lifecycle, list/detail APIs, BE-TENANT-01 tenant draft/publish/public runtime, and real/dev astro modes |
+| API Contracts | Shared DTOs including product generation contracts, tenant backend/runtime types, and Mini App adapter helpers |
 
 ## Local Development
 
@@ -65,6 +65,7 @@ The real astro engine depends on `pyswisseph`, a bundled local city dictionary, 
 Frontend PDF generation remains outside the backend. See [docs/BACKEND_GENERATION_PIPELINE.md](docs/BACKEND_GENERATION_PIPELINE.md).
 Mini App API-mode integration guidance lives in [docs/MINIAPP_BACKEND_INTEGRATION.md](docs/MINIAPP_BACKEND_INTEGRATION.md).
 Backend requirements derived from the finished frontend are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md).
+Tenant draft/publish/public runtime API details are in [docs/TENANT_BACKEND_API.md](docs/TENANT_BACKEND_API.md).
 
 ## Checks
 
@@ -88,6 +89,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Backend Requirements From Frontend](docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md)
+- [Tenant Backend API](docs/TENANT_BACKEND_API.md)
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)

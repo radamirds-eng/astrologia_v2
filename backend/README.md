@@ -4,7 +4,7 @@ Python FastAPI backend foundation for the Astro Platform monorepo.
 
 ## Status
 
-This backend now includes the BE-03 product generation foundation with a real local Astro Engine MVP, explicit generation lifecycle statuses, and hardened JSON persistence. It still avoids production claims and keeps AI generation, astrology calculation, and persistence as clearly separated seams.
+This backend now includes the BE-03 product generation foundation with a real local Astro Engine MVP, explicit generation lifecycle statuses, hardened JSON persistence, and BE-TENANT-01 tenant draft/publish/public runtime config. It still avoids production claims and keeps AI generation, astrology calculation, and persistence as clearly separated seams.
 
 ## Endpoints
 
@@ -15,6 +15,11 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `POST /api/generate` — validated generation flow with lifecycle persistence and nested astro data
 - `GET /api/generations` — lightweight generation list for debugging/ops use
 - `GET /api/generations/{generation_id}` — full generation record retrieval
+- `GET /api/creator/tenant` — default tenant metadata (no auth MVP)
+- `GET /api/creator/tenant/draft` — load or seed tenant draft config
+- `PUT /api/creator/tenant/draft` — save tenant draft config
+- `POST /api/creator/tenant/publish` — validate and publish draft config
+- `GET /api/public/tenants/{tenant_slug}/runtime` — public published runtime config
 
 ## Local Development
 
@@ -35,6 +40,8 @@ The backend depends on `pyswisseph` for the local real-mode astro engine.
 
 Generation records are stored in JSON with atomic file replacement and stage-aware failure persistence.
 
+Tenant draft and published configs are stored in `backend/data/tenants.json` with the same atomic write pattern. Creator endpoints operate on the default tenant until auth ships.
+
 ## Environment
 
 Relevant backend env vars:
@@ -45,6 +52,9 @@ Relevant backend env vars:
 - `PROMPTS_DIR=backend/prompts`
 - `EXAMPLES_DIR=backend/examples`
 - `GENERATIONS_STORAGE=backend/data/generations.json`
+- `DEFAULT_TENANT_ID=demo-tenant`
+- `DEFAULT_TENANT_SLUG=demo-astrologer`
+- `TENANTS_STORAGE=backend/data/tenants.json`
 - `ASTRO_ENGINE_MODE=dev|real`
 - `CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001`
 
@@ -83,12 +93,14 @@ python -m pytest
 - `/api/webhooks/*` — Telegram and payment webhooks
 - `/api/public/*` — public tenant runtime config (no auth)
 
-Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). No creator, analytics, finance, or orders endpoints are implemented yet.
+Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). Tenant config endpoints are documented in [docs/TENANT_BACKEND_API.md](../docs/TENANT_BACKEND_API.md). Analytics, finance, and orders endpoints are not implemented yet.
 
 ## Current Limitations
 
 - Mock AI provider by default
 - JSON file storage only
+- Creator tenant endpoints use default tenant without auth until BE-AUTH-01
+- Frontend still uses localStorage / bundled defaults — adapter packages not wired yet
 - Frontend PDF generation only; no backend PDF rendering
 - Real mode uses a bundled city dictionary only; no external geocoding API
 - Chiron is omitted in current real mode because Moshier mode does not provide it without extra Swiss Ephemeris files

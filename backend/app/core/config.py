@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     prompts_dir: str = "backend/prompts"
     examples_dir: str = "backend/examples"
     generations_storage: str = "backend/data/generations.json"
+    default_tenant_id: str = "demo-tenant"
+    default_tenant_slug: str = "demo-astrologer"
+    tenants_storage: str = "backend/data/tenants.json"
     astro_engine_mode: str = "dev"
     cors_allowed_origins: str = "http://localhost:3000,http://localhost:3001"
 
@@ -44,6 +47,10 @@ class Settings(BaseSettings):
     @property
     def generations_storage_path(self) -> Path:
         return self.resolve_path(self.generations_storage)
+
+    @property
+    def tenants_storage_path(self) -> Path:
+        return self.resolve_path(self.tenants_storage)
 
 
 settings = Settings()

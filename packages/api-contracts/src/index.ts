@@ -3,6 +3,7 @@ export * from "./miniapp";
 export * from "./creator";
 export * from "./creatorBackend";
 export * from "./tenantRuntime";
+export * from "./tenantBackend";
 export * from "./tenantPreview";
 export * from "./miniAppDesigns";
 export {

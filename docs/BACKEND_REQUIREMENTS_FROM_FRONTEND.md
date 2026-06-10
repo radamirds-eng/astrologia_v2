@@ -275,6 +275,8 @@ All paths use the platform namespace convention `/api/creator/*`, `/api/public/*
 
 ### 6.2 Tenant config
 
+**Status: implemented (BE-TENANT-01).** See [TENANT_BACKEND_API.md](./TENANT_BACKEND_API.md). Creator routes use the default tenant without auth until BE-AUTH-01.
+
 | Method | Path | Priority | Purpose |
 |--------|------|----------|---------|
 | `GET` | `/api/creator/tenant` | P0 | Tenant metadata (id, slug, status, published revision) |
