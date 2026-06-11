@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.analytics.events import router as analytics_events_router
 from app.api.astro import router as astro_router
+from app.api.checkout import router as checkout_router
 from app.api.creator.analytics import router as creator_analytics_router
 from app.api.creator.finance import router as creator_finance_router
 from app.api.creator.orders import router as creator_orders_router
@@ -37,6 +38,7 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(astro_router)
     app.include_router(generation_router)
+    app.include_router(checkout_router)
     app.include_router(miniapp_router)
     app.include_router(creator_tenant_router)
     app.include_router(creator_session_router)

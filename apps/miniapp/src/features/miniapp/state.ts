@@ -4,7 +4,15 @@ import { createId, readJson, writeJson } from "@/lib/storage";
 import type { BalanceTransaction, MiniAppReport, ProductType, ReportFormDraft } from "./types";
 import { getDefaultDraft, getProductById, getReportSeed, getTransactionSeed } from "./runtime";
 
+export type CheckoutContext = {
+  orderId: string;
+  paymentId: string;
+  paymentUrl: string;
+  productType: ProductType;
+};
+
 const draftKey = "astroguide-miniapp.draft";
+const checkoutKey = "astroguide-miniapp.checkout";
 const reportsKey = "astroguide-miniapp.reports";
 const balanceKey = "astroguide-miniapp.balance";
 const transactionsKey = "astroguide-miniapp.transactions";
@@ -20,7 +28,20 @@ export function updateDraft(partial: Partial<ReportFormDraft>) {
 }
 
 export function setSelectedProduct(productType: ProductType) {
+  clearCheckoutContext();
   return updateDraft({ product_type: productType });
+}
+
+export function getCheckoutContext(): CheckoutContext | null {
+  return readJson<CheckoutContext | null>(checkoutKey, null);
+}
+
+export function saveCheckoutContext(context: CheckoutContext) {
+  writeJson(checkoutKey, context);
+}
+
+export function clearCheckoutContext() {
+  writeJson(checkoutKey, null);
 }
 
 export function getReports() {

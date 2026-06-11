@@ -1,7 +1,8 @@
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field
 
+from app.modules.generations.schemas import GenerateRequest
 from app.modules.tenants.schemas import CamelModel, ProductType
 
 OrderPaymentStatus = Literal["free", "pending_payment", "paid", "failed", "refunded", "manual"]
@@ -42,6 +43,7 @@ class CreatorOrderRecord(CamelModel):
     source: OrderSource
     created_at: str = Field(alias="createdAt")
     updated_at: str = Field(alias="updatedAt")
+    checkout_payload: dict[str, Any] | None = Field(default=None, alias="checkoutPayload")
 
 
 class CreatorOrdersListResponse(CamelModel):

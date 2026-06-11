@@ -79,3 +79,11 @@ class OrdersStore:
     def list_all(self) -> list[dict]:
         with self._lock:
             return self._read_all_unlocked()
+
+    def delete(self, order_id: str) -> None:
+        with self._lock:
+            records = self._read_all_unlocked()
+            filtered = [record for record in records if record.get("id") != order_id]
+            if len(filtered) == len(records):
+                raise AppError("ORDER_NOT_FOUND", "Order not found", 404)
+            self._write_all_unlocked(filtered)

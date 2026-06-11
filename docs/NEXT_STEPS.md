@@ -48,26 +48,30 @@ Recommended development packages after monorepo foundation migration and creator
 
 ## 12. PAYMENT-PROVIDER-01 — Robokassa Payment Provider Integration
 
-**Status: implemented.** Robokassa payment URL creation, ResultURL signature verification, Success/Fail redirect ack endpoints, shared payment finalization with finance ledger. Mini App checkout deferred. See [PAYMENT_PROVIDER_ROBOKASSA.md](./PAYMENT_PROVIDER_ROBOKASSA.md).
+**Status: implemented.** Robokassa payment URL creation, ResultURL signature verification, Success/Fail redirect ack endpoints, shared payment finalization with finance ledger. See [PAYMENT_PROVIDER_ROBOKASSA.md](./PAYMENT_PROVIDER_ROBOKASSA.md).
 
-## 13. Backend Implementation Sequence
+## 13. CHECKOUT-FLOW-01 — Mini App Paid Checkout Before Generation
 
-Recommended order after Robokassa provider:
+**Status: implemented.** Checkout endpoints (`/api/checkout/*`), order-before-generation with Robokassa, Mini App confirmation redirect + payment success/fail pages with status polling. Free/demo generation unchanged. See [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md).
 
-1. **CHECKOUT-FLOW-01** — Mini App Paid Checkout Before Generation
+## 14. Backend Implementation Sequence
 
-## 14. Creator Panel Presentation Mode (RU)
+Recommended order after checkout flow:
+
+1. **PILOT-PAID-01** — Paid Pilot Smoke + Robokassa Hardening
+
+## 15. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 15. Astro Precision and Ephemeris Data
+## 16. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 16. Backend API Contract Finalization
+## 17. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **CHECKOUT-FLOW-01** (Mini App paid checkout before generation) as the next integration package.
+Continue with **PILOT-PAID-01** (paid pilot smoke + Robokassa hardening) as the next integration package.

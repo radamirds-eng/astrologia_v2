@@ -37,6 +37,7 @@ export type {
   OrderPaymentStatus,
 } from "./ordersBackend";
 export * from "./financeBackend";
+export * from "./checkoutBackend";
 export type {
   CompleteManualPaymentRequest,
   CreateManualPaymentRequest,
@@ -57,6 +58,12 @@ export type {
   CreateRobokassaPaymentResponse,
   RobokassaCallbackResponse,
 } from "./financeBackend";
+export type {
+  CheckoutCreateRequest,
+  CheckoutCreateResponse,
+  CheckoutGenerateResponse,
+  CheckoutStatusResponse,
+} from "./checkoutBackend";
 export * from "./tenantRuntime";
 export * from "./tenantBackend";
 export * from "./tenantPreview";

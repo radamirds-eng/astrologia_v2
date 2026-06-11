@@ -114,6 +114,88 @@ def create_order_from_generation(
     return order
 
 
+def create_checkout_order(
+    payload: GenerateRequest,
+    store: OrdersStore | None = None,
+) -> CreatorOrderRecord:
+    now = datetime.now(tz=UTC).isoformat().replace("+00:00", "Z")
+    order_id = f"ord-{uuid4().hex[:8]}"
+    product_type = payload.product_type
+    title = _product_title(product_type)
+
+    order = CreatorOrderRecord(
+        id=order_id,
+        tenant_id=settings.default_tenant_id,
+        product_type=product_type,
+        status="new",
+        payment_status="pending_payment",
+        generation_status="pending",
+        delivery_status="not_started",
+        client=CreatorOrderClient(name=payload.name),
+        report=CreatorOrderReport(
+            generation_id=f"checkout-pending-{order_id}",
+            report_id=f"checkout-pending-{order_id}",
+            product_type=product_type,
+            title=title,
+            generated_at=None,
+        ),
+        amount=_product_amount(product_type),
+        currency="RUB",
+        source="miniapp",
+        created_at=now,
+        updated_at=now,
+        checkout_payload=payload.model_dump(),
+    )
+
+    _get_store(store).save(order.model_dump(by_alias=True))
+    return order
+
+
+def get_checkout_order(
+    order_id: str,
+    store: OrdersStore | None = None,
+) -> CreatorOrderRecord:
+    record = _get_store(store).get(order_id)
+    order = CreatorOrderRecord.model_validate(record)
+    if not order.checkout_payload:
+        raise AppError("CHECKOUT_ORDER_INVALID", "Order is not a checkout order", 400)
+    return order
+
+
+def can_generate_for_order(order: CreatorOrderRecord) -> bool:
+    return order.payment_status == "paid" and order.generation_status != "completed"
+
+
+def complete_checkout_order_generation(
+    order_id: str,
+    record: GenerationRecord,
+    store: OrdersStore | None = None,
+) -> CreatorOrderRecord:
+    orders = _get_store(store)
+    order_data = orders.get(order_id)
+    now = record.completed_at or record.updated_at or GenerationRecord.timestamp()
+    product_type = record.product_type
+    title = _product_title(product_type)
+
+    order_data["status"] = "completed"
+    order_data["generationStatus"] = "completed"
+    order_data["deliveryStatus"] = "ready"
+    order_data["updatedAt"] = now
+    order_data["report"] = CreatorOrderReport(
+        generation_id=record.id,
+        report_id=record.id,
+        product_type=product_type,
+        title=title,
+        generated_at=now,
+    ).model_dump(by_alias=True)
+    orders.save(order_data)
+    return CreatorOrderRecord.model_validate(order_data)
+
+
+def delete_order(order_id: str, store: OrdersStore | None = None) -> None:
+    _get_store(store).delete(order_id)
+
+
 def _filter_orders(
     *,
     period: OrderPeriod,

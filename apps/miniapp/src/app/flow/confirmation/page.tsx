@@ -1,15 +1,55 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useCallback, useState } from "react";
 import { FooterActionBar, PageBlock, ScreenHeader } from "@/components/miniapp/Wireframe";
+import { trackEvent } from "@/features/analytics/analyticsClient";
+import { getDataSource } from "@/features/api/config";
+import { isMiniAppApiError } from "@/features/api/errors";
+import {
+  getCheckoutErrorMessage,
+  startPaidCheckout
+} from "@/features/checkout/checkoutFlowService";
 import { getDraft } from "@/features/miniapp/state";
-import { getBrandName, getConfirmationCtaLabel, getMiniAppCopy, getProductById } from "@/features/miniapp/runtime";
+import {
+  getBrandName,
+  getConfirmationCtaLabel,
+  getMiniAppCopy,
+  getProductById
+} from "@/features/miniapp/runtime";
 
 export default function ConfirmationPage() {
+  const router = useRouter();
   const draft = getDraft();
   const product = getProductById(draft.product_type);
   const copy = getMiniAppCopy();
   const ctaLabel = getConfirmationCtaLabel(product);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const usePaidCheckout = getDataSource() === "api" && !product.isFree;
+
+  const handleContinue = useCallback(() => {
+    trackEvent({ eventName: "form_submit", productType: draft.product_type });
+
+    if (!usePaidCheckout) {
+      router.push("/flow/generation");
+      return;
+    }
+
+    setErrorMessage(null);
+    setIsSubmitting(true);
+    void startPaidCheckout()
+      .catch((error: unknown) => {
+        if (isMiniAppApiError(error)) {
+          console.error("[miniapp-checkout]", error.apiError?.error_code, error.apiError?.message);
+        }
+        setErrorMessage(getCheckoutErrorMessage(error));
+      })
+      .finally(() => {
+        setIsSubmitting(false);
+      });
+  }, [draft.product_type, router, usePaidCheckout]);
 
   return (
     <div className="wireframe-page">
@@ -27,6 +67,8 @@ export default function ConfirmationPage() {
 
         <h1 className="wireframe-page-title">Проверьте данные</h1>
         <p className="wireframe-page-subtitle">{copy.flow.confirmationSubtitle}</p>
+
+        {errorMessage ? <p className="wireframe-page-subtitle">{errorMessage}</p> : null}
 
         <PageBlock title="Личные данные">
           <dl className="wireframe-summary-grid">
@@ -51,9 +93,14 @@ export default function ConfirmationPage() {
       </div>
 
       <FooterActionBar>
-        <Link href="/flow/generation" className="wireframe-button wireframe-button-primary">
+        <button
+          type="button"
+          className="wireframe-button wireframe-button-primary"
+          disabled={isSubmitting}
+          onClick={handleContinue}
+        >
           {ctaLabel}
-        </Link>
+        </button>
         <Link href={draft.product_type === "main_product" ? "/flow/questionnaire" : "/flow/birth-step-2"} className="wireframe-button wireframe-button-secondary">
           Назад
         </Link>

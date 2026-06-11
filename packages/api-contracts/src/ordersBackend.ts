@@ -1,3 +1,5 @@
+import type { GenerateRequest } from "./generation";
+
 export type OrderPaymentStatus =
   | "free"
   | "pending_payment"
@@ -44,6 +46,7 @@ export type CreatorOrderRecord = {
   source: "miniapp" | "creator-panel" | "backend";
   createdAt: string;
   updatedAt: string;
+  checkoutPayload?: GenerateRequest;
 };
 
 export type CreatorOrdersListResponse = {

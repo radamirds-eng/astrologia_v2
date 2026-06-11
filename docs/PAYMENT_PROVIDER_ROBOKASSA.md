@@ -18,7 +18,7 @@ pending_payment order
 → payment paid + order paid + finance ledger
 ```
 
-**Mini App paid checkout is deferred** to **CHECKOUT-FLOW-01** (orders are still created after generation today).
+**Mini App paid checkout** is implemented in **CHECKOUT-FLOW-01** — see [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md). Legacy post-generation orders still work via `POST /api/generate`.
 
 ---
 
@@ -33,8 +33,8 @@ pending_payment order
 | `ROBOKASSA_PASSWORD2` | empty | ResultURL verification |
 | `ROBOKASSA_HASH_ALGORITHM` | `md5` | `md5` or `sha256` |
 | `ROBOKASSA_PAYMENT_URL` | Robokassa Index.aspx URL | Payment start URL |
-| `ROBOKASSA_SUCCESS_URL` | empty | Optional SuccessURL param |
-| `ROBOKASSA_FAIL_URL` | empty | Optional FailURL param |
+| `ROBOKASSA_SUCCESS_URL` | empty | Mini App SuccessURL, e.g. `http://localhost:3000/payment/success` |
+| `ROBOKASSA_FAIL_URL` | empty | Mini App FailURL, e.g. `http://localhost:3000/payment/fail` |
 | `ROBOKASSA_DEFAULT_CULTURE` | `ru` | Culture param |
 
 When `ROBOKASSA_ENABLED=true`, missing login/passwords return `ROBOKASSA_NOT_CONFIGURED`.
@@ -163,7 +163,7 @@ curl http://localhost:8000/api/creator/finance/summary
 
 ## Known limitations
 
-- No Mini App checkout redirect yet (**CHECKOUT-FLOW-01**)
+- Mini App checkout uses `/api/checkout/*` before generation (see [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md))
 - No refunds, recurring payments, iframe, SBP QR, or fiscal receipts
 - `manual_mock` remains available for pilot/dev flows
 
@@ -171,4 +171,4 @@ curl http://localhost:8000/api/creator/finance/summary
 
 ## Next package
 
-**CHECKOUT-FLOW-01** — Mini App Paid Checkout Before Generation
+**PILOT-PAID-01** — Paid Pilot Smoke + Robokassa Hardening

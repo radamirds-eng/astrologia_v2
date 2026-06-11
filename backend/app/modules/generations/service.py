@@ -103,7 +103,12 @@ def _persist_failure(
     )
 
 
-def generate_product(payload: GenerateRequest, store: GenerationStore | None = None) -> GenerateResponse:
+def generate_product(
+    payload: GenerateRequest,
+    store: GenerationStore | None = None,
+    *,
+    create_order: bool = True,
+) -> GenerateResponse:
     generation_store = store or GenerationStore()
     generation_id = str(uuid4())
     now = GenerationRecord.timestamp()
@@ -172,9 +177,10 @@ def generate_product(payload: GenerateRequest, store: GenerationStore | None = N
         )
         parsed = GenerationRecord.model_validate(completed_record)
 
-        from app.modules.orders.service import create_order_from_generation
+        if create_order:
+            from app.modules.orders.service import create_order_from_generation
 
-        create_order_from_generation(payload, parsed)
+            create_order_from_generation(payload, parsed)
 
         return GenerateResponse(
             generation_id=parsed.id,

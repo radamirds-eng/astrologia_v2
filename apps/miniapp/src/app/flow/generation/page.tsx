@@ -52,6 +52,11 @@ export default function GenerationPage() {
   }, [draft.product_type, router]);
 
   useEffect(() => {
+    if (getDataSource() === "api" && !product.isFree) {
+      router.replace("/flow/confirmation");
+      return;
+    }
+
     let cancelled = false;
     let timer: number | undefined;
 
@@ -73,7 +78,7 @@ export default function GenerationPage() {
         window.clearTimeout(timer);
       }
     };
-  }, [runGeneration]);
+  }, [product.isFree, router, runGeneration]);
 
   return (
     <div className="wireframe-page">

@@ -30,7 +30,7 @@ pnpm build
 | Mode | Env | Behavior |
 |------|-----|----------|
 | Demo (default) | `NEXT_PUBLIC_DATA_SOURCE=demo` or unset | Local mock generation via localStorage; no backend calls |
-| API | `NEXT_PUBLIC_DATA_SOURCE=api` | Calls backend `POST /api/generate` |
+| API | `NEXT_PUBLIC_DATA_SOURCE=api` | Free products: `POST /api/generate`. Paid products: checkout flow via `/api/checkout/*` + Robokassa |
 
 ## Runtime Source Modes
 
@@ -48,7 +48,9 @@ Runtime and generation sources are independent. Example: backend runtime + demo 
 | Demo (default) | `NEXT_PUBLIC_ANALYTICS_SOURCE=demo` or unset | No analytics backend calls |
 | API | `NEXT_PUBLIC_ANALYTICS_SOURCE=api` | Sends P0 events to `POST /api/analytics/events` (fire-and-forget) |
 
-P0 events: `app_open`, `product_view`, `form_start`, `form_submit`, `report_generated`. Analytics failures never block user flows.
+P0 events: `app_open`, `product_view`, `form_start`, `form_submit`, `payment_started`, `payment_completed`, `report_generated`. Analytics failures never block user flows.
+
+Paid checkout (API mode): confirmation → Robokassa → `/payment/success` (poll status) → generate. See [docs/CHECKOUT_FLOW.md](../../docs/CHECKOUT_FLOW.md).
 
 See [docs/ANALYTICS_BACKEND_API.md](../../docs/ANALYTICS_BACKEND_API.md).
 
@@ -76,8 +78,10 @@ See [docs/MINIAPP_BACKEND_INTEGRATION.md](../../docs/MINIAPP_BACKEND_INTEGRATION
 - `/flow/birth-step-1` — Name, gender, language
 - `/flow/birth-step-2` — Birth date, time, city
 - `/flow/questionnaire` — Main product questionnaire
-- `/flow/confirmation` — Review before generation
-- `/flow/generation` — Generation loading step
+- `/flow/confirmation` — Review before generation or paid checkout
+- `/flow/generation` — Generation loading step (free/demo)
+- `/payment/success` — Post-payment status poll + generate CTA
+- `/payment/fail` — Payment failure return path
 - `/reports/result/[reportId]` — Report result
 - `/my-reports` — Saved reports
 - `/profile` — Profile shell

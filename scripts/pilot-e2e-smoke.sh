@@ -154,14 +154,27 @@ PY
   fi
 
   if [[ "${ROBOKASSA_ENABLED:-false}" == "true" ]]; then
-    robokassa_create="$(curl_json POST /api/payments/robokassa/create "{\"orderId\":\"${pending_order_id}\"}")"
-    if [[ "$robokassa_create" != *"auth.robokassa.ru"* && "$robokassa_create" != *"\"paymentUrl\""* ]]; then
-      fail "/api/payments/robokassa/create missing paymentUrl"
+    checkout_create="$(curl_json POST /api/checkout/create "$(cat "$GENERATE_PAYLOAD")")"
+    if [[ "$checkout_create" != *"auth.robokassa.ru"* && "$checkout_create" != *"\"paymentUrl\""* ]]; then
+      fail "/api/checkout/create missing paymentUrl"
     fi
-    pass "/api/payments/robokassa/create"
+    pass "/api/checkout/create"
+
+    checkout_order_id="$(
+      python3 - <<'PY' "$checkout_create"
+import json, sys
+print(json.loads(sys.argv[1])["orderId"])
+PY
+    )"
+
+    checkout_status_pending="$(curl_json GET "/api/checkout/${checkout_order_id}/status")"
+    if [[ "$checkout_status_pending" != *"\"canGenerate\":false"* && "$checkout_status_pending" != *"\"canGenerate\": false"* ]]; then
+      fail "/api/checkout/status should have canGenerate=false while pending"
+    fi
+    pass "/api/checkout/${checkout_order_id}/status (pending)"
 
     robokassa_result_ok="$(
-      SMOKE_BASE_URL="$BASE_URL" DEFAULT_TENANT_ID="${DEFAULT_TENANT_ID:-demo-tenant}" ROBOKASSA_PASSWORD2="${ROBOKASSA_PASSWORD2:-}" python3 - <<'PY' "$robokassa_create"
+      SMOKE_BASE_URL="$BASE_URL" DEFAULT_TENANT_ID="${DEFAULT_TENANT_ID:-demo-tenant}" ROBOKASSA_PASSWORD2="${ROBOKASSA_PASSWORD2:-}" python3 - <<'PY' "$checkout_create"
 import hashlib
 import json
 import os
@@ -169,7 +182,7 @@ import sys
 import urllib.parse
 import urllib.request
 
-payment = json.loads(sys.argv[1])
+checkout = json.loads(sys.argv[1])
 base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
 password2 = os.environ.get("ROBOKASSA_PASSWORD2", "")
 tenant_id = os.environ.get("DEFAULT_TENANT_ID", "demo-tenant")
@@ -177,9 +190,8 @@ if not password2:
     print("no")
     raise SystemExit(0)
 
-order_id = payment["orderId"]
-payment_id = payment["paymentId"]
-inv_id = int(payment["invId"])
+order_id = checkout["orderId"]
+payment_id = checkout["paymentId"]
 amount = 2490
 out_sum = f"{amount:.2f}"
 shp = {
@@ -187,6 +199,15 @@ shp = {
     "Shp_paymentId": payment_id,
     "Shp_tenantId": tenant_id,
 }
+create_req = urllib.request.Request(
+    f"{base_url}/api/payments/robokassa/create",
+    data=json.dumps({"orderId": order_id}).encode("utf-8"),
+    method="POST",
+    headers={"Content-Type": "application/json"},
+)
+with urllib.request.urlopen(create_req) as response:
+    payment = json.loads(response.read().decode("utf-8"))
+inv_id = int(payment["invId"])
 parts = [out_sum, str(inv_id), password2]
 parts.extend(f"{key}={value}" for key, value in sorted(shp.items()))
 signature = hashlib.md5(":".join(parts).encode("utf-8")).hexdigest().upper()
@@ -213,6 +234,37 @@ PY
       fail "/api/payments/robokassa/result simulated callback failed"
     fi
     pass "/api/payments/robokassa/result"
+
+    checkout_status_paid="$(curl_json GET "/api/checkout/${checkout_order_id}/status")"
+    if [[ "$checkout_status_paid" != *"\"canGenerate\":true"* && "$checkout_status_paid" != *"\"canGenerate\": true"* ]]; then
+      fail "/api/checkout/status should have canGenerate=true after payment"
+    fi
+    pass "/api/checkout/${checkout_order_id}/status (paid)"
+
+    checkout_generate="$(curl_json POST "/api/checkout/${checkout_order_id}/generate")"
+    if [[ "$checkout_generate" != *"\"generation_id\""* && "$checkout_generate" != *"\"generationId\""* ]]; then
+      fail "/api/checkout/generate missing generation id"
+    fi
+    pass "/api/checkout/${checkout_order_id}/generate"
+
+    checkout_order_ok="$(
+      SMOKE_BASE_URL="$BASE_URL" python3 - <<'PY' "$checkout_order_id"
+import json
+import os
+import sys
+import urllib.request
+
+order_id = sys.argv[1]
+base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
+orders = json.loads(urllib.request.urlopen(f"{base_url}/api/creator/orders?limit=50").read().decode("utf-8"))
+order = next(item for item in orders.get("items", []) if item.get("id") == order_id)
+print("yes" if order.get("generationStatus") == "completed" else "no")
+PY
+    )"
+    if [[ "$checkout_order_ok" != "yes" ]]; then
+      fail "checkout order generationStatus is not completed after generate"
+    fi
+    pass "checkout order generationStatus=completed"
   else
     payment_create="$(curl_json POST /api/payments/manual/create "{\"orderId\":\"${pending_order_id}\"}")"
     if [[ "$payment_create" != *"\"payment\""* ]]; then
