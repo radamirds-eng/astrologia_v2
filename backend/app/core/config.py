@@ -25,6 +25,10 @@ class Settings(BaseSettings):
     tenants_storage: str = "backend/data/tenants.json"
     analytics_storage: str = "backend/data/analytics_events.json"
     orders_storage: str = "backend/data/orders.json"
+    payments_storage: str = "backend/data/payments.json"
+    finance_ledger_storage: str = "backend/data/finance_ledger.json"
+    payout_requests_storage: str = "backend/data/payout_requests.json"
+    platform_fee_rate: float = 0.20
     astro_engine_mode: str = "dev"
     cors_allowed_origins: str = "http://localhost:3000,http://localhost:3001"
 
@@ -61,6 +65,18 @@ class Settings(BaseSettings):
     @property
     def orders_storage_path(self) -> Path:
         return self.resolve_path(self.orders_storage)
+
+    @property
+    def payments_storage_path(self) -> Path:
+        return self.resolve_path(self.payments_storage)
+
+    @property
+    def finance_ledger_storage_path(self) -> Path:
+        return self.resolve_path(self.finance_ledger_storage)
+
+    @property
+    def payout_requests_storage_path(self) -> Path:
+        return self.resolve_path(self.payout_requests_storage)
 
 
 settings = Settings()

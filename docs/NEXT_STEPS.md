@@ -40,26 +40,30 @@ Recommended development packages after monorepo foundation migration and creator
 
 ## 10. ORDERS-REPORTS-01 — Orders/Reports Backend + Creator Orders Adapter
 
-**Status: implemented.** Orders JSON storage, automatic order creation from successful `POST /api/generate`, creator orders/reports GET endpoints, and Creator Panel `/orders` API mode via `NEXT_PUBLIC_DATA_SOURCE=api`. Payment statuses are placeholders. See [ORDERS_REPORTS_BACKEND_API.md](./ORDERS_REPORTS_BACKEND_API.md).
+**Status: implemented.** Orders JSON storage, automatic order creation from successful `POST /api/generate`, creator orders/reports GET endpoints, and Creator Panel `/orders` API mode via `NEXT_PUBLIC_DATA_SOURCE=api`. See [ORDERS_REPORTS_BACKEND_API.md](./ORDERS_REPORTS_BACKEND_API.md).
 
-## 11. Backend Implementation Sequence
+## 11. PAYMENTS-FINANCE-FOUNDATION-01 — Payments Foundation + Finance Ledger + Creator Finance Adapter
 
-Recommended order after orders/reports MVP:
+**Status: implemented.** Manual/mock payments (`manual_mock` provider), finance ledger, payout request MVP, creator finance GET/POST endpoints, and Creator Panel `/finance` API mode via `NEXT_PUBLIC_DATA_SOURCE=api`. Demo modes preserved. See [PAYMENTS_FINANCE_FOUNDATION.md](./PAYMENTS_FINANCE_FOUNDATION.md).
 
-1. **PAYMENTS-FINANCE-FOUNDATION-01** — Payments Foundation + Finance Ledger + Creator Finance Adapter
+## 12. Backend Implementation Sequence
 
-## 12. Creator Panel Presentation Mode (RU)
+Recommended order after payments/finance foundation:
+
+1. **PAYMENT-PROVIDER-01** — Real Payment Provider Integration
+
+## 13. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 13. Astro Precision and Ephemeris Data
+## 14. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 14. Backend API Contract Finalization
+## 15. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **PAYMENTS-FINANCE-FOUNDATION-01** (payments foundation + finance ledger + Creator finance adapter) as the next integration package.
+Continue with **PAYMENT-PROVIDER-01** (real payment provider integration) as the next integration package.

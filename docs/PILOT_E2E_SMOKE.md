@@ -257,4 +257,4 @@ cd backend && python3 -m pytest
 
 ## Next package
 
-**PAYMENTS-FINANCE-FOUNDATION-01** — Payments foundation + finance ledger + Creator finance adapter
+**PAYMENT-PROVIDER-01** — Real payment provider integration

@@ -117,5 +117,81 @@ else
   echo "SKIP: orders checks require generation payload"
 fi
 
+# 9. Manual payment + finance summary
+if [[ -f "$GENERATE_PAYLOAD" ]]; then
+  orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
+  pending_order_id="$(
+    python3 - <<'PY' "$orders_for_payment"
+import json, sys
+data = json.loads(sys.argv[1])
+for item in data.get("items", []):
+    if item.get("paymentStatus") == "pending_payment":
+        print(item["id"])
+        break
+PY
+  )"
+
+  if [[ -z "$pending_order_id" ]]; then
+    generate_for_payment="$(curl_json POST /api/generate "$(cat "$GENERATE_PAYLOAD")")"
+    if [[ "$generate_for_payment" != *"\"generation_id\""* && "$generate_for_payment" != *"\"generationId\""* ]]; then
+      fail "/api/generate for payment flow missing generation id"
+    fi
+    orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
+    pending_order_id="$(
+      python3 - <<'PY' "$orders_for_payment"
+import json, sys
+data = json.loads(sys.argv[1])
+for item in data.get("items", []):
+    if item.get("paymentStatus") == "pending_payment":
+        print(item["id"])
+        break
+PY
+    )"
+  fi
+
+  if [[ -z "$pending_order_id" ]]; then
+    fail "No pending_payment order found for manual payment smoke"
+  fi
+
+  payment_create="$(curl_json POST /api/payments/manual/create "{\"orderId\":\"${pending_order_id}\"}")"
+  if [[ "$payment_create" != *"\"payment\""* ]]; then
+    fail "/api/payments/manual/create missing payment"
+  fi
+
+  payment_id="$(
+    python3 - <<'PY' "$payment_create"
+import json, sys
+print(json.loads(sys.argv[1])["payment"]["id"])
+PY
+  )"
+
+  payment_complete="$(curl_json POST /api/payments/manual/complete "{\"paymentId\":\"${payment_id}\"}")"
+  if [[ "$payment_complete" != *"\"paid\""* && "$payment_complete" != *"\"status\""* ]]; then
+    fail "/api/payments/manual/complete unexpected response"
+  fi
+  pass "/api/payments/manual/create + /complete"
+
+  finance_summary="$(curl_json GET /api/creator/finance/summary)"
+  if [[ "$finance_summary" != *"\"grossRevenue\""* && "$finance_summary" != *"\"gross_revenue\""* ]]; then
+    fail "/api/creator/finance/summary missing grossRevenue"
+  fi
+
+  finance_ok="$(
+    python3 - <<'PY' "$finance_summary"
+import json, sys
+data = json.loads(sys.argv[1])
+gross = data.get("grossRevenue", data.get("gross_revenue", 0))
+share = data.get("creatorShare", data.get("creator_share", 0))
+print("yes" if gross > 0 or share > 0 else "no")
+PY
+  )"
+  if [[ "$finance_ok" != "yes" ]]; then
+    fail "/api/creator/finance/summary has zero revenue after manual payment"
+  fi
+  pass "/api/creator/finance/summary"
+else
+  echo "SKIP: finance checks require generation payload"
+fi
+
 echo
 echo "All backend smoke checks passed."

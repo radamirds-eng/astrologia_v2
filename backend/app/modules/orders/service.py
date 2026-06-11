@@ -217,3 +217,17 @@ def get_creator_report(
             parsed = CreatorOrderRecord.model_validate(order)
             return CreatorReportDetailResponse(report=_order_to_report(parsed), order=parsed)
     raise AppError("REPORT_NOT_FOUND", "Report not found", 404)
+
+
+def update_order_payment_status(
+    order_id: str,
+    payment_status: str,
+    store: OrdersStore | None = None,
+) -> CreatorOrderRecord:
+    orders = _get_store(store)
+    record = orders.get(order_id)
+    now = datetime.now(tz=UTC).isoformat().replace("+00:00", "Z")
+    record["paymentStatus"] = payment_status
+    record["updatedAt"] = now
+    orders.save(record)
+    return CreatorOrderRecord.model_validate(record)

@@ -9,7 +9,7 @@ export function OrdersBackendNote({ dataSource }: OrdersBackendNoteProps) {
         <p className="font-medium">Заказы из backend (API mode)</p>
         <p className="mt-2">
           Данные загружаются из `GET /api/creator/orders` после успешной генерации через `POST /api/generate`.
-          Статусы оплаты — placeholder до PAYMENTS-FINANCE-FOUNDATION-01.
+          Оплата: manual payment через `POST /api/payments/manual/create` и `/complete`.
         </p>
       </div>
     );

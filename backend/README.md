@@ -30,6 +30,12 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `GET /api/creator/orders/{order_id}` — order detail
 - `GET /api/creator/reports` — report list derived from orders
 - `GET /api/creator/reports/{report_id}` — report detail by generation id
+- `POST /api/payments/manual/create` — create pending manual payment for order
+- `POST /api/payments/manual/complete` — complete manual payment; update order + ledger
+- `GET /api/creator/finance/summary` — creator finance summary (default tenant)
+- `GET /api/creator/finance/transactions` — finance ledger entries
+- `GET /api/creator/finance/payout-requests` — payout request history
+- `POST /api/creator/finance/payout-requests` — create payout request
 
 ## Local Development
 
@@ -67,6 +73,10 @@ Relevant backend env vars:
 - `TENANTS_STORAGE=backend/data/tenants.json`
 - `ANALYTICS_STORAGE=backend/data/analytics_events.json`
 - `ORDERS_STORAGE=backend/data/orders.json`
+- `PAYMENTS_STORAGE=backend/data/payments.json`
+- `FINANCE_LEDGER_STORAGE=backend/data/finance_ledger.json`
+- `PAYOUT_REQUESTS_STORAGE=backend/data/payout_requests.json`
+- `PLATFORM_FEE_RATE=0.20`
 - `ASTRO_ENGINE_MODE=dev|real`
 - `CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001`
 

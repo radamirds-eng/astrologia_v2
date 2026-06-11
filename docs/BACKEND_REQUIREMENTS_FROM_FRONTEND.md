@@ -86,8 +86,8 @@ Primary tenant config type: `TenantRuntimeConfig` in `packages/api-contracts/src
 | Mini App live config | Hardcoded default | `DEFAULT_TENANT_RUNTIME_CONFIG` when no preview | Same public runtime endpoint |
 | Overview metrics | Mock | `mockPanelData.ts`, `OverviewDemoFunnel` | Overview/summary API (P1) |
 | Analytics | Mock | `getAnalyticsMockSnapshot()` — bypasses `analyticsRepository` | Analytics events + summary APIs |
-| Finance | Mock | `getFinanceMockSnapshot()` — bypasses `financeRepository` | Finance summary/transactions/payouts APIs |
-| Orders | Mock | `getOrdersMockSnapshot()` — no repository yet | Orders/reports APIs |
+| Finance | Mock / API | `getFinanceMockSnapshot()` or `/api/creator/finance/*` via `NEXT_PUBLIC_DATA_SOURCE=api` | Finance summary/transactions/payouts APIs |
+| Orders | Mock / API | `getOrdersMockSnapshot()` or `/api/creator/orders` via `NEXT_PUBLIC_DATA_SOURCE=api` | Orders/reports APIs |
 | Platform settings | Placeholders | `ComingSoonPanel` for account, notifications, integrations, Telegram, payments, audit | Platform settings + audit APIs (P2) |
 | Creator auth | Demo | `demoAuthRepository` grants all 7 frontend permissions | `GET /api/creator/session`, permissions API |
 | Mini App generation | Demo or API | `demo`: local mock; `api`: readiness + generate only | Extend with tenant-scoped generation + order linkage (P1) |
@@ -561,10 +561,10 @@ sequenceDiagram
 | Step | Action |
 |------|--------|
 | C1 | Implement orders/reports APIs | **Done (ORDERS-REPORTS-01)** |
-| C2 | Implement finance summary/transactions/payouts | Pending |
+| C2 | Implement finance summary/transactions/payouts | **Done — PAYMENTS-FINANCE-FOUNDATION-01** |
 | C3 | Add `view_orders` to backend; update frontend adapter (not UI) to use it | **Done (AUTH-CREATOR-01 + ORDERS-REPORTS-01)** |
 | C4 | Link `POST /api/generate` to order context | **Done (ORDERS-REPORTS-01)** |
-| C5 | Switch `/finance` and `/orders` from mock to API | **Partial — `/orders` done; `/finance` pending** |
+| C5 | Switch `/finance` and `/orders` from mock to API | **Done** |
 
 ### Phase D — Platform P2
 

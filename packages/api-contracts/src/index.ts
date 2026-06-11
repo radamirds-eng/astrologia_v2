@@ -36,6 +36,24 @@ export type {
   OrderGenerationStatus,
   OrderPaymentStatus,
 } from "./ordersBackend";
+export * from "./financeBackend";
+export type {
+  CompleteManualPaymentRequest,
+  CreateManualPaymentRequest,
+  CreatePayoutRequestRequest,
+  CreatorFinanceSummaryResponse,
+  CreatorFinanceTransactionsResponse,
+  CreatorPayoutRequestsResponse,
+  FinanceLedgerEntry,
+  FinanceLedgerEntryType,
+  PaymentProvider,
+  PaymentRecord,
+  PaymentRecordStatus,
+  PaymentResponse,
+  PayoutRequest,
+  PayoutRequestResponse,
+  PayoutRequestStatus,
+} from "./financeBackend";
 export * from "./tenantRuntime";
 export * from "./tenantBackend";
 export * from "./tenantPreview";

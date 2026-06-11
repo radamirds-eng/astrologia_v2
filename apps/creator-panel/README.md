@@ -97,9 +97,20 @@ The `/orders` dashboard uses `NEXT_PUBLIC_DATA_SOURCE`:
 | `demo` (default) | Local mock snapshot via `getOrdersMockSnapshot()` |
 | `api` | Fetches `/api/creator/orders` and maps to existing UI types |
 
-Orders are created automatically after successful backend generation. Payment statuses are placeholders until PAYMENTS-FINANCE-FOUNDATION-01.
+Orders are created automatically after successful backend generation. Manual payment via `/api/payments/manual/*` updates order payment status and finance ledger.
 
 See [docs/ORDERS_REPORTS_BACKEND_API.md](../../docs/ORDERS_REPORTS_BACKEND_API.md).
+
+### Finance Data Source
+
+The `/finance` dashboard uses `NEXT_PUBLIC_DATA_SOURCE`:
+
+| Mode | Behavior |
+|------|----------|
+| `demo` (default) | Local mock snapshot via `getFinanceMockSnapshot()` |
+| `api` | Fetches `/api/creator/finance/*` and maps to existing UI types |
+
+See [docs/PAYMENTS_FINANCE_FOUNDATION.md](../../docs/PAYMENTS_FINANCE_FOUNDATION.md).
 
 See [docs/TENANT_BACKEND_API.md](../../docs/TENANT_BACKEND_API.md) for endpoint details and local smoke steps.
 
