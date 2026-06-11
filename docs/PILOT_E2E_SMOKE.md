@@ -255,8 +255,8 @@ cd backend && python3 -m pytest
 - [MINIAPP_BACKEND_INTEGRATION.md](./MINIAPP_BACKEND_INTEGRATION.md) — Mini App generation + runtime adapters
 - [LOCAL_DEV.md](./LOCAL_DEV.md) — local service setup
 
-When `ROBOKASSA_ENABLED=true` and `ROBOKASSA_PASSWORD2` is set, `scripts/pilot-e2e-smoke.sh` also runs the checkout flow: `POST /api/checkout/create` → simulated ResultURL → status poll → `POST /api/checkout/{orderId}/generate`. See [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md).
+When `ROBOKASSA_ENABLED=true` and `ROBOKASSA_PASSWORD2` is set, `scripts/pilot-e2e-smoke.sh` runs the full paid checkout smoke with verbose output. See [PILOT_PAID_SMOKE.md](./PILOT_PAID_SMOKE.md) and [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md).
 
 ## Next package
 
-**PILOT-PAID-01** — Paid pilot smoke + Robokassa hardening
+**PILOT-RELEASE-01** — Production readiness / pilot launch checklist

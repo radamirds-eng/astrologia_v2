@@ -97,6 +97,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 - [Payments & Finance Foundation](docs/PAYMENTS_FINANCE_FOUNDATION.md)
 - [Robokassa Payment Provider](docs/PAYMENT_PROVIDER_ROBOKASSA.md)
 - [Checkout Flow](docs/CHECKOUT_FLOW.md)
+- [Paid Pilot Smoke](docs/PILOT_PAID_SMOKE.md)
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)

@@ -125,8 +125,10 @@ function mapOrderRow(order: CreatorOrderRecord): OrdersOrderRow {
         : "—",
       internalNotesPlaceholder:
         order.paymentStatus === "pending_payment"
-          ? "Оплата пока не подключена — статус placeholder до PAYMENTS-FINANCE-FOUNDATION-01."
-          : "Отчёт создан через backend generation API."
+          ? "Ожидает оплату через Robokassa checkout или manual payment."
+          : order.paymentStatus === "paid"
+            ? "Оплачен через backend (Robokassa ResultURL или manual payment)."
+            : "Отчёт создан через backend generation API."
     }
   };
 }
@@ -150,7 +152,7 @@ function buildSummaryCards(orders: OrdersOrderRow[], periodLabel: string): Order
     { label: "Генерируются", value: formatCount(generating), helper: `API · ${periodLabel}` },
     { label: "Готовы", value: formatCount(ready), helper: `API · ${periodLabel}` },
     { label: "Ошибки генерации", value: formatCount(generationErrors), helper: `API · ${periodLabel}` },
-    { label: "Выручка (placeholder)", value: formatCurrency(revenue), helper: `Без реальных оплат · ${periodLabel}` },
+    { label: "Выручка", value: formatCurrency(revenue), helper: `Paid orders · ${periodLabel}` },
     { label: "Средний чек", value: formatCurrency(averageCheck), helper: `API · ${periodLabel}` }
   ];
 }
@@ -161,19 +163,19 @@ function buildPipeline(orders: OrdersOrderRow[]): OrdersPipelineStage[] {
       id: "created",
       label: "Создан",
       count: orders.length,
-      explanation: "Заказы из backend generation"
+      explanation: "Checkout или legacy generate"
     },
     {
       id: "awaiting_payment",
       label: "Ожидает оплаты",
       count: orders.filter((order) => order.paymentStatus === "Ожидает").length,
-      explanation: "Placeholder до payments backend"
+      explanation: "Pending checkout / legacy post-gen orders"
     },
     {
       id: "paid",
       label: "Оплачен",
       count: orders.filter((order) => order.paymentStatus === "Оплачен").length,
-      explanation: "Placeholder до payments backend"
+      explanation: "Robokassa ResultURL или manual payment"
     },
     {
       id: "generating",

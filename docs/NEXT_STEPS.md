@@ -54,24 +54,28 @@ Recommended development packages after monorepo foundation migration and creator
 
 **Status: implemented.** Checkout endpoints (`/api/checkout/*`), order-before-generation with Robokassa, Mini App confirmation redirect + payment success/fail pages with status polling. Free/demo generation unchanged. See [CHECKOUT_FLOW.md](./CHECKOUT_FLOW.md).
 
-## 14. Backend Implementation Sequence
+## 14. PILOT-PAID-01 — Paid Pilot Smoke + Robokassa Hardening
 
-Recommended order after checkout flow:
+**Status: implemented.** Paid pilot runbook, hardened smoke script with verbose checkout path, edge-case tests, Mini App payment UX hardening, Creator Panel paid-order notes. See [PILOT_PAID_SMOKE.md](./PILOT_PAID_SMOKE.md).
 
-1. **PILOT-PAID-01** — Paid Pilot Smoke + Robokassa Hardening
+## 15. Backend Implementation Sequence
 
-## 15. Creator Panel Presentation Mode (RU)
+Recommended order after paid pilot hardening:
+
+1. **PILOT-RELEASE-01** — Production Readiness / Deployment Env / Pilot Launch Checklist
+
+## 16. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 16. Astro Precision and Ephemeris Data
+## 17. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 17. Backend API Contract Finalization
+## 18. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **PILOT-PAID-01** (paid pilot smoke + Robokassa hardening) as the next integration package.
+Continue with **PILOT-RELEASE-01** (production readiness / pilot launch checklist) as the next integration package.

@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -247,3 +249,100 @@ def test_existing_finance_summary_after_checkout_payment(checkout_storage):
     _simulate_robokassa_result(payment)
     summary = client.get("/api/creator/finance/summary").json()
     assert summary["grossRevenue"] > 0
+
+
+def test_checkout_status_unknown_order_returns_404(checkout_storage):
+    response = client.get("/api/checkout/ord-unknown999/status")
+    assert response.status_code == 404
+    assert response.json()["error_code"] == "ORDER_NOT_FOUND"
+
+
+def test_checkout_create_robokassa_disabled_returns_provider_unavailable(checkout_storage):
+    settings.robokassa_enabled = False
+    response = client.post("/api/checkout/create", json=LOW_TICKET_PAYLOAD)
+    assert response.status_code == 503
+    assert response.json()["error_code"] == "CHECKOUT_PROVIDER_UNAVAILABLE"
+
+
+def test_checkout_create_cleans_up_order_on_payment_failure(checkout_storage, monkeypatch):
+    from app.main import app
+
+    def _fail_payment(*args, **kwargs):
+        raise RuntimeError("simulated payment failure")
+
+    monkeypatch.setattr(
+        "app.modules.checkout.service.create_robokassa_payment",
+        _fail_payment,
+    )
+    fail_client = TestClient(app, raise_server_exceptions=False)
+    response = fail_client.post("/api/checkout/create", json=LOW_TICKET_PAYLOAD)
+    assert response.status_code == 500
+    orders = fail_client.get("/api/creator/orders?period=90d&limit=50").json()["items"]
+    assert orders == []
+
+
+def test_checkout_duplicate_result_url_does_not_duplicate_ledger(checkout_storage):
+    from pathlib import Path
+
+    checkout = _create_checkout(checkout_storage)
+    payment = client.post("/api/payments/robokassa/create", json={"orderId": checkout["orderId"]}).json()
+    fields = {
+        "OutSum": f"{2490:.2f}",
+        "InvId": str(payment["invId"]),
+    }
+    shp_params = _build_shp_params(
+        order_id=payment["orderId"],
+        payment_id=payment["paymentId"],
+        tenant_id=settings.default_tenant_id,
+    )
+    signature_base = build_result_signature_base(
+        out_sum=fields["OutSum"],
+        inv_id=int(payment["invId"]),
+        password2=TEST_PASSWORD2,
+        shp_params=shp_params,
+    )
+    signature_value = build_robokassa_signature(signature_base, "md5")
+    payload = {**fields, "SignatureValue": signature_value, **shp_params}
+    client.post("/api/payments/robokassa/result", data=payload)
+    client.post("/api/payments/robokassa/result", data=payload)
+    entries = json.loads(Path(settings.finance_ledger_storage).read_text(encoding="utf-8"))
+    assert len(entries) == 3
+
+
+def test_checkout_duplicate_generate_does_not_duplicate_generation(checkout_storage):
+    from pathlib import Path
+
+    checkout = _create_checkout(checkout_storage)
+    payment = client.post("/api/payments/robokassa/create", json={"orderId": checkout["orderId"]}).json()
+    _simulate_robokassa_result(payment)
+    first = client.post(f"/api/checkout/{checkout['orderId']}/generate").json()
+    before_count = len(json.loads(Path(settings.generations_storage).read_text(encoding="utf-8")))
+    second = client.post(f"/api/checkout/{checkout['orderId']}/generate").json()
+    after_count = len(json.loads(Path(settings.generations_storage).read_text(encoding="utf-8")))
+    assert first["generation_id"] == second["generation_id"]
+    assert before_count == after_count
+
+
+def test_robokassa_success_redirect_does_not_enable_generation(checkout_storage):
+    checkout = _create_checkout(checkout_storage)
+    success = client.get("/api/payments/robokassa/success")
+    assert success.status_code == 200
+    status = client.get(f"/api/checkout/{checkout['orderId']}/status").json()
+    assert status["canGenerate"] is False
+    assert status["paymentStatus"] == "pending_payment"
+
+
+def test_robokassa_fail_redirect_does_not_mark_paid(checkout_storage):
+    checkout = _create_checkout(checkout_storage)
+    fail = client.get("/api/payments/robokassa/fail")
+    assert fail.status_code == 200
+    status = client.get(f"/api/checkout/{checkout['orderId']}/status").json()
+    assert status["canGenerate"] is False
+    assert status["paymentStatus"] == "pending_payment"
+
+
+def test_checkout_payment_url_has_required_params(checkout_storage):
+    checkout = _create_checkout(checkout_storage)
+    payment_url = checkout["paymentUrl"]
+    for param in ("MerchantLogin=", "OutSum=", "InvId=", "SignatureValue="):
+        assert param in payment_url

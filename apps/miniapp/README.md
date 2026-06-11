@@ -50,7 +50,7 @@ Runtime and generation sources are independent. Example: backend runtime + demo 
 
 P0 events: `app_open`, `product_view`, `form_start`, `form_submit`, `payment_started`, `payment_completed`, `report_generated`. Analytics failures never block user flows.
 
-Paid checkout (API mode): confirmation → Robokassa → `/payment/success` (poll status) → generate. See [docs/CHECKOUT_FLOW.md](../../docs/CHECKOUT_FLOW.md).
+Paid checkout (API mode): confirmation → Robokassa → `/payment/success` (poll status) → generate. See [docs/CHECKOUT_FLOW.md](../../docs/CHECKOUT_FLOW.md) and [docs/PILOT_PAID_SMOKE.md](../../docs/PILOT_PAID_SMOKE.md).
 
 See [docs/ANALYTICS_BACKEND_API.md](../../docs/ANALYTICS_BACKEND_API.md).
 

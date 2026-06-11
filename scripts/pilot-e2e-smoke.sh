@@ -117,64 +117,68 @@ else
   echo "SKIP: orders checks require generation payload"
 fi
 
-# 9. Manual payment + finance summary
+# 9. Payment + finance summary
 if [[ -f "$GENERATE_PAYLOAD" ]]; then
-  orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
-  pending_order_id="$(
-    python3 - <<'PY' "$orders_for_payment"
-import json, sys
-data = json.loads(sys.argv[1])
-for item in data.get("items", []):
-    if item.get("paymentStatus") == "pending_payment":
-        print(item["id"])
-        break
-PY
-  )"
-
-  if [[ -z "$pending_order_id" ]]; then
-    generate_for_payment="$(curl_json POST /api/generate "$(cat "$GENERATE_PAYLOAD")")"
-    if [[ "$generate_for_payment" != *"\"generation_id\""* && "$generate_for_payment" != *"\"generationId\""* ]]; then
-      fail "/api/generate for payment flow missing generation id"
+  if [[ "${ROBOKASSA_ENABLED:-false}" == "true" ]]; then
+    if [[ -z "${ROBOKASSA_PASSWORD2:-}" ]]; then
+      fail "ROBOKASSA_ENABLED=true requires ROBOKASSA_PASSWORD2 for simulated ResultURL"
     fi
-    orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
-    pending_order_id="$(
-      python3 - <<'PY' "$orders_for_payment"
+
+    echo
+    echo "=== PILOT-PAID-01 Robokassa checkout smoke ==="
+
+    finance_before="$(curl_json GET /api/creator/finance/summary)"
+    gross_before="$(
+      python3 - <<'PY' "$finance_before"
 import json, sys
 data = json.loads(sys.argv[1])
-for item in data.get("items", []):
-    if item.get("paymentStatus") == "pending_payment":
-        print(item["id"])
-        break
+print(data.get("grossRevenue", data.get("gross_revenue", 0)))
 PY
     )"
-  fi
 
-  if [[ -z "$pending_order_id" ]]; then
-    fail "No pending_payment order found for payment smoke"
-  fi
-
-  if [[ "${ROBOKASSA_ENABLED:-false}" == "true" ]]; then
     checkout_create="$(curl_json POST /api/checkout/create "$(cat "$GENERATE_PAYLOAD")")"
-    if [[ "$checkout_create" != *"auth.robokassa.ru"* && "$checkout_create" != *"\"paymentUrl\""* ]]; then
-      fail "/api/checkout/create missing paymentUrl"
-    fi
-    pass "/api/checkout/create"
-
     checkout_order_id="$(
       python3 - <<'PY' "$checkout_create"
 import json, sys
 print(json.loads(sys.argv[1])["orderId"])
 PY
     )"
+    checkout_payment_id="$(
+      python3 - <<'PY' "$checkout_create"
+import json, sys
+print(json.loads(sys.argv[1])["paymentId"])
+PY
+    )"
+    checkout_payment_url="$(
+      python3 - <<'PY' "$checkout_create"
+import json, sys
+print(json.loads(sys.argv[1])["paymentUrl"])
+PY
+    )"
+
+    echo "checkout orderId=${checkout_order_id}"
+    echo "checkout paymentId=${checkout_payment_id}"
+    echo "checkout paymentUrl=${checkout_payment_url}"
+
+    if [[ "$checkout_payment_url" != *"auth.robokassa.ru"* && "$checkout_payment_url" != *"MerchantLogin="* ]]; then
+      fail "/api/checkout/create missing Robokassa paymentUrl"
+    fi
+    for param in MerchantLogin OutSum InvId SignatureValue; do
+      if [[ "$checkout_payment_url" != *"${param}="* ]]; then
+        fail "paymentUrl missing required param ${param}"
+      fi
+    done
+    pass "/api/checkout/create"
 
     checkout_status_pending="$(curl_json GET "/api/checkout/${checkout_order_id}/status")"
+    echo "checkout status (pending)=${checkout_status_pending}"
     if [[ "$checkout_status_pending" != *"\"canGenerate\":false"* && "$checkout_status_pending" != *"\"canGenerate\": false"* ]]; then
       fail "/api/checkout/status should have canGenerate=false while pending"
     fi
     pass "/api/checkout/${checkout_order_id}/status (pending)"
 
-    robokassa_result_ok="$(
-      SMOKE_BASE_URL="$BASE_URL" DEFAULT_TENANT_ID="${DEFAULT_TENANT_ID:-demo-tenant}" ROBOKASSA_PASSWORD2="${ROBOKASSA_PASSWORD2:-}" python3 - <<'PY' "$checkout_create"
+    robokassa_smoke="$(
+      SMOKE_BASE_URL="$BASE_URL" DEFAULT_TENANT_ID="${DEFAULT_TENANT_ID:-demo-tenant}" ROBOKASSA_PASSWORD2="${ROBOKASSA_PASSWORD2}" python3 - <<'PY' "$checkout_create"
 import hashlib
 import json
 import os
@@ -186,9 +190,6 @@ checkout = json.loads(sys.argv[1])
 base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
 password2 = os.environ.get("ROBOKASSA_PASSWORD2", "")
 tenant_id = os.environ.get("DEFAULT_TENANT_ID", "demo-tenant")
-if not password2:
-    print("no")
-    raise SystemExit(0)
 
 order_id = checkout["orderId"]
 payment_id = checkout["paymentId"]
@@ -227,45 +228,177 @@ request = urllib.request.Request(
 )
 with urllib.request.urlopen(request) as response:
     body = response.read().decode("utf-8")
-print("yes" if body == f"OK{inv_id}" else "no")
+print(json.dumps({"invId": inv_id, "resultBody": body, "ok": body == f"OK{inv_id}"}))
 PY
     )"
+
+    robokassa_inv_id="$(
+      python3 - <<'PY' "$robokassa_smoke"
+import json, sys
+print(json.loads(sys.argv[1])["invId"])
+PY
+    )"
+    robokassa_result_body="$(
+      python3 - <<'PY' "$robokassa_smoke"
+import json, sys
+print(json.loads(sys.argv[1])["resultBody"])
+PY
+    )"
+    robokassa_result_ok="$(
+      python3 - <<'PY' "$robokassa_smoke"
+import json, sys
+print("yes" if json.loads(sys.argv[1])["ok"] else "no")
+PY
+    )"
+
+    echo "robokassa invId=${robokassa_inv_id}"
+    echo "robokassa resultBody=${robokassa_result_body}"
+
     if [[ "$robokassa_result_ok" != "yes" ]]; then
-      fail "/api/payments/robokassa/result simulated callback failed"
+      fail "/api/payments/robokassa/result simulated callback failed (expected OK${robokassa_inv_id})"
     fi
     pass "/api/payments/robokassa/result"
 
     checkout_status_paid="$(curl_json GET "/api/checkout/${checkout_order_id}/status")"
+    echo "checkout status (paid)=${checkout_status_paid}"
     if [[ "$checkout_status_paid" != *"\"canGenerate\":true"* && "$checkout_status_paid" != *"\"canGenerate\": true"* ]]; then
       fail "/api/checkout/status should have canGenerate=true after payment"
     fi
     pass "/api/checkout/${checkout_order_id}/status (paid)"
 
     checkout_generate="$(curl_json POST "/api/checkout/${checkout_order_id}/generate")"
-    if [[ "$checkout_generate" != *"\"generation_id\""* && "$checkout_generate" != *"\"generationId\""* ]]; then
+    checkout_generation_id="$(
+      python3 - <<'PY' "$checkout_generate"
+import json, sys
+data = json.loads(sys.argv[1])
+print(data.get("generation_id") or data.get("generationId") or "")
+PY
+    )"
+    echo "checkout generationId=${checkout_generation_id}"
+    if [[ -z "$checkout_generation_id" ]]; then
       fail "/api/checkout/generate missing generation id"
     fi
     pass "/api/checkout/${checkout_order_id}/generate"
 
-    checkout_order_ok="$(
-      SMOKE_BASE_URL="$BASE_URL" python3 - <<'PY' "$checkout_order_id"
+    checkout_order_check="$(
+      SMOKE_BASE_URL="$BASE_URL" python3 - <<'PY' "$checkout_order_id" "$checkout_generation_id"
 import json
 import os
 import sys
 import urllib.request
 
-order_id = sys.argv[1]
+order_id, generation_id = sys.argv[1], sys.argv[2]
 base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
 orders = json.loads(urllib.request.urlopen(f"{base_url}/api/creator/orders?limit=50").read().decode("utf-8"))
-order = next(item for item in orders.get("items", []) if item.get("id") == order_id)
-print("yes" if order.get("generationStatus") == "completed" else "no")
+items = orders.get("items", [])
+matching = [item for item in items if item.get("id") == order_id]
+if len(matching) != 1:
+    print("duplicate")
+    raise SystemExit(0)
+order = matching[0]
+if order.get("generationStatus") != "completed":
+    print("not_completed")
+    raise SystemExit(0)
+if order.get("report", {}).get("generationId") != generation_id:
+    print("report_mismatch")
+    raise SystemExit(0)
+if order.get("paymentStatus") != "paid":
+    print("not_paid")
+    raise SystemExit(0)
+print("yes")
 PY
     )"
-    if [[ "$checkout_order_ok" != "yes" ]]; then
-      fail "checkout order generationStatus is not completed after generate"
+    if [[ "$checkout_order_check" == "duplicate" ]]; then
+      fail "checkout flow created duplicate orders"
     fi
-    pass "checkout order generationStatus=completed"
+    if [[ "$checkout_order_check" != "yes" ]]; then
+      fail "checkout order state invalid after generate (${checkout_order_check})"
+    fi
+    pass "checkout order linked + no duplicate"
+
+    creator_order_ok="$(
+      SMOKE_BASE_URL="$BASE_URL" python3 - <<'PY' "$checkout_order_id"
+import json, os, sys, urllib.request
+order_id = sys.argv[1]
+base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
+detail = json.loads(urllib.request.urlopen(f"{base_url}/api/creator/orders/{order_id}").read().decode("utf-8"))
+print("yes" if detail.get("order", {}).get("paymentStatus") == "paid" else "no")
+PY
+    )"
+    if [[ "$creator_order_ok" != "yes" ]]; then
+      fail "/api/creator/orders/{orderId} does not show paid status"
+    fi
+    pass "/api/creator/orders/${checkout_order_id} (paid)"
+
+    finance_summary="$(curl_json GET /api/creator/finance/summary)"
+    echo "finance summary=${finance_summary}"
+    gross_after="$(
+      python3 - <<'PY' "$finance_summary"
+import json, sys
+data = json.loads(sys.argv[1])
+print(data.get("grossRevenue", data.get("gross_revenue", 0)))
+PY
+    )"
+    finance_increased="$(
+      python3 - <<'PY' "$gross_before" "$gross_after"
+import sys
+before = float(sys.argv[1])
+after = float(sys.argv[2])
+print("yes" if after > before else "no")
+PY
+    )"
+    if [[ "$finance_increased" != "yes" ]]; then
+      fail "/api/creator/finance/summary grossRevenue did not increase after checkout payment"
+    fi
+    pass "/api/creator/finance/summary (increased)"
+
+    finance_tx_ok="$(
+      SMOKE_BASE_URL="$BASE_URL" python3 - <<'PY'
+import json, os, urllib.request
+base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
+data = json.loads(urllib.request.urlopen(f"{base_url}/api/creator/finance/transactions?limit=20").read().decode("utf-8"))
+print("yes" if len(data.get("items", [])) > 0 else "no")
+PY
+    )"
+    if [[ "$finance_tx_ok" != "yes" ]]; then
+      fail "/api/creator/finance/transactions has no ledger entries"
+    fi
+    pass "/api/creator/finance/transactions"
   else
+    orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
+    pending_order_id="$(
+      python3 - <<'PY' "$orders_for_payment"
+import json, sys
+data = json.loads(sys.argv[1])
+for item in data.get("items", []):
+    if item.get("paymentStatus") == "pending_payment":
+        print(item["id"])
+        break
+PY
+    )"
+
+    if [[ -z "$pending_order_id" ]]; then
+      generate_for_payment="$(curl_json POST /api/generate "$(cat "$GENERATE_PAYLOAD")")"
+      if [[ "$generate_for_payment" != *"\"generation_id\""* && "$generate_for_payment" != *"\"generationId\""* ]]; then
+        fail "/api/generate for payment flow missing generation id"
+      fi
+      orders_for_payment="$(curl_json GET "/api/creator/orders?limit=50")"
+      pending_order_id="$(
+        python3 - <<'PY' "$orders_for_payment"
+import json, sys
+data = json.loads(sys.argv[1])
+for item in data.get("items", []):
+    if item.get("paymentStatus") == "pending_payment":
+        print(item["id"])
+        break
+PY
+      )"
+    fi
+
+    if [[ -z "$pending_order_id" ]]; then
+      fail "No pending_payment order found for manual payment smoke"
+    fi
+
     payment_create="$(curl_json POST /api/payments/manual/create "{\"orderId\":\"${pending_order_id}\"}")"
     if [[ "$payment_create" != *"\"payment\""* ]]; then
       fail "/api/payments/manual/create missing payment"
@@ -283,26 +416,26 @@ PY
       fail "/api/payments/manual/complete unexpected response"
     fi
     pass "/api/payments/manual/create + /complete"
-  fi
 
-  finance_summary="$(curl_json GET /api/creator/finance/summary)"
-  if [[ "$finance_summary" != *"\"grossRevenue\""* && "$finance_summary" != *"\"gross_revenue\""* ]]; then
-    fail "/api/creator/finance/summary missing grossRevenue"
-  fi
+    finance_summary="$(curl_json GET /api/creator/finance/summary)"
+    if [[ "$finance_summary" != *"\"grossRevenue\""* && "$finance_summary" != *"\"gross_revenue\""* ]]; then
+      fail "/api/creator/finance/summary missing grossRevenue"
+    fi
 
-  finance_ok="$(
-    python3 - <<'PY' "$finance_summary"
+    finance_ok="$(
+      python3 - <<'PY' "$finance_summary"
 import json, sys
 data = json.loads(sys.argv[1])
 gross = data.get("grossRevenue", data.get("gross_revenue", 0))
 share = data.get("creatorShare", data.get("creator_share", 0))
 print("yes" if gross > 0 or share > 0 else "no")
 PY
-  )"
-  if [[ "$finance_ok" != "yes" ]]; then
-    fail "/api/creator/finance/summary has zero revenue after manual payment"
+    )"
+    if [[ "$finance_ok" != "yes" ]]; then
+      fail "/api/creator/finance/summary has zero revenue after manual payment"
+    fi
+    pass "/api/creator/finance/summary"
   fi
-  pass "/api/creator/finance/summary"
 else
   echo "SKIP: finance checks require generation payload"
 fi

@@ -70,4 +70,4 @@ ROBOKASSA_ENABLED=true ROBOKASSA_PASSWORD2=... bash scripts/pilot-e2e-smoke.sh h
 
 ## Next package
 
-**PILOT-PAID-01** — Paid pilot smoke + Robokassa hardening.
+**PILOT-RELEASE-01** — Production readiness / pilot launch checklist.

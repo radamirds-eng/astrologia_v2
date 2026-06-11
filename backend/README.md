@@ -135,6 +135,7 @@ Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREME
 
 - Mock AI provider by default
 - JSON file storage only
+- Paid pilot smoke: see [docs/PILOT_PAID_SMOKE.md](../docs/PILOT_PAID_SMOKE.md)
 - Creator tenant endpoints use default tenant without auth until BE-AUTH-01
 - Frontend still uses localStorage / bundled defaults — adapter packages not wired yet
 - Frontend PDF generation only; no backend PDF rendering

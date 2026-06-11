@@ -95,6 +95,9 @@ export async function completeCheckoutAndGenerate(orderId: string): Promise<Mini
 
 export function getCheckoutErrorMessage(error: unknown): string {
   if (isMiniAppApiError(error)) {
+    if (error.apiError?.error_code === "CHECKOUT_PROVIDER_UNAVAILABLE") {
+      return "Оплата временно недоступна. Попробуйте позже или свяжитесь с поддержкой.";
+    }
     return error.userMessage;
   }
   return "Не удалось выполнить оплату. Проверьте подключение и попробуйте снова.";

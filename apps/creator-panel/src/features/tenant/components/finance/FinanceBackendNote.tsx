@@ -9,10 +9,11 @@ export function FinanceBackendNote({ dataSource }: FinanceBackendNoteProps) {
         <p className="font-medium">Финансы из backend (API mode)</p>
         <p className="mt-2">
           Данные загружаются из `GET /api/creator/finance/summary`, `/transactions` и `/payout-requests`.
-          Manual payment: `POST /api/payments/manual/create` → `POST /api/payments/manual/complete`.
+          Paid pilot: Robokassa ResultURL → finance ledger. Dev fallback: `manual_mock` через
+          `POST /api/payments/manual/create` → `/complete`.
         </p>
         <p className="mt-3">
-          Провайдер `manual_mock` только для пилота. Реальные выплаты и acquiring — в PAYMENT-PROVIDER-01.
+          Выручка появляется после подтверждённой оплаты (ResultURL). SuccessURL Mini App не создаёт ledger entries.
         </p>
       </div>
     );
@@ -34,10 +35,10 @@ export function FinanceBackendNote({ dataSource }: FinanceBackendNoteProps) {
     <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-4 text-sm text-amber-900">
       <p className="font-medium">Demo mode — frontend mock snapshot</p>
       <p className="mt-2">
-        Для реальных финансов backend хранит payments, finance ledger, payout requests и creator balance.
+        Для реальных финансов backend хранит payments, finance ledger и payout requests.
       </p>
       <p className="mt-3">
-        Включите `NEXT_PUBLIC_DATA_SOURCE=api` и завершите manual payment для заказа с `pending_payment`.
+        Включите `NEXT_PUBLIC_DATA_SOURCE=api` и завершите оплату через Robokassa checkout или manual payment.
       </p>
     </div>
   );

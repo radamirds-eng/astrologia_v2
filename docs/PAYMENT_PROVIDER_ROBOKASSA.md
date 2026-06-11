@@ -171,4 +171,4 @@ curl http://localhost:8000/api/creator/finance/summary
 
 ## Next package
 
-**PILOT-PAID-01** — Paid Pilot Smoke + Robokassa Hardening
+**PILOT-RELEASE-01** — Production Readiness / Pilot Launch Checklist

@@ -97,7 +97,7 @@ The `/orders` dashboard uses `NEXT_PUBLIC_DATA_SOURCE`:
 | `demo` (default) | Local mock snapshot via `getOrdersMockSnapshot()` |
 | `api` | Fetches `/api/creator/orders` and maps to existing UI types |
 
-Orders are created automatically after successful backend generation. Manual payment via `/api/payments/manual/*` updates order payment status and finance ledger.
+Orders are loaded from backend after checkout (`POST /api/checkout/create`) or legacy generation (`POST /api/generate`). Paid status is set by Robokassa ResultURL or manual payment. See [docs/PILOT_PAID_SMOKE.md](../../docs/PILOT_PAID_SMOKE.md).
 
 See [docs/ORDERS_REPORTS_BACKEND_API.md](../../docs/ORDERS_REPORTS_BACKEND_API.md).
 

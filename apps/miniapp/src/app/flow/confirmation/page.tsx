@@ -30,6 +30,10 @@ export default function ConfirmationPage() {
   const usePaidCheckout = getDataSource() === "api" && !product.isFree;
 
   const handleContinue = useCallback(() => {
+    if (isSubmitting) {
+      return;
+    }
+
     trackEvent({ eventName: "form_submit", productType: draft.product_type });
 
     if (!usePaidCheckout) {
@@ -49,7 +53,7 @@ export default function ConfirmationPage() {
       .finally(() => {
         setIsSubmitting(false);
       });
-  }, [draft.product_type, router, usePaidCheckout]);
+  }, [draft.product_type, isSubmitting, router, usePaidCheckout]);
 
   return (
     <div className="wireframe-page">
