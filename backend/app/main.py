@@ -13,6 +13,7 @@ from app.api.generation import router as generation_router
 from app.api.health import router as health_router
 from app.api.miniapp import router as miniapp_router
 from app.api.payments.manual import router as payments_manual_router
+from app.api.payments.robokassa import router as payments_robokassa_router
 from app.api.public.runtime import router as public_runtime_router
 from app.core.config import settings
 from app.core.errors import register_error_handlers
@@ -44,6 +45,7 @@ def create_app() -> FastAPI:
     app.include_router(creator_reports_router)
     app.include_router(creator_finance_router)
     app.include_router(payments_manual_router)
+    app.include_router(payments_robokassa_router)
     app.include_router(analytics_events_router)
     app.include_router(public_runtime_router)
     return app

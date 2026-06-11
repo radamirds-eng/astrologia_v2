@@ -257,4 +257,4 @@ cd backend && python3 -m pytest
 
 ## Next package
 
-**PAYMENT-PROVIDER-01** — Real payment provider integration
+**CHECKOUT-FLOW-01** — Mini App paid checkout before generation

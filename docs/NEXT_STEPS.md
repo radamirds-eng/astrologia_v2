@@ -46,24 +46,28 @@ Recommended development packages after monorepo foundation migration and creator
 
 **Status: implemented.** Manual/mock payments (`manual_mock` provider), finance ledger, payout request MVP, creator finance GET/POST endpoints, and Creator Panel `/finance` API mode via `NEXT_PUBLIC_DATA_SOURCE=api`. Demo modes preserved. See [PAYMENTS_FINANCE_FOUNDATION.md](./PAYMENTS_FINANCE_FOUNDATION.md).
 
-## 12. Backend Implementation Sequence
+## 12. PAYMENT-PROVIDER-01 — Robokassa Payment Provider Integration
 
-Recommended order after payments/finance foundation:
+**Status: implemented.** Robokassa payment URL creation, ResultURL signature verification, Success/Fail redirect ack endpoints, shared payment finalization with finance ledger. Mini App checkout deferred. See [PAYMENT_PROVIDER_ROBOKASSA.md](./PAYMENT_PROVIDER_ROBOKASSA.md).
 
-1. **PAYMENT-PROVIDER-01** — Real Payment Provider Integration
+## 13. Backend Implementation Sequence
 
-## 13. Creator Panel Presentation Mode (RU)
+Recommended order after Robokassa provider:
+
+1. **CHECKOUT-FLOW-01** — Mini App Paid Checkout Before Generation
+
+## 14. Creator Panel Presentation Mode (RU)
 
 Polish creator panel UI copy and presentation for Russian locale. Keep structure and demo data flow intact.
 
-## 14. Astro Precision and Ephemeris Data
+## 15. Astro Precision and Ephemeris Data
 
 Improve the real astro engine with bundled Swiss Ephemeris data files where needed, expand additional points such as Chiron, and harden fallback behavior for edge-case house calculations.
 
-## 15. Backend API Contract Finalization
+## 16. Backend API Contract Finalization
 
 Continue aligning `packages/api-contracts` with FastAPI Pydantic models and optional OpenAPI export as more namespaces ship.
 
 ## Priority Recommendation
 
-Continue with **PAYMENT-PROVIDER-01** (real payment provider integration) as the next integration package.
+Continue with **CHECKOUT-FLOW-01** (Mini App paid checkout before generation) as the next integration package.

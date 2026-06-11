@@ -150,26 +150,88 @@ PY
   fi
 
   if [[ -z "$pending_order_id" ]]; then
-    fail "No pending_payment order found for manual payment smoke"
+    fail "No pending_payment order found for payment smoke"
   fi
 
-  payment_create="$(curl_json POST /api/payments/manual/create "{\"orderId\":\"${pending_order_id}\"}")"
-  if [[ "$payment_create" != *"\"payment\""* ]]; then
-    fail "/api/payments/manual/create missing payment"
-  fi
+  if [[ "${ROBOKASSA_ENABLED:-false}" == "true" ]]; then
+    robokassa_create="$(curl_json POST /api/payments/robokassa/create "{\"orderId\":\"${pending_order_id}\"}")"
+    if [[ "$robokassa_create" != *"auth.robokassa.ru"* && "$robokassa_create" != *"\"paymentUrl\""* ]]; then
+      fail "/api/payments/robokassa/create missing paymentUrl"
+    fi
+    pass "/api/payments/robokassa/create"
 
-  payment_id="$(
-    python3 - <<'PY' "$payment_create"
+    robokassa_result_ok="$(
+      SMOKE_BASE_URL="$BASE_URL" DEFAULT_TENANT_ID="${DEFAULT_TENANT_ID:-demo-tenant}" ROBOKASSA_PASSWORD2="${ROBOKASSA_PASSWORD2:-}" python3 - <<'PY' "$robokassa_create"
+import hashlib
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+
+payment = json.loads(sys.argv[1])
+base_url = os.environ.get("SMOKE_BASE_URL", "http://localhost:8000")
+password2 = os.environ.get("ROBOKASSA_PASSWORD2", "")
+tenant_id = os.environ.get("DEFAULT_TENANT_ID", "demo-tenant")
+if not password2:
+    print("no")
+    raise SystemExit(0)
+
+order_id = payment["orderId"]
+payment_id = payment["paymentId"]
+inv_id = int(payment["invId"])
+amount = 2490
+out_sum = f"{amount:.2f}"
+shp = {
+    "Shp_orderId": order_id,
+    "Shp_paymentId": payment_id,
+    "Shp_tenantId": tenant_id,
+}
+parts = [out_sum, str(inv_id), password2]
+parts.extend(f"{key}={value}" for key, value in sorted(shp.items()))
+signature = hashlib.md5(":".join(parts).encode("utf-8")).hexdigest().upper()
+payload = urllib.parse.urlencode(
+    {
+        "OutSum": out_sum,
+        "InvId": str(inv_id),
+        "SignatureValue": signature,
+        **shp,
+    }
+).encode("utf-8")
+request = urllib.request.Request(
+    f"{base_url}/api/payments/robokassa/result",
+    data=payload,
+    method="POST",
+    headers={"Content-Type": "application/x-www-form-urlencoded"},
+)
+with urllib.request.urlopen(request) as response:
+    body = response.read().decode("utf-8")
+print("yes" if body == f"OK{inv_id}" else "no")
+PY
+    )"
+    if [[ "$robokassa_result_ok" != "yes" ]]; then
+      fail "/api/payments/robokassa/result simulated callback failed"
+    fi
+    pass "/api/payments/robokassa/result"
+  else
+    payment_create="$(curl_json POST /api/payments/manual/create "{\"orderId\":\"${pending_order_id}\"}")"
+    if [[ "$payment_create" != *"\"payment\""* ]]; then
+      fail "/api/payments/manual/create missing payment"
+    fi
+
+    payment_id="$(
+      python3 - <<'PY' "$payment_create"
 import json, sys
 print(json.loads(sys.argv[1])["payment"]["id"])
 PY
-  )"
+    )"
 
-  payment_complete="$(curl_json POST /api/payments/manual/complete "{\"paymentId\":\"${payment_id}\"}")"
-  if [[ "$payment_complete" != *"\"paid\""* && "$payment_complete" != *"\"status\""* ]]; then
-    fail "/api/payments/manual/complete unexpected response"
+    payment_complete="$(curl_json POST /api/payments/manual/complete "{\"paymentId\":\"${payment_id}\"}")"
+    if [[ "$payment_complete" != *"\"paid\""* && "$payment_complete" != *"\"status\""* ]]; then
+      fail "/api/payments/manual/complete unexpected response"
+    fi
+    pass "/api/payments/manual/create + /complete"
   fi
-  pass "/api/payments/manual/create + /complete"
 
   finance_summary="$(curl_json GET /api/creator/finance/summary)"
   if [[ "$finance_summary" != *"\"grossRevenue\""* && "$finance_summary" != *"\"gross_revenue\""* ]]; then

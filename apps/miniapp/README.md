@@ -130,7 +130,7 @@ See `.env.example`.
 
 ## Intentionally Not Implemented
 
-- Payment or checkout (balance top-up shows an honest placeholder)
+- Payment or checkout (balance top-up shows an honest placeholder; Robokassa backend exists — Mini App checkout wiring is **CHECKOUT-FLOW-01**)
 - Auth providers
 - Telegram webhook handling
 - Telegram `initData` validation

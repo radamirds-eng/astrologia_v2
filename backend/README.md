@@ -32,6 +32,10 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `GET /api/creator/reports/{report_id}` — report detail by generation id
 - `POST /api/payments/manual/create` — create pending manual payment for order
 - `POST /api/payments/manual/complete` — complete manual payment; update order + ledger
+- `POST /api/payments/robokassa/create` — create Robokassa payment URL (when enabled)
+- `POST /api/payments/robokassa/result` — Robokassa ResultURL callback (source of truth)
+- `GET /api/payments/robokassa/success` — SuccessURL redirect ack (no payment mutation)
+- `GET /api/payments/robokassa/fail` — FailURL redirect ack (no payment mutation)
 - `GET /api/creator/finance/summary` — creator finance summary (default tenant)
 - `GET /api/creator/finance/transactions` — finance ledger entries
 - `GET /api/creator/finance/payout-requests` — payout request history
@@ -77,6 +81,12 @@ Relevant backend env vars:
 - `FINANCE_LEDGER_STORAGE=backend/data/finance_ledger.json`
 - `PAYOUT_REQUESTS_STORAGE=backend/data/payout_requests.json`
 - `PLATFORM_FEE_RATE=0.20`
+- `ROBOKASSA_ENABLED=false`
+- `ROBOKASSA_TEST_MODE=true`
+- `ROBOKASSA_MERCHANT_LOGIN=`
+- `ROBOKASSA_PASSWORD1=`
+- `ROBOKASSA_PASSWORD2=`
+- `ROBOKASSA_HASH_ALGORITHM=md5`
 - `ASTRO_ENGINE_MODE=dev|real`
 - `CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001`
 

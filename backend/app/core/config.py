@@ -2,6 +2,8 @@ from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from app.core.errors import AppError
+
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
@@ -29,6 +31,16 @@ class Settings(BaseSettings):
     finance_ledger_storage: str = "backend/data/finance_ledger.json"
     payout_requests_storage: str = "backend/data/payout_requests.json"
     platform_fee_rate: float = 0.20
+    robokassa_enabled: bool = False
+    robokassa_test_mode: bool = True
+    robokassa_merchant_login: str = ""
+    robokassa_password1: str = ""
+    robokassa_password2: str = ""
+    robokassa_hash_algorithm: str = "md5"
+    robokassa_payment_url: str = "https://auth.robokassa.ru/Merchant/Index.aspx"
+    robokassa_success_url: str = ""
+    robokassa_fail_url: str = ""
+    robokassa_default_culture: str = "ru"
     astro_engine_mode: str = "dev"
     cors_allowed_origins: str = "http://localhost:3000,http://localhost:3001"
 
@@ -77,6 +89,25 @@ class Settings(BaseSettings):
     @property
     def payout_requests_storage_path(self) -> Path:
         return self.resolve_path(self.payout_requests_storage)
+
+    def require_robokassa_config(self) -> None:
+        if not self.robokassa_enabled:
+            raise AppError("ROBOKASSA_DISABLED", "Robokassa integration is disabled", 503)
+        missing = [
+            name
+            for name, value in {
+                "ROBOKASSA_MERCHANT_LOGIN": self.robokassa_merchant_login,
+                "ROBOKASSA_PASSWORD1": self.robokassa_password1,
+                "ROBOKASSA_PASSWORD2": self.robokassa_password2,
+            }.items()
+            if not str(value).strip()
+        ]
+        if missing:
+            raise AppError(
+                "ROBOKASSA_NOT_CONFIGURED",
+                f"Missing Robokassa configuration: {', '.join(missing)}",
+                503,
+            )
 
 
 settings = Settings()

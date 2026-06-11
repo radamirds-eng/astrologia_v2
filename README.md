@@ -95,6 +95,7 @@ See [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md) for the recommended development seq
 - [Analytics Backend API](docs/ANALYTICS_BACKEND_API.md)
 - [Orders & Reports Backend API](docs/ORDERS_REPORTS_BACKEND_API.md)
 - [Payments & Finance Foundation](docs/PAYMENTS_FINANCE_FOUNDATION.md)
+- [Robokassa Payment Provider](docs/PAYMENT_PROVIDER_ROBOKASSA.md)
 - [Backend Generation Pipeline](docs/BACKEND_GENERATION_PIPELINE.md)
 - [API Boundaries](docs/API_BOUNDARIES.md)
 - [Local Development](docs/LOCAL_DEV.md)

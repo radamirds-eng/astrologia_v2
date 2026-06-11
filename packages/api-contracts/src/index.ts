@@ -53,6 +53,9 @@ export type {
   PayoutRequest,
   PayoutRequestResponse,
   PayoutRequestStatus,
+  CreateRobokassaPaymentRequest,
+  CreateRobokassaPaymentResponse,
+  RobokassaCallbackResponse,
 } from "./financeBackend";
 export * from "./tenantRuntime";
 export * from "./tenantBackend";

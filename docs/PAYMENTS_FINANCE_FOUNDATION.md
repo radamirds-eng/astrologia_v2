@@ -122,4 +122,4 @@ Payout UI remains display-only; payout requests can be created via `POST /api/cr
 
 ## Next package
 
-**PAYMENT-PROVIDER-01** — Real Payment Provider Integration
+**CHECKOUT-FLOW-01** — Mini App Paid Checkout Before Generation (Robokassa backend is in [PAYMENT_PROVIDER_ROBOKASSA.md](./PAYMENT_PROVIDER_ROBOKASSA.md))

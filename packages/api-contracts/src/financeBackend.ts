@@ -1,4 +1,4 @@
-export type PaymentProvider = "manual_mock";
+export type PaymentProvider = "manual_mock" | "robokassa";
 
 export type PaymentRecordStatus = "pending" | "paid" | "failed" | "cancelled";
 
@@ -24,6 +24,10 @@ export type PaymentRecord = {
   creatorShare: number;
   createdAt: string;
   paidAt?: string;
+  providerInvoiceId?: number;
+  paymentUrl?: string;
+  providerPayload?: Record<string, string>;
+  providerStatus?: string;
 };
 
 export type FinanceLedgerEntry = {
@@ -92,4 +96,23 @@ export type CreatePayoutRequestRequest = {
 
 export type PayoutRequestResponse = {
   payoutRequest: PayoutRequest;
+};
+
+export type CreateRobokassaPaymentRequest = {
+  orderId: string;
+};
+
+export type CreateRobokassaPaymentResponse = {
+  paymentId: string;
+  orderId: string;
+  provider: "robokassa";
+  paymentUrl: string;
+  method: "GET";
+  invId: number;
+  expiresAt?: string | null;
+};
+
+export type RobokassaCallbackResponse = {
+  ok: boolean;
+  invId: string;
 };
