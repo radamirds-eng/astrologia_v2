@@ -26,6 +26,10 @@ This backend now includes the BE-03 product generation foundation with a real lo
 - `GET /api/creator/analytics/timeseries` — daily analytics counts
 - `GET /api/creator/analytics/products` — product-level analytics metrics
 - `POST /api/analytics/events` — ingest analytics events (Mini App and other sources)
+- `GET /api/creator/orders` — paginated orders list (default tenant, filters)
+- `GET /api/creator/orders/{order_id}` — order detail
+- `GET /api/creator/reports` — report list derived from orders
+- `GET /api/creator/reports/{report_id}` — report detail by generation id
 
 ## Local Development
 
@@ -62,6 +66,7 @@ Relevant backend env vars:
 - `DEFAULT_TENANT_SLUG=demo-astrologer`
 - `TENANTS_STORAGE=backend/data/tenants.json`
 - `ANALYTICS_STORAGE=backend/data/analytics_events.json`
+- `ORDERS_STORAGE=backend/data/orders.json`
 - `ASTRO_ENGINE_MODE=dev|real`
 - `CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:3001`
 
@@ -101,7 +106,7 @@ python -m pytest
 - `/api/webhooks/*` — Telegram and payment webhooks
 - `/api/public/*` — public tenant runtime config (no auth)
 
-Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). Tenant config endpoints are documented in [docs/TENANT_BACKEND_API.md](../docs/TENANT_BACKEND_API.md). Analytics endpoints are documented in [docs/ANALYTICS_BACKEND_API.md](../docs/ANALYTICS_BACKEND_API.md). Finance and orders endpoints are not implemented yet.
+Planned endpoints and entity contracts are documented in [docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md](../docs/BACKEND_REQUIREMENTS_FROM_FRONTEND.md). Tenant config endpoints are documented in [docs/TENANT_BACKEND_API.md](../docs/TENANT_BACKEND_API.md). Analytics endpoints are documented in [docs/ANALYTICS_BACKEND_API.md](../docs/ANALYTICS_BACKEND_API.md). Orders/reports endpoints are documented in [docs/ORDERS_REPORTS_BACKEND_API.md](../docs/ORDERS_REPORTS_BACKEND_API.md). Finance endpoints are not implemented yet.
 
 ## Current Limitations
 

@@ -88,6 +88,19 @@ On API failure, the dashboard shows an error banner and falls back to demo data 
 
 See [docs/ANALYTICS_BACKEND_API.md](../../docs/ANALYTICS_BACKEND_API.md) for event ingestion and aggregation details.
 
+### Orders Data Source
+
+The `/orders` dashboard uses `NEXT_PUBLIC_DATA_SOURCE`:
+
+| Mode | Behavior |
+|------|----------|
+| `demo` (default) | Local mock snapshot via `getOrdersMockSnapshot()` |
+| `api` | Fetches `/api/creator/orders` and maps to existing UI types |
+
+Orders are created automatically after successful backend generation. Payment statuses are placeholders until PAYMENTS-FINANCE-FOUNDATION-01.
+
+See [docs/ORDERS_REPORTS_BACKEND_API.md](../../docs/ORDERS_REPORTS_BACKEND_API.md).
+
 See [docs/TENANT_BACKEND_API.md](../../docs/TENANT_BACKEND_API.md) for endpoint details and local smoke steps.
 
 ### Runtime Data Behavior

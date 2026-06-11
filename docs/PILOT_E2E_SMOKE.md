@@ -257,4 +257,4 @@ cd backend && python3 -m pytest
 
 ## Next package
 
-**ORDERS-REPORTS-01** — Orders/Reports backend + Creator orders adapter
+**PAYMENTS-FINANCE-FOUNDATION-01** — Payments foundation + finance ledger + Creator finance adapter

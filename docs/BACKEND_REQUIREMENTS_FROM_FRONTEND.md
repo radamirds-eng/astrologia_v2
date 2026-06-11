@@ -560,11 +560,11 @@ sequenceDiagram
 
 | Step | Action |
 |------|--------|
-| C1 | Implement orders/reports APIs |
-| C2 | Implement finance summary/transactions/payouts |
-| C3 | Add `view_orders` to backend; update frontend adapter (not UI) to use it |
-| C4 | Link `POST /api/generate` to order context |
-| C5 | Switch `/finance` and `/orders` from mock to API |
+| C1 | Implement orders/reports APIs | **Done (ORDERS-REPORTS-01)** |
+| C2 | Implement finance summary/transactions/payouts | Pending |
+| C3 | Add `view_orders` to backend; update frontend adapter (not UI) to use it | **Done (AUTH-CREATOR-01 + ORDERS-REPORTS-01)** |
+| C4 | Link `POST /api/generate` to order context | **Done (ORDERS-REPORTS-01)** |
+| C5 | Switch `/finance` and `/orders` from mock to API | **Partial — `/orders` done; `/finance` pending** |
 
 ### Phase D — Platform P2
 

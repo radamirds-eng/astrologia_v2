@@ -20,6 +20,22 @@ export type {
   CreatorSessionResponse,
   CreatorSessionUser,
 } from "./creatorBackend";
+export * from "./ordersBackend";
+export type {
+  CreatorOrderClient,
+  CreatorOrderDetailResponse,
+  CreatorOrderPeriod,
+  CreatorOrderRecord,
+  CreatorOrderReport,
+  CreatorOrderStatus,
+  CreatorOrdersListResponse,
+  CreatorReportDetailResponse,
+  CreatorReportRecord,
+  CreatorReportsListResponse,
+  OrderDeliveryStatus,
+  OrderGenerationStatus,
+  OrderPaymentStatus,
+} from "./ordersBackend";
 export * from "./tenantRuntime";
 export * from "./tenantBackend";
 export * from "./tenantPreview";

@@ -100,5 +100,22 @@ if [[ "$analytics_summary" != *"\"miniAppOpens\""* && "$analytics_summary" != *"
 fi
 pass "/api/creator/analytics/summary?period=7d"
 
+# 8. Orders list after generation
+if [[ -f "$GENERATE_PAYLOAD" ]]; then
+  orders_list="$(curl_json GET "/api/creator/orders?limit=5")"
+  if [[ "$orders_list" != *"\"items\""* ]]; then
+    fail "/api/creator/orders missing items"
+  fi
+  if [[ "$orders_list" != *"\"productType\""* && "$orders_list" != *"\"product_type\""* ]]; then
+    fail "/api/creator/orders missing productType"
+  fi
+  if [[ "$orders_list" != *"\"paymentStatus\""* && "$orders_list" != *"\"payment_status\""* ]]; then
+    fail "/api/creator/orders missing paymentStatus"
+  fi
+  pass "/api/creator/orders?limit=5"
+else
+  echo "SKIP: orders checks require generation payload"
+fi
+
 echo
 echo "All backend smoke checks passed."

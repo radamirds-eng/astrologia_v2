@@ -9,6 +9,7 @@ import { OrderDetailPreview } from "./OrderDetailPreview";
 
 type OrdersTableProps = {
   orders: OrdersOrderRow[];
+  emptyMessage?: string;
 };
 
 function paymentTone(status: OrdersOrderRow["paymentStatus"]): "good" | "warning" | "danger" | "muted" {
@@ -31,7 +32,7 @@ function deliveryTone(status: OrdersOrderRow["deliveryStatus"]): "good" | "warni
   return "muted";
 }
 
-export function OrdersTable({ orders }: OrdersTableProps) {
+export function OrdersTable({ orders, emptyMessage }: OrdersTableProps) {
   const [expandedOrderId, setExpandedOrderId] = useState<string | null>(null);
 
   function toggleOrder(orderId: string) {
@@ -41,7 +42,9 @@ export function OrdersTable({ orders }: OrdersTableProps) {
   if (orders.length === 0) {
     return (
       <SectionCard title="Заказы и отчёты" description="Нет заказов по выбранным фильтрам.">
-        <p className="text-sm text-slate-600">Попробуйте изменить фильтры или период.</p>
+        <p className="text-sm text-slate-600">
+          {emptyMessage ?? "Попробуйте изменить фильтры или период."}
+        </p>
       </SectionCard>
     );
   }

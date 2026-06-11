@@ -172,6 +172,10 @@ def generate_product(payload: GenerateRequest, store: GenerationStore | None = N
         )
         parsed = GenerationRecord.model_validate(completed_record)
 
+        from app.modules.orders.service import create_order_from_generation
+
+        create_order_from_generation(payload, parsed)
+
         return GenerateResponse(
             generation_id=parsed.id,
             status=parsed.status,
